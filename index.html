@@ -1112,14 +1112,16 @@ section.band,section.band.alt,#sfav,#sperso,#sia{--c:#ff8a1f!important;--ct:rgba
 .wrap{padding:0 16px}
 main{min-height:0!important}
 /* en-tête de l'accueil */
-header{display:flex;flex-direction:column;background:none;overflow:visible;max-width:720px;margin:0 auto;padding:14px 16px 0}
+header{display:flex;flex-direction:column;background:none;overflow:visible;max-width:1240px;margin:0 auto;padding:14px 16px 0}
 header::before{display:none}
 .strip{order:1;background:none;color:var(--acc);padding:0;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
 .strip .wrap{padding:0}
 .hello{order:2;margin:2px 0 12px;font-size:32px;line-height:1.05}
 header img{order:3;display:block;width:100%;height:auto;border-radius:24px}
 body:not([data-pg="edito"])>header{display:none}
-body[data-pg="edito"] main{max-width:720px}
+/* toute la largeur de l'écran, téléphone comme iPad */
+@media(max-width:1639px){main.wrap,header{max-width:none}}
+@media(min-width:900px){body[data-pg="edito"] main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;align-items:stretch}body[data-pg="edito"] main>*{grid-column:1/-1}body[data-pg="edito"] main>.top{grid-column:1;grid-row:auto}body[data-pg="edito"] main>.edito{grid-column:2}body[data-pg="edito"] .heroes{height:100%;align-content:stretch}}
 .cd{margin:12px 0 0;gap:8px}
 .cd span{background:var(--card);border-color:var(--line);padding:7px 14px}
 .cd b{font-family:var(--bf);font-weight:800;font-size:22px;color:var(--acc)}
@@ -1215,12 +1217,13 @@ a.aff,#fest .gig .act a.aff,.pc .act a.det{background:rgba(255,255,255,.1)!impor
 .gdlg .gdh{background:#3a170d}.gdl{font-family:var(--bf);font-weight:800}
 .bmenu{border-radius:18px;background:#1a0f13}
 #sia .anx{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:16px}
-#sia .anx h3{font-size:22px!important}#sia .anx p{font-size:15px}
+#sia .anx h3{font-size:22px!important}#sia .anx p{font-size:15px;max-width:none}
 #sia .aph img{border-radius:16px;border:0}
 #sia .olab{background:var(--acc);border-radius:6px}
 .pied{border:0;padding:8px 0 0;font-size:12px}
 body:not([data-pg="edito"]) .pied{display:none}
 #favtoast{bottom:calc(96px + var(--sab))!important}
+@media(min-width:700px){.jump,.jump:has(#jper:not([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))!important}}
 /* navigation en bas */
 #tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + var(--sab));z-index:40;max-width:520px;margin:0 auto;height:70px;display:flex;justify-content:space-around;align-items:center;background:rgba(26,15,19,.96);border:1px solid var(--line);border-radius:35px;box-shadow:0 10px 30px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #tabs button{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:0;padding:0;color:var(--mute);font:600 10.5px var(--bf);cursor:pointer}
