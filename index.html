@@ -659,7 +659,7 @@ section.band#sfav{--bb:#050404}
 </div>
 </section>
 </main>
-<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> mardi 22 décembre 2026 à 12 h 58, générée en 4 minutes environ.</p></div></footer>
+<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> mardi 22 décembre 2026 à 13 h 03, générée en 4 minutes environ.</p></div></footer>
 
 
 <script id="favjs">
@@ -1091,7 +1091,7 @@ const grab=async(L,n,poster)=>{const out=[],used=new Set();for(let t=0;t<n*3&&ou
 /* navigation par pages (22/12) : une rubrique par page, swipe sur écran tactile */
 .pg-off{display:none!important}
 html{scroll-behavior:auto}
-#pgbar{position:sticky;top:0;z-index:20;background:rgba(15,14,13,.96);border-bottom:1px solid var(--line);padding:6px 0 0}
+#pgbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 0 0}
 #pgbar .wrap{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}
 #pgbar button{background:none;border:0;color:var(--ink);cursor:pointer;padding:0}
 #pgbar .pga{height:44px;font:400 30px/1 Inter,sans-serif}
@@ -1116,6 +1116,7 @@ main section.band .filters button[aria-pressed=true]{background:var(--c);color:#
 main section.band .filters .fnw::before{content:"";width:6px;height:6px;border-radius:50%;background:#f5e6c8}
 main section.band .filters .fnw[aria-pressed=true]{background:#f5e6c8;color:#111}
 main section.band .filters .fnw[aria-pressed=true]::before{background:#111}
+main section.band .filters{position:sticky;top:calc(var(--bar,70px) + 6px);z-index:6;background:#141110;background:color-mix(in srgb,var(--bt,#15130f) 45%,#000);box-shadow:0 8px 22px rgba(0,0,0,.45)}
 @media(max-width:600px){main section.band .filters{display:flex}main section.band .filters button{padding:0 8px;font-size:13px}main section.band #wsort{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* page des cartes : tout tient à l'écran */
 body[data-pg="rubriques"] main{min-height:0}
