@@ -1162,10 +1162,17 @@ section.band::before{display:none}
 #sub button[aria-current]{background:linear-gradient(135deg,#ffb020,#ff6a1f);color:var(--on)}
 #nwbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:8px 8px 8px 16px;border-radius:30px;background:#f3ead2;color:#111;font-weight:800;font-size:13px}
 #nwbar button{border:0;border-radius:30px;background:#111;color:#fff;font-weight:700;padding:8px 14px}
-main section.band .filters,main section.band #wsort{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px;margin:0 -16px 8px;max-width:none;background:rgba(21,12,17,.93);border:0;border-radius:0;box-shadow:none;top:var(--sat)}
-.fvb,.fvb:hover{border-radius:50%!important}
-main section.band .filters button{flex:0 0 auto;min-height:36px;padding:0 13px;border:1px solid var(--line);border-radius:30px;color:var(--ink);font-size:13px}
-main section.band .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#1c0b00;box-shadow:none}
+main section.band .filters,main section.band #wsort{display:flex;flex-wrap:nowrap;align-items:center;gap:16px;width:auto;max-width:none;margin:0 -16px 12px;padding:0 16px;background:#150c11!important;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;top:var(--sat);overflow-x:auto;scrollbar-width:none}
+main section.band .filters::-webkit-scrollbar{display:none}
+main section.band .filters button{flex:0 0 auto;min-height:46px;padding:2px 0 0;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;color:var(--mute);font:600 13px/1 var(--bf)!important;letter-spacing:.01em}
+main section.band .filters button:hover{background:none;color:var(--ink)}
+main section.band .filters button[aria-pressed=true]{background:none;border-bottom-color:var(--acc);color:var(--ink);box-shadow:none;font-weight:800!important}
+main section.band .filters .fnw{order:9;margin-left:auto;min-height:30px;padding:0 10px;gap:6px;border:1px solid var(--line);border-radius:8px}
+main section.band .filters .fnw::before{background:var(--acc)}
+main section.band .filters .fnw[aria-pressed=true]{background:rgba(255,138,31,.18);border-color:var(--acc);color:var(--acc)}
+main section.band .filters .fnw[aria-pressed=true]::before{background:var(--acc)}
+main section.band #wsort{gap:11px;padding:0 12px;margin-left:-16px}main section.band #wsort .fnw{padding:0 7px}
+@media(max-width:374px){main section.band .filters{gap:12px}}
 /* cartes */
 section.band .gig,section.band .row,section.band .watch>div,section.band .fc,section.band .wall,section.band .mapw,section.band.alt .row,section.band.alt .fc,.pc,.perso .row{background:var(--card)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:22px}
 .band .gig:hover,.band .row:hover,.watch>div:hover{background:var(--ch)!important}
