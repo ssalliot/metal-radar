@@ -606,7 +606,7 @@ section.band#sfav{--bb:#050404}
 <button data-f="we" aria-pressed="true">Ce week-end</button>
 <button data-f="nw" class="fnw" hidden>Nouveau</button>
 </div>
-<div class="list clip" id="week"></div>
+<div class="list clip open" id="week"></div>
 <button class="more" data-t="week">Voir tous les concerts</button>
 </section>
 
@@ -616,7 +616,7 @@ section.band#sfav{--bb:#050404}
 <button data-s="all" aria-pressed="true">Tout</button>
 <button data-s="nw" class="fnw" hidden>Nouveau</button>
 </div>
-<div class="year clip" id="year"></div>
+<div class="year clip open" id="year"></div>
 <button class="more" data-t="year">Voir toute l’année</button>
 </section>
 
@@ -629,13 +629,13 @@ section.band#sfav{--bb:#050404}
 <button data-s="big" aria-pressed="true">Top 10</button>
 <button data-s="nw" class="fnw" hidden>Nouveaux</button>
 </div>
-<div class="fest clip" id="fest"></div>
+<div class="fest clip open" id="fest"></div>
 <button class="more" data-t="fest">Voir tous les festivals</button>
 </section>
 <section class="band" id="sgr" style="--c:#f39a2b">
 <div class="ghead"><div class="bh"><span class="kick" id="kgr">Vos groupes suivis</span><h2>Mes groupes en concert</h2><span class="cnt" id="cgr"></span></div>
 <div class="gact"><button type="button" class="glbtn" id="glbtn">Liste des groupes suivis</button><button type="button" class="glbtn gopen" id="gopen" aria-expanded="false" aria-controls="gbody"><span>Voir tous vos groupes</span><i class="chev"></i></button></div></div>
-<div id="gbody" hidden>
+<div id="gbody">
 <div class="filters" id="wsort">
 <button data-s="date">Europe</button>
 <button data-s="fr">France</button>
@@ -644,7 +644,8 @@ section.band#sfav{--bb:#050404}
 <button data-s="az">A à Z</button>
 <button data-s="nw" class="fnw" hidden>Nouveau</button>
 </div>
-<div class="watch" id="watch"></div>
+<div class="watch open" id="watch"></div>
+<button class="more" data-t="watch">Replier</button>
 </div>
 </section>
 
@@ -658,7 +659,7 @@ section.band#sfav{--bb:#050404}
 </div>
 </section>
 </main>
-<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> mardi 22 décembre 2026 à 12 h 28, générée en 4 minutes environ.</p></div></footer>
+<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> mardi 22 décembre 2026 à 12 h 30, générée en 4 minutes environ.</p></div></footer>
 
 
 <script id="favjs">
@@ -981,7 +982,7 @@ const lim=c=>{if(c.id!=='year'&&c.id!=='fest')return 4;const g=c.id==='year'?c.q
 window.upd=()=>document.querySelectorAll('.more').forEach(b=>{const c=document.getElementById(b.dataset.t);const op=c.classList.contains('open');const it=items(c);const L=lim(c);
 it.forEach((x,i)=>x.classList.toggle('hid',!op&&i>=L));
 if(c.id==='year')c.querySelectorAll('.month').forEach(m=>m.classList.toggle('hid',![...m.querySelectorAll('.row')].some(r=>!r.classList.contains('hid'))));
-b.hidden=it.length<=L;b.classList.toggle('op',op);b.innerHTML=`<span class="mp">${op?'Replier':lab[b.dataset.t]}${op?'':`<b class="mc">${c.id==='watch'?c.querySelectorAll('.ok').length:it.length}</b>`}<i class="chev"></i></span>`});
+b.hidden=it.length<=L;b.classList.toggle('op',op);b.innerHTML=`<span class="mp">${op?'Replier':lab[b.dataset.t]}${op?'':`<b class="mc">${it.length}</b>`}<i class="chev"></i></span>`});
 document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.dataset.t);c.classList.toggle('open');upd();if(!c.classList.contains('open'))c.closest('section').scrollIntoView({block:'start'})}));
 {const sh=(sel,n)=>{const b=document.querySelector(sel);if(b)b.hidden=!n};
 sh('#filters .fnw',W.filter(g=>hasN(g.d,g.a)).length);sh('#ysort .fnw',Y.filter(r=>hasN(r[0],r[1])).length);
@@ -1106,6 +1107,7 @@ main>section.band{margin-top:0;min-height:calc(100vh - 62px)}
 #favs:empty::after{content:"Aucun favori en attente de billet.";color:var(--mute)}
 main>.edito:not(.pg-off){margin-top:16px}
 @media(min-width:1640px){body:not([data-pg="edito"]) .dcol{top:90px}.dcol{overflow:hidden;bottom:20px}}
+#gopen{display:none!important}
 /* page des cartes : tout tient à l'écran */
 body[data-pg="rubriques"] main{min-height:0}
 body[data-pg="rubriques"] .pied{display:none}
