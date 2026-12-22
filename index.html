@@ -512,10 +512,10 @@ footer p{max-width:80ch}
 #perso .pc .pbil:hover{background-color:#5fe39a}
 @media(max-width:600px){#perso .pc .pbw{flex-direction:column}#perso .pc .pbil{flex:none;width:100%}}
 #perso{align-items:stretch}
-#perso .row{grid-template-columns:38px minmax(0,1fr) auto;gap:10px;padding:8px 10px}#perso .row .n{font-size:18px;display:flex;flex-direction:column;align-items:center;line-height:1}#perso .row .n i{font:600 10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--c);margin-top:2px;font-style:normal}#perso .row .yb{display:flex;align-items:center;gap:4px;grid-column:3}#perso .row .yb a{min-height:26px;padding:3px 8px;font-size:12px}#perso .row{padding:5px 10px}#perso .row b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}#perso .row small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#perso.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr))!important;gap:4px!important;align-items:stretch}
-#perso .row .yb a.pbil{background-color:#2ecc71;border-color:#2ecc71;color:#06150c;font-weight:800}
-#perso .row .yb a.pbil:hover{background-color:#5fe39a}
-#perso .row small .tkb{margin-right:6px}
+#perso .row,#favs .row{grid-template-columns:38px minmax(0,1fr) auto;gap:10px;padding:8px 10px}#perso .row .n,#favs .row .n{font-size:18px;display:flex;flex-direction:column;align-items:center;line-height:1}#perso .row .n i,#favs .row .n i{font:600 10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--c);margin-top:2px;font-style:normal}#perso .row .yb,#favs .row .yb{display:flex;align-items:center;gap:4px;grid-column:3}#perso .row .yb a,#favs .row .yb a{min-height:26px;padding:3px 8px;font-size:12px}#perso .row,#favs .row{padding:5px 10px}#perso .row b,#favs .row b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}#perso .row small,#favs .row small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#perso.rows,#favs.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr))!important;gap:4px!important;align-items:stretch}
+#perso .row .yb a.pbil,#favs .row .yb a.pbil{background-color:#2ecc71;border-color:#2ecc71;color:#06150c;font-weight:800}
+#perso .row .yb a.pbil:hover,#favs .row .yb a.pbil:hover{background-color:#5fe39a}
+#perso .row small .tkb,#favs .row small .tkb{margin-right:6px}
 #sgr .wc .tkb{margin:0 0 0 8px!important}
 .gdb small .tkb{margin:0 0 0 8px;font-size:10.5px;padding:2px 5px;vertical-align:1px}
 .gdb.on.tk{background:rgba(46,204,113,.14);border-color:rgba(46,204,113,.45);border-left-color:#2ecc71}
@@ -560,10 +560,6 @@ body.nwmode #sperso{display:none!important}
 .hero .btns .fvb{color:#141210;border-color:#141210;min-height:44px;width:44px}
 .hero .btns .fvb[aria-pressed=true]{background:#141210;color:#ffd23f}
 section.band#sfav{--bb:#050404}
-#favs .row{grid-template-columns:40px minmax(0,1fr) auto;gap:10px;padding:8px 10px}
-#favs .row .n{display:flex;flex-direction:column;align-items:center;font-size:20px}
-#favs .row .n i{font:600 10px Inter,sans-serif;text-transform:uppercase;color:var(--c);margin-top:2px}
-#favs .yb{grid-column:3;display:flex;flex-wrap:nowrap;align-items:center;gap:4px}
 #sfav .row .j{color:#ffd23f;font-weight:700}
 #favmsg{color:#ffd23f;font-weight:700}
 #favmsg:empty{display:none}
@@ -600,7 +596,6 @@ section.band#sfav{--bb:#050404}
 </section>
 <section class="band" id="sfav" style="--c:#ffd23f" hidden>
 <div class="bh"><span class="kick">À ne pas laisser filer</span><h2>Vos favoris sans billet</h2><span class="cnt" id="cfav"></span></div>
-<p class="lead">Touchez l’étoile d’une carte pour l’ajouter ici. La liste est partagée : toute personne qui a le lien peut la modifier. Un favori disparaît d’ici une fois le billet pris.</p>
 <p id="favmsg" role="status"></p>
 <div class="rows" id="favs"></div>
 </section>
