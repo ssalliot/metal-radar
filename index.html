@@ -538,6 +538,9 @@ header{z-index:4}.strip,.edstrip{position:relative;z-index:4}
 #lbx{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;overflow:hidden}#lbx::backdrop{background:rgba(8,5,2,.75);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}#lbx figure{margin:0;position:absolute;inset:40px 90px;display:flex;flex-direction:column;align-items:center;justify-content:center}#lbx img{max-width:100%;max-height:calc(100% - 44px);filter:drop-shadow(0 20px 40px rgba(0,0,0,.7))}#lbx figure{inset:24px 96px}.dph.pst img{aspect-ratio:2/3}#lbx figcaption{margin-top:12px;color:#ece6d8;font:600 15px Inter,sans-serif}#lbx figcaption a{color:#e8c547}#lbx button{position:absolute;background:rgba(20,18,16,.8);color:#f1e8d6;border:1px solid rgba(241,232,214,.4);cursor:pointer;font:400 40px/1 Inter,sans-serif;width:56px;height:56px;border-radius:50%}#lbx button:hover{background:#e3261b;border-color:#e3261b}#lbx .lbc{top:20px;right:20px;font-size:34px}#lbx .lbp{left:20px;top:calc(50% - 28px)}#lbx .lbs{right:20px;top:calc(50% - 28px)}.dph{cursor:zoom-in}#lbx[open]::backdrop{animation:lbf .45s ease}#lbx[open] button,#lbx[open] figcaption{animation:lbf .5s ease .15s backwards}@keyframes lbf{from{opacity:0}}.dph:focus,.dph:focus-visible,#lbx :focus,#lbx :focus-visible,#lbx:focus{outline:none!important}html:has(dialog[open]){overflow:hidden}html{scrollbar-gutter:stable}.gdlg,#lbx{overscroll-behavior:contain}@media(prefers-reduced-motion:reduce){#lbx *{animation:none!important}}
 .jump:has(#jnew){grid-template-columns:repeat(5,minmax(0,1fr))}.jump:has(#jper:not([hidden])):has(#jnew){grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:600px){.jump:has(#jnew),.jump:has(#jper:not([hidden])):has(#jnew){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jump:has(#jfav:not([hidden])):has(#jper:not([hidden])):has(#jnew){grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:900px){.jump:has(#jfav:not([hidden])):has(#jper:not([hidden])):has(#jnew){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.jump:has(#jfav:not([hidden])):has(#jper:not([hidden])):has(#jnew){grid-template-columns:repeat(2,minmax(0,1fr))}.jump:has(#jfav:not([hidden])) #jnew{grid-column:1/-1;aspect-ratio:auto}}
 #jnew{background:repeating-linear-gradient(135deg,#f1e8d6 0 14px,#e9dcc0 14px 28px)}#jnew[aria-pressed="true"]{outline:5px solid #fff;outline-offset:-5px;background:#e8c547}
 body.nwmode #sperso{display:none!important}
 .pied{padding:28px 0 36px;text-align:center;position:relative;z-index:4}.pied .gen{display:inline-block;margin:0;padding:6px 14px;border:1px solid rgba(201,206,214,.3);border-radius:999px;font-size:13px;color:#bfb8a8}.pied .gen b{color:#fff}
@@ -583,6 +586,7 @@ section.band#sfav{--bb:#050404}
 
 <nav class="jump" aria-label="Rubriques">
 <a href="#sperso" id="jper" style="--c:#34d399" hidden><b>Les Bibiches</b><strong id="nper">–</strong><span id="uper">agenda</span></a>
+<a href="#sfav" id="jfav" style="--c:#ffd23f" hidden><b>Favoris</b><strong id="nfav">0</strong><span>sans billet</span></a>
 <a href="#s10" style="--c:#e3261b"><b>À côté</b><strong id="n10">–</strong><span>concerts</span></a>
 <a href="#s12" style="--c:#4aa3df"><b>Cette année</b><strong id="n12">–</strong><span>dates</span></a>
 <a href="#festivals" style="--c:#a78bfa"><b>Festivals</b><strong id="nfe">–</strong><span>en Europe</span></a>
@@ -682,7 +686,8 @@ const list=()=>{const n0=new Date();n0.setHours(0,0,0,0);
 const L=Object.entries(F).filter(([k,x])=>ok(x)&&new Date(x.d+'T00:00:00')>=n0&&!(window.hasT&&hasT(x.d,x.n))).sort((a,b)=>a[1].d<b[1].d?-1:1);
 document.getElementById('favs').innerHTML=L.map(([k,x])=>{const D=new Date(x.d+'T00:00:00'),j=Math.round((D-n0)/864e5);return `<div class="row"><span class="n">${D.getDate()}<i>${MO[D.getMonth()]}</i></span><div><b>${e(x.n)}</b><small><span class="j">${j?'J-'+j:'Jour J'}</span>${D.getFullYear()>n0.getFullYear()?' · '+D.getFullYear():''}${x.v?' · '+e(x.v):''}</small></div><span class="yb">${/^https?:\/\//.test(x.u)?`<a target="_blank" rel="noopener" href="${e(x.u)}">Infos</a>`:''}${btn(e(k),x.d,x.n,x.v||'',x.u||'')}</span></div>`}).join('');
 document.getElementById('cfav').textContent=L.length?L.length+' date'+(L.length>1?'s':''):'';
-document.getElementById('sfav').hidden=false};
+document.getElementById('sfav').hidden=false;
+const j=document.getElementById('jfav'),nf=document.getElementById('nfav');if(j.hidden||nf.textContent!==String(L.length)){nf.textContent=L.length;j.hidden=false;dispatchEvent(new Event('resize'))}};
 const show=()=>{list();paint()};
 const msg=s=>document.querySelectorAll('#favmsg').forEach(m=>m.textContent=s);
 const keep=()=>{try{localStorage.setItem('mr-favoris',JSON.stringify(F))}catch(x){}};
