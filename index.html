@@ -709,10 +709,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 })();
 </script>
 <style id="grpcss">
-#gadd{margin:4px 0 10px}#gadd>button,#gadd form button{min-height:46px;border-radius:30px;border:0;background:var(--acc);color:var(--on);font:800 14px var(--bf);cursor:pointer;padding:0 18px}
+#gadd{margin:0 24px 8px}#gadd>button,#gadd form button{min-height:46px;border-radius:30px;border:0;background:var(--acc);color:var(--on);font:800 14px var(--bf);cursor:pointer;padding:0 18px}
 #gadd>button{width:100%}#gadd form{display:flex;gap:8px}#gadd input{flex:1;min-width:0;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-family:var(--bf)}
 #gadd form[hidden],#gadd>button[hidden]{display:none}
-#watch>div>.grm{grid-column:1/-1;justify-self:end}
 .grm{border:1px solid var(--line);border-radius:30px;background:none;color:var(--mute);font:600 11.5px var(--bf);padding:6px 12px;cursor:pointer}
 .gdw>.grm{position:absolute;right:6px;top:6px;width:28px;height:28px;padding:0;font-size:17px;line-height:1}.gdw>.gdb{padding-right:36px}
 </style>
@@ -727,7 +726,7 @@ let list=null;
 window.GRPAPPLY=L=>{list=L;Object.values(G).forEach(x=>{const n=x&&clean(x.n||'');if(!n)return;const i=L.findIndex(b=>slug(b)===slug(n));if(x.s===0){if(i>=0)L.splice(i,1)}else if(i<0)L.push(n)})};
 if(!DB)return;
 const canon=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k].n,o[k].s]));
-const reload=()=>{try{sessionStorage.setItem('mr-nosplash','1')}catch(x){}location.reload()};
+const reload=()=>{try{sessionStorage.setItem('mr-nosplash','1');if(document.querySelector('#gdlg[open]'))sessionStorage.setItem('mr-liste','1')}catch(x){}location.reload()};
 const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o));return localStorage.getItem(KEY)!==null}catch(x){return false}};
 const fetchAll=async()=>{const r=await fetch(DB+'/groupes.json',{cache:'no-store'});if(!r.ok)throw 0;return await r.json()||{}};
 const toast=s=>{const t=document.createElement('div');t.id='favtoast';t.setAttribute('role','alert');t.style.cssText='position:fixed;left:12px;right:12px;z-index:60;background:#ffd23f;color:#111;padding:12px 16px;border-radius:16px;font-weight:700;text-align:center';t.textContent=s;(document.querySelector('dialog[open]')||document.body).appendChild(t);setTimeout(()=>t.remove(),4000)};
@@ -737,14 +736,15 @@ try{const r=await fetch(DB+'/groupes/'+k+'.json',{method:'PUT',body:JSON.stringi
 catch(x){toast('Non enregistré, réessayez dans un instant.')}finally{busy=false}};
 const rm=name=>{if(confirm('Retirer « '+name+' » de vos groupes suivis ?'))put(name,0)};
 const button=(name,label)=>{const b=document.createElement('button');b.type='button';b.className='grm';b.textContent=label;b.setAttribute('aria-label','Retirer '+name);b.onclick=e=>{e.preventDefault();e.stopPropagation();rm(name)};return b};
-const decorate=()=>{document.querySelectorAll('#watch>div').forEach(d=>{if(d.querySelector(':scope>.grm'))return;const n=d.dataset.b||(d.querySelector('b')||{}).textContent;if(n)d.append(button(n,'Retirer ce groupe'))});
-document.querySelectorAll('#gdc .gdw').forEach(d=>{if(!d.querySelector(':scope>.grm'))d.append(button(d.querySelector('.gdb b').textContent,'×'))})};
-const ui=()=>{const h=document.querySelector('#sgr .ghead');if(!h||document.getElementById('gadd'))return;
+const decorate=()=>document.querySelectorAll('#gdc .gdw').forEach(d=>{if(!d.querySelector(':scope>.grm'))d.append(button(d.querySelector('.gdb b').textContent,'×'))});
+const ui=()=>{const q=document.getElementById('gdq');if(!q||document.getElementById('gadd'))return;
 const w=document.createElement('div');w.id='gadd';w.innerHTML='<button type="button">+ Ajouter un groupe</button><form hidden><input type="text" maxlength="60" placeholder="Nom du groupe" aria-label="Nom du groupe à suivre" autocomplete="off" enterkeyhint="done"><button type="submit">Ajouter</button></form>';
-h.after(w);const b=w.firstChild,f=w.lastChild,i=f.querySelector('input');
+q.before(w);const b=w.firstChild,f=w.lastChild,i=f.querySelector('input');
 b.onclick=()=>{b.hidden=true;f.hidden=false;i.focus()};
 f.onsubmit=e=>{e.preventDefault();const n=clean(i.value);if(!slug(n))return toast('Écrivez le nom du groupe.');if(list&&list.some(x=>slug(x)===slug(n)))return toast('Vous suivez déjà ce groupe.');put(n,1)};
-const mo=new MutationObserver(decorate);['watch','gdc'].forEach(id=>{const e=document.getElementById(id);if(e)mo.observe(e,{childList:true})});decorate()};
+const c=document.getElementById('gdc');if(c)new MutationObserver(decorate).observe(c,{childList:true});decorate();
+/* après un ajout ou un retrait, on revient dans la liste */
+try{if(sessionStorage.getItem('mr-liste')){sessionStorage.removeItem('mr-liste');document.getElementById('glbtn').click()}}catch(x){}};
 const sync=async()=>{let n;try{n=await fetchAll()}catch(x){return}
 ui();if(canon(n)!==canon(G)){G=n;if(save(n))reload()}};
 document.addEventListener('DOMContentLoaded',sync);
