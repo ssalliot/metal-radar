@@ -1241,7 +1241,7 @@ body:not([data-pg="edito"]) .pied{display:none}
 <script id="pager">(()=>{
 /* navigation par onglets en bas (22/12, look Braise) : Accueil, Concerts, Festivals, Groupes, Bibiches */
 const main=document.querySelector('main'),q=s=>document.querySelector(s);
-const ALL=[['edito',['#cd','#edito','.top','.jump','#sia']],['s10',['#s10'],'10 jours','n10'],['s12',['#s12'],'Cette année','n12'],['festivals',['#festivals']],['sgr',['#sgr']],['sperso',['#sperso'],'Programme'],['sfav',['#sfav'],'Favoris sans billet','nfav']]
+const ALL=[['edito',['#cd','#edito','.top','.jump','#sia']],['s10',['#s10'],'À côté','n10'],['s12',['#s12'],'Les grandes salles','n12'],['festivals',['#festivals']],['sgr',['#sgr']],['sperso',['#sperso'],'Programme'],['sfav',['#sfav'],'À garder à l’œil','nfav']]
 .map(([id,s,t,n])=>{const els=s.map(q).filter(Boolean);return{id,t,n,els}}).filter(p=>p.els.length);
 const TABS=[['Accueil',['edito'],'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['Concerts',['s10','s12'],'<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['Festivals',['festivals'],'<path d="M3 20L12 4l9 16zM12 4v16M9 20l3-6 3 6"/>'],['Groupes',['sgr'],'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3.500 3.500 0 010 6M17 14c2.500.5 4 2.500 4 6"/>'],['Bibiches',['sperso','sfav'],'<path d="M4 8h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4zM14 8v10"/>']];
 /* accueil : compteurs, édito, coup de cœur, tuiles, anecdote et objet */
