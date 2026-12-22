@@ -658,7 +658,7 @@ section.band#sfav{--bb:#050404}
 </div>
 </section>
 </main>
-<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> mardi 22 décembre 2026 à 12 h 25, générée en 4 minutes environ.</p></div></footer>
+<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> mardi 22 décembre 2026 à 12 h 28, générée en 4 minutes environ.</p></div></footer>
 
 
 <script id="favjs">
@@ -1106,6 +1106,11 @@ main>section.band{margin-top:0;min-height:calc(100vh - 62px)}
 #favs:empty::after{content:"Aucun favori en attente de billet.";color:var(--mute)}
 main>.edito:not(.pg-off){margin-top:16px}
 @media(min-width:1640px){body:not([data-pg="edito"]) .dcol{top:90px}.dcol{overflow:hidden;bottom:20px}}
+/* page des cartes : tout tient à l'écran */
+body[data-pg="rubriques"] main{min-height:0}
+body[data-pg="rubriques"] .pied{display:none}
+body[data-pg="rubriques"] main>.jump{height:calc(100vh - var(--bar,70px));height:calc(100dvh - var(--bar,70px));margin:0;padding:12px 0;gap:10px;grid-template-columns:repeat(var(--jc,2),minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)}
+body[data-pg="rubriques"] .jump a{aspect-ratio:auto!important;min-height:0;padding:10px 12px!important}
 </style>
 <script id="pager">(()=>{
 const main=document.querySelector('main'),q=s=>document.querySelector(s);
@@ -1117,12 +1122,17 @@ const bar=document.createElement('nav');bar.id='pgbar';bar.setAttribute('aria-la
 bar.innerHTML='<div class="wrap"><button type="button" class="pga" id="pgp" aria-label="Page précédente">‹</button><div><button type="button" id="pgt" title="Toutes les rubriques"></button><div id="pgdots"></div></div><button type="button" class="pga" id="pgn" aria-label="Page suivante">›</button></div>';
 document.querySelector('header').before(bar);
 let cur=ALL[0];
+/* répartit les cartes visibles sur toute la hauteur, la dernière complète la rangée */
+const tiles=()=>{const g=q('.jump'),A=[...g.querySelectorAll('a')],V=A.filter(a=>!a.hidden),c=innerWidth>innerHeight?4:2,n=V.length;
+g.style.setProperty('--jc',c);document.body.style.setProperty('--bar',bar.offsetHeight+'px');
+A.forEach(a=>a.style.gridColumn='');if(n%c)V[n-1].style.gridColumn='span '+(c-n%c+1)};
+addEventListener('resize',tiles,true);
 const paint=()=>{const L=pages(),i=L.indexOf(cur);
 ALL.forEach(p=>p.els.forEach(e=>e.classList.toggle('pg-off',p!==cur)));
 document.body.dataset.pg=cur.id;bar.style.setProperty('--pc',cur.c);
 q('#pgt').textContent=cur.t+(nw()&&i>1&&cur.id!=='sia'?' · nouveautés':'');
 q('#pgp').disabled=i<=0;q('#pgn').disabled=i>=L.length-1;
-q('#pgdots').innerHTML=L.map(p=>`<button type="button" data-p="${p.id}" style="--d:${p.c}" aria-label="${p.t}"${p===cur?' aria-current="page"':''}><i></i></button>`).join('')};
+q('#pgdots').innerHTML=L.map(p=>`<button type="button" data-p="${p.id}" style="--d:${p.c}" aria-label="${p.t}"${p===cur?' aria-current="page"':''}><i></i></button>`).join('');tiles()};
 const url=p=>p.id==='edito'?location.pathname+location.search:'#'+p.id;
 const show=(p,push)=>{if(!p)return;const m=q('.bmenu');if(m)m.remove();const moved=p!==cur;cur=p;paint();
 if(moved){history[push?'pushState':'replaceState'](null,'',url(p));scrollTo(0,0);dispatchEvent(new Event('resize'));if(window.upd)upd()}};
