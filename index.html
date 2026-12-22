@@ -1136,6 +1136,12 @@ body:not([data-pg="edito"])>header{display:none}
 .edito{border:1px solid rgba(255,255,255,.1);background:var(--card);border-radius:24px;margin:12px 0 0!important;padding:16px}
 .edito h2{font-size:12px!important;text-transform:uppercase;letter-spacing:.14em;color:var(--acc)}
 .edito p{font-size:15px;margin:0}
+/* couleurs inversées (Seb 22/12) : édito orange, découverte sombre */
+.edito{background:linear-gradient(135deg,#ff7a18,#b3122f);border:0;color:#fff}
+.edito h2,.edito p,.edito b{color:#fff}
+.hero,.hero.hnext{background:var(--card);border:1px solid rgba(255,255,255,.1);color:var(--ink)}
+.hero .tag,.hnext .jbig{color:var(--acc)}
+.hero .btn,.hero .btn.alt{background:var(--acc);color:var(--on)}
 /* tuiles de l'accueil */
 .jump,.jump:has(#jper:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;padding:12px 0 0;margin:0;background:none}
 .jump a{aspect-ratio:auto!important;background:var(--card)!important;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:12px 8px!important;justify-content:flex-start!important;box-shadow:none;overflow:hidden}
