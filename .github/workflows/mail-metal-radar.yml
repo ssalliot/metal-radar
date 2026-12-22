@@ -45,8 +45,8 @@ jobs:
           echo "$OUT"
           echo "new=$(echo "$OUT" | tail -1 | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).new))")" >> "$GITHUB_OUTPUT"
       # Mail arrêté le 18/12 à la demande de Seb : WhatsApp seulement (tools/envoi-mail.mjs gardé pour revenir en arrière).
+      # Toujours lancé : le script ne poste rien s'il n'y a ni nouveauté ni favori sans billet.
       - name: WhatsApp
-        if: steps.g.outputs.new != '0' || steps.p.outputs.test == 'true'
         env:
           WHATSAPP_CALLMEBOT: ${{ secrets.WHATSAPP_CALLMEBOT }}
           GREENAPI_URL: ${{ secrets.GREENAPI_URL }}

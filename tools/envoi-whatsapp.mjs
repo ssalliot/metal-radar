@@ -5,7 +5,7 @@
 // 2) CallMeBot (une clé par personne) : secret WHATSAPP_CALLMEBOT="+336xxxxxxxx:clé,+336yyyyyyyy:clé", Seb en premier,
 //    les envois de test ne partent qu'à la 1re entrée.
 // Numéros, clés et jetons restent dans les secrets GitHub, jamais dans ce dépôt public.
-import fs from 'fs'; import path from 'path';
+import fs from 'fs'; import path from 'path'; import vm from 'vm';
 const [,, dir, n, test] = process.argv;
 const SITE = 'https://ssalliot.github.io/metal-radar/';
 let dest = (process.env.WHATSAPP_CALLMEBOT || '').split(/[,;\s]+/).filter(Boolean).map(e => {
@@ -16,9 +16,34 @@ const greenOn = G.url && G.id && G.token;
 if (G.url && !/^https?:/i.test(G.url)) G.url = 'https://' + G.url;
 try { if (G.url) G.url = new URL(G.url).origin; } catch { console.log('GREENAPI_URL illisible (longueur', G.url.length, ')'); }
 G.id = G.id.replace(/\D/g, '');
-if (!dest.length && !greenOn) { console.log('Aucun secret WhatsApp : pas de WhatsApp.'); process.exit(0); }
+if (!dest.length && !greenOn && !process.env.APERCU) { console.log('Aucun secret WhatsApp : pas de WhatsApp.'); process.exit(0); }
 if (test) dest = dest.slice(0, 1);
 const N = Number(n);
+// Favoris sans billet : liste partagée lue dans la base de la page (FAVDB), billets pris d'après TIX.
+async function favoris() {
+  try {
+    const page = fs.readFileSync(path.join(process.env.GITHUB_WORKSPACE || '.', 'index.html'), 'utf8');
+    const db = process.env.FAVDB || (page.match(/^const FAVDB='([^']*)';/m) || [])[1];
+    if (!db) return [];
+    const tix = vm.runInNewContext((page.match(/^const TIX=(\[.*?\]);/m) || [])[1] || '[]');
+    const r = await fetch(db + '/favoris.json'); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const jour = s => Date.parse(s + 'T00:00:00Z');
+    const auj = jour(new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' }));
+    return Object.values(await r.json() || {})
+      .filter(x => x && /^\d{4}-\d\d-\d\d$/.test(x.d) && typeof x.n === 'string' && jour(x.d) >= auj
+        && !tix.some(([d, t]) => d === x.d && x.n.toLowerCase().includes(t.toLowerCase())))
+      .sort((a, b) => a.d < b.d ? -1 : 1)
+      .map(x => {
+        const j = Math.round((jour(x.d) - auj) / 864e5);
+        // liste modifiable par tous : pas de mise en forme ni de lien glissés dans le message
+        const nom = x.n.replace(/[\s*_~`]+/g, ' ').replace(/(https?:\/\/|www\.)\S*/gi, '').trim().slice(0, 80);
+        const date = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(jour(x.d));
+        return `${j ? 'J-' + j : 'Jour J'} · ${nom} (${date})`;
+      });
+  } catch (e) { console.log('Favoris illisibles :', e.message); return []; }
+}
+const F = await favoris();
+if (!N && !F.length && !test) { console.log('Ni nouveauté ni favori : pas de WhatsApp.'); process.exit(0); }
 const LIEN = SITE + '#nouveautes'; // ouvre la page avec la carte « Nouveautés » déjà sélectionnée
 // Une ligne courte par nouveauté, rangée par section (texte brut des lignes de la page, cf. mail-html.mjs)
 const propre = t => t.replace(/Nouveaux?|Nouveau/g, '').replace(/\s+/g, ' ').replace(/\s*·\s*$/, '').trim();
@@ -41,8 +66,11 @@ for (const [id, emo, titre] of SECTIONS) {
   const plus = L.length > MAXSEC ? ` +${L.length - MAXSEC}` : '';
   corps.push('', `${emo} *${titre} :*`, `_${L.slice(0, MAXSEC).join(', ')}_${plus}`);
 }
-const msg = [`🤘 *${test ? '[Test] ' : ''}${N} nouveauté${N > 1 ? 's' : ''} métal*`, LIEN, ...corps].join('\n');
+if (F.length) corps.push('', '⭐ *Favoris, billets à prendre :*', ...F.slice(0, MAXSEC), ...(F.length > MAXSEC ? [`+${F.length - MAXSEC} autres`] : []));
+const titre = N || test ? `${N} nouveauté${N > 1 ? 's' : ''} métal` : 'Vos favoris métal';
+const msg = [`🤘 *${test ? '[Test] ' : ''}${titre}*`, N || test ? LIEN : SITE, ...corps].join('\n');
 console.log(msg);
+if (process.env.APERCU) process.exit(0); // essai : message affiché, rien d'envoyé
 let ok = 0, total = dest.length;
 if (greenOn) {
   total++;
