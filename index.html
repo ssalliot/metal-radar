@@ -572,7 +572,7 @@ section.band#sfav{--bb:#050404}
 <!-- écran de lancement (22/12) : image choisie selon le format de l’écran (téléphone, iPad portrait et paysage, 16/9), 2 secondes, sans la bannière sur l'accueil -->
 <style>#splash{position:fixed;inset:0;z-index:1000;background:#100b12;transition:opacity .4s}#splash img{display:block;width:100%;height:100%;object-fit:cover}#splash picture{display:block;width:100%;height:100%}#splash.out{opacity:0;pointer-events:none}</style>
 <div id="splash" aria-hidden="true"><picture><source media="(max-aspect-ratio:13/20)" srcset="splash-1.jpg"><source media="(max-aspect-ratio:1/1)" srcset="splash-ipad-portrait-1.jpg"><source media="(max-aspect-ratio:154/100)" srcset="splash-ipad-paysage-1.jpg"><img src="splash-16x9-1.jpg" alt=""></picture></div>
-<script>(()=>{const s=document.getElementById('splash'),i=s.querySelector('img');let t;const out=()=>{s.classList.add('out');setTimeout(()=>s.remove(),450)};const go=()=>{clearTimeout(t);t=setTimeout(out,2000)};t=setTimeout(out,5000);i.onerror=()=>{clearTimeout(t);s.remove()};if(i.complete&&i.naturalWidth)go();else i.onload=go})()</script>
+<script>(()=>{const s=document.getElementById('splash'),i=s.querySelector('img');let t;try{if(sessionStorage.getItem('mr-nosplash')){sessionStorage.removeItem('mr-nosplash');s.remove();return}}catch(x){}const out=()=>{s.classList.add('out');setTimeout(()=>s.remove(),450)};const go=()=>{clearTimeout(t);t=setTimeout(out,2000)};t=setTimeout(out,5000);i.onerror=()=>{clearTimeout(t);s.remove()};if(i.complete&&i.naturalWidth)go();else i.onload=go})()</script>
 <div class="deco" aria-hidden="true"><div class="dcol dl"></div><div class="dcol dr"></div></div>
 
 <header><h1 class="hello">Salut les Bibiches.</h1>
@@ -708,6 +708,48 @@ document.addEventListener('DOMContentLoaded',()=>{new MutationObserver(paint).ob
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 })();
 </script>
+<style id="grpcss">
+#gadd{margin:4px 0 10px}#gadd>button,#gadd form button{min-height:46px;border-radius:30px;border:0;background:var(--acc);color:var(--on);font:800 14px var(--bf);cursor:pointer;padding:0 18px}
+#gadd>button{width:100%}#gadd form{display:flex;gap:8px}#gadd input{flex:1;min-width:0;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-family:var(--bf)}
+#gadd form[hidden],#gadd>button[hidden]{display:none}
+#watch>div>.grm{grid-column:1/-1;justify-self:end}
+.grm{border:1px solid var(--line);border-radius:30px;background:none;color:var(--mute);font:600 11.5px var(--bf);padding:6px 12px;cursor:pointer}
+.gdw>.grm{position:absolute;right:6px;top:6px;width:28px;height:28px;padding:0;font-size:17px;line-height:1}.gdw>.gdb{padding-right:36px}
+</style>
+<script id="groupesjs">
+// Groupes suivis partagés : ajouts et retraits enregistrés dans la base (/groupes), appliqués à la liste FAV de la page.
+(()=>{
+const KEY='mr-groupes',DB=typeof FAVDB==='string'?FAVDB:'';
+const slug=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80);
+const clean=n=>String(n).replace(/[<>"`\\{}]/g,'').replace(/\s+/g,' ').trim().slice(0,60);
+let G={};try{G=JSON.parse(localStorage.getItem(KEY))||{}}catch(x){}
+let list=null;
+window.GRPAPPLY=L=>{list=L;Object.values(G).forEach(x=>{const n=x&&clean(x.n||'');if(!n)return;const i=L.findIndex(b=>slug(b)===slug(n));if(x.s===0){if(i>=0)L.splice(i,1)}else if(i<0)L.push(n)})};
+if(!DB)return;
+const canon=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k].n,o[k].s]));
+const reload=()=>{try{sessionStorage.setItem('mr-nosplash','1')}catch(x){}location.reload()};
+const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o));return localStorage.getItem(KEY)!==null}catch(x){return false}};
+const fetchAll=async()=>{const r=await fetch(DB+'/groupes.json',{cache:'no-store'});if(!r.ok)throw 0;return await r.json()||{}};
+const toast=s=>{const t=document.createElement('div');t.id='favtoast';t.setAttribute('role','alert');t.style.cssText='position:fixed;left:12px;right:12px;z-index:60;background:#ffd23f;color:#111;padding:12px 16px;border-radius:16px;font-weight:700;text-align:center';t.textContent=s;(document.querySelector('dialog[open]')||document.body).appendChild(t);setTimeout(()=>t.remove(),4000)};
+let busy=false;
+const put=async(name,s)=>{if(busy)return;busy=true;const k=slug(name);
+try{const r=await fetch(DB+'/groupes/'+k+'.json',{method:'PUT',body:JSON.stringify({n:name,s})});if(!r.ok)throw 0;G=await fetchAll();if(save(G))reload();else toast('Enregistré. Rechargez la page.')}
+catch(x){toast('Non enregistré, réessayez dans un instant.')}finally{busy=false}};
+const rm=name=>{if(confirm('Retirer « '+name+' » de vos groupes suivis ?'))put(name,0)};
+const button=(name,label)=>{const b=document.createElement('button');b.type='button';b.className='grm';b.textContent=label;b.setAttribute('aria-label','Retirer '+name);b.onclick=e=>{e.preventDefault();e.stopPropagation();rm(name)};return b};
+const decorate=()=>{document.querySelectorAll('#watch>div').forEach(d=>{if(d.querySelector(':scope>.grm'))return;const n=d.dataset.b||(d.querySelector('b')||{}).textContent;if(n)d.append(button(n,'Retirer ce groupe'))});
+document.querySelectorAll('#gdc .gdw').forEach(d=>{if(!d.querySelector(':scope>.grm'))d.append(button(d.querySelector('.gdb b').textContent,'×'))})};
+const ui=()=>{const h=document.querySelector('#sgr .ghead');if(!h||document.getElementById('gadd'))return;
+const w=document.createElement('div');w.id='gadd';w.innerHTML='<button type="button">+ Ajouter un groupe</button><form hidden><input type="text" maxlength="60" placeholder="Nom du groupe" aria-label="Nom du groupe à suivre" autocomplete="off" enterkeyhint="done"><button type="submit">Ajouter</button></form>';
+h.after(w);const b=w.firstChild,f=w.lastChild,i=f.querySelector('input');
+b.onclick=()=>{b.hidden=true;f.hidden=false;i.focus()};
+f.onsubmit=e=>{e.preventDefault();const n=clean(i.value);if(!slug(n))return toast('Écrivez le nom du groupe.');if(list&&list.some(x=>slug(x)===slug(n)))return toast('Vous suivez déjà ce groupe.');put(n,1)};
+const mo=new MutationObserver(decorate);['watch','gdc'].forEach(id=>{const e=document.getElementById(id);if(e)mo.observe(e,{childList:true})});decorate()};
+const sync=async()=>{let n;try{n=await fetchAll()}catch(x){return}
+ui();if(canon(n)!==canon(G)){G=n;if(save(n))reload()}};
+document.addEventListener('DOMContentLoaded',sync);
+})();
+</script>
 <script>
 const YTI='<svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>',SPI='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M6 9.2c4-1.2 8.6-.8 12 1.1M6.8 12.6c3.3-.9 7-.6 9.8 1M7.6 15.8c2.6-.7 5.4-.4 7.6.8" stroke="#000" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg>';const spq=q=>'https://open.spotify.com/search/'+encodeURIComponent(String(q).replace(/\b(live|band|bandcamp|groupe|symphonic|Marshall Records)\b/gi,'').replace(/\s+/g,' ').trim());
 const spa=a=>String(a).split(':').pop().split(/ \+ | • |, /)[0].trim();
@@ -727,7 +769,7 @@ const vic=v=>{const z=vsz(v);return ''};
 {
 const BIGB=new Set(['Metallica','Iron Maiden',"Guns N' Roses",'Foo Fighters','Slipknot','System of a Down','Korn','Pantera','Judas Priest','Mötley Crüe','Scorpions','Blink-182','Bring Me The Horizon','Evanescence','Gojira','Megadeth','Avenged Sevenfold','Limp Bizkit','Within Temptation','Sabaton','Volbeat','Electric Callboy','Faith No More','Alice Cooper','Marilyn Manson','Fall Out Boy','The Offspring','Papa Roach','Babymetal','Royal Blood','Airbourne','Queens of the Stone Age','Twenty One Pilots','Indochine','Shaka Ponk','The Prodigy','Tool','Bruce Dickinson','Bullet For My Valentine','The Smashing Pumpkins','Lynyrd Skynyrd','Europe','Helloween','Slash','Biffy Clyro','Green Day','Apocalyptica','Five Finger Death Punch']);
 const BIG=new Set(['Hellfest','Wacken Open Air','Graspop Metal Meeting','Download Festival','Rock am Ring','Nova Rock','Summer Breeze','Copenhell','Resurrection Fest','Sweden Rock Festival']);
-const FAV=["Metallica", "Machine Head", "Guns N' Roses", "Ultra Vomit", "Shaka Ponk", "Indochine", "Limp Bizkit", "Twenty One Pilots", "Lofofora", "Last Train", "Biffy Clyro", "Pantera", "Iron Maiden", "Battle Beast", "Volbeat", "Epica", "Clutch", "System of a Down", "Amon Amarth", "Korn", "FFF", "Electric Callboy", "Megadeth", "Pleymo", "Sabaton", "The Offspring", "Enhancer", "Mass Hysteria", "Alice Cooper", "The Pretty Reckless", "Sepultura", "Cavalera", "Anthrax", "Mastodon", "Down", "Igorrr", "Lost in Kiev", "Foo Fighters", "Queens of the Stone Age", "Slipknot", "Babymetal", "Sex Pistols", "Body Count", "Biohazard", "Suicidal Tendencies", "Cradle of Filth", "Slash", "Blink-182", "Gojira", "Landmvrks", "Rise of the Northstar", "Marilyn Manson", "Bruce Dickinson", "Les Wampas", "Children of Bodom", "Eiffel", "Yarol Poupaud", "No One Is Innocent", "Apocalyptica", "Within Temptation", "The Smashing Pumpkins", "The Warning", "Airbourne", "The Killers"];
+const FAV=["Metallica", "Machine Head", "Guns N' Roses", "Ultra Vomit", "Shaka Ponk", "Indochine", "Limp Bizkit", "Twenty One Pilots", "Lofofora", "Last Train", "Biffy Clyro", "Pantera", "Iron Maiden", "Battle Beast", "Volbeat", "Epica", "Clutch", "System of a Down", "Amon Amarth", "Korn", "FFF", "Electric Callboy", "Megadeth", "Pleymo", "Sabaton", "The Offspring", "Enhancer", "Mass Hysteria", "Alice Cooper", "The Pretty Reckless", "Sepultura", "Cavalera", "Anthrax", "Mastodon", "Down", "Igorrr", "Lost in Kiev", "Foo Fighters", "Queens of the Stone Age", "Slipknot", "Babymetal", "Sex Pistols", "Body Count", "Biohazard", "Suicidal Tendencies", "Cradle of Filth", "Slash", "Blink-182", "Gojira", "Landmvrks", "Rise of the Northstar", "Marilyn Manson", "Bruce Dickinson", "Les Wampas", "Children of Bodom", "Eiffel", "Yarol Poupaud", "No One Is Innocent", "Apocalyptica", "Within Temptation", "The Smashing Pumpkins", "The Warning", "Airbourne", "The Killers"]; window.GRPAPPLY&&GRPAPPLY(FAV);
 const fk=new Set(FAV.map(s=>s.toLowerCase()));
 const isF=n=>fk.has(n.trim().toLowerCase());
 const cf=n=>FAV.find(x=>x.toLowerCase()===n.trim().toLowerCase());
