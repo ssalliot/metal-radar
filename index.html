@@ -659,7 +659,7 @@ section.band#sfav{--bb:#050404}
 </div>
 </section>
 </main>
-<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> mardi 22 décembre 2026 à 12 h 30, générée en 4 minutes environ.</p></div></footer>
+<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> mardi 22 décembre 2026 à 12 h 58, générée en 4 minutes environ.</p></div></footer>
 
 
 <script id="favjs">
@@ -1107,7 +1107,16 @@ main>section.band{margin-top:0;min-height:calc(100vh - 62px)}
 #favs:empty::after{content:"Aucun favori en attente de billet.";color:var(--mute)}
 main>.edito:not(.pg-off){margin-top:16px}
 @media(min-width:1640px){body:not([data-pg="edito"]) .dcol{top:90px}.dcol{overflow:hidden;bottom:20px}}
-#gopen{display:none!important}
+#gopen,main .more{display:none!important}
+/* filtres : contrôle segmenté (22/12) */
+main section.band .filters{display:inline-flex;flex-wrap:wrap;max-width:100%;gap:2px;padding:4px;margin:0 0 18px;background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.1);border-radius:12px}
+main section.band .filters button{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 14px;background:transparent;border:0;border-radius:8px;color:#d9d2c6;font:600 13.5px/1 Inter,sans-serif;letter-spacing:.01em;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+main section.band .filters button:hover{background:rgba(255,255,255,.08);color:#fff}
+main section.band .filters button[aria-pressed=true]{background:var(--c);color:#111;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+main section.band .filters .fnw::before{content:"";width:6px;height:6px;border-radius:50%;background:#f5e6c8}
+main section.band .filters .fnw[aria-pressed=true]{background:#f5e6c8;color:#111}
+main section.band .filters .fnw[aria-pressed=true]::before{background:#111}
+@media(max-width:600px){main section.band .filters{display:flex}main section.band .filters button{padding:0 8px;font-size:13px}main section.band #wsort{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* page des cartes : tout tient à l'écran */
 body[data-pg="rubriques"] main{min-height:0}
 body[data-pg="rubriques"] .pied{display:none}
