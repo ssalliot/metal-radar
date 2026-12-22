@@ -664,7 +664,7 @@ section.band#sfav{--bb:#050404}
 
 <script id="favjs">
 // Favoris partagés : base Firebase Realtime Database (lecture et écriture publiques, limitées à /favoris). Vide = favoris masqués.
-const FAVDB='';
+const FAVDB='https://metal-radar-ssa-default-rtdb.europe-west1.firebasedatabase.app';
 (()=>{
 const on=!!FAVDB,MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 const e=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
