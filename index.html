@@ -658,7 +658,7 @@ section.band#sfav{--bb:#050404}
 </div>
 </section>
 </main>
-<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> mardi 22 décembre 2026 à 9 h 47, générée en 4 minutes environ.</p></div></footer>
+<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> mardi 22 décembre 2026 à 12 h 20, générée en 4 minutes environ.</p></div></footer>
 
 
 <script id="favjs">
@@ -1086,5 +1086,80 @@ const mk=(s,poster)=>{if(poster)return PRE;const nm=s.replace(/\b(live|band)\b/g
 const q=(s,n,must)=>fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=40&gsroffset='+Math.floor(Math.random()*(n||120))+'&gsrsearch='+encodeURIComponent(s+' filetype:bitmap filew:>900')+'&prop=imageinfo&iiprop=size|mime|url&iiurlwidth=1920').then(r=>r.json()).then(j=>Object.values((j.query||{}).pages||{}).filter(p=>p.imageinfo&&/jpeg|png/.test(p.imageinfo[0].mime)&&!sset.has(p.title)&&!/logo|map|diagram|signature|icon|ticket stub/i.test(p.title)&&!BL.test(p.title)&&(!must||must.test(p.title.replace(/_/g,' ')))).map(p=>[p.title.replace(/^File:/,''),p.imageinfo[0].thumburl||''])).catch(()=>[]);
 const grab=async(L,n,poster)=>{const out=[],used=new Set();for(let t=0;t<n*3&&out.length<n;t++){const term=pk(L);if(used.has(term)&&t<n*2)continue;used.add(term);const mu=mk(term,poster);let r=await q(term,poster?60:150,mu);if(!r.length)r=await q(term,1,mu);if(r.length){const [f,bu]=pk(r);if(!out.some(x=>x[0]===f))out.push([f,cap(f),poster?1:0,bu])}}return out};
 (async()=>{const [lp,lo]=await Promise.all([grab(PH,8,0),grab(PO,4,1)]);if(lp.length<4){if(!drawn){draw();drawn=true}return}const ph2=lp.concat(ph).slice(0,8),po2=lo.concat(po).slice(0,4);const b=[ph2[0],po2[0],ph2[1],ph2[2],po2[1],ph2[3],po2[2],ph2[4],ph2[5],po2[3],ph2[6],ph2[7]];b.forEach(x=>sset.add('File:'+x[0]));try{localStorage.setItem(SK,JSON.stringify([...sset].slice(-3000)))}catch(e){}a.splice(0,12,...b);S=a.slice(0,12);drawn=true;draw()})();}})()</script>
+<style id="pgcss">
+/* navigation par pages (22/12) : une rubrique par page, swipe sur écran tactile */
+.pg-off{display:none!important}
+html{scroll-behavior:auto}
+#pgbar{position:sticky;top:0;z-index:20;background:rgba(15,14,13,.96);border-bottom:1px solid var(--line);padding:6px 0 0}
+#pgbar .wrap{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}
+#pgbar button{background:none;border:0;color:var(--ink);cursor:pointer;padding:0}
+#pgbar .pga{height:44px;font:400 30px/1 Inter,sans-serif}
+#pgbar .pga:disabled{opacity:.2;cursor:default}
+#pgt{display:block;width:100%;font:400 19px/1.2 Anton,Impact,sans-serif!important;text-transform:uppercase;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--pc,var(--ink))!important}
+#pgdots{display:flex;justify-content:center}
+#pgdots button{width:22px;height:18px;display:grid;place-items:center}
+#pgdots i{width:7px;height:7px;border-radius:50%;background:var(--d);opacity:.35}
+#pgdots [aria-current] i{opacity:1;width:18px;border-radius:4px}
+body:not([data-pg="edito"])>header{display:none}
+main{min-height:calc(100vh - 80px)}
+main>section.band{margin-top:0;min-height:calc(100vh - 62px)}
+#favs:empty::after{content:"Aucun favori en attente de billet.";color:var(--mute)}
+main>.edito:not(.pg-off){margin-top:16px}
+@media(min-width:1640px){body:not([data-pg="edito"]) .dcol{top:90px}.dcol{overflow:hidden;bottom:20px}}
+</style>
+<script id="pager">(()=>{
+const main=document.querySelector('main'),q=s=>document.querySelector(s);
+const ALL=[['edito','Édito',['#edito','.top'],'#efe6d4'],['rubriques','Rubriques',['.jump'],'#efe6d4'],['sperso','Les Bibiches',['#sperso']],['sfav','Favoris',['#sfav']],['s10','À côté',['#s10']],['s12','Cette année',['#s12']],['festivals','Festivals',['#festivals']],['sgr','Groupes',['#sgr']],['sia','Pour finir',['#sia']]]
+.map(([id,t,s,c])=>{const els=s.map(q).filter(Boolean);return{id,t,els,c:c||(els[0]&&els[0].style.getPropertyValue('--c'))||'#efe6d4'}}).filter(p=>p.els.length);
+const nw=()=>document.body.classList.contains('nwmode');
+const pages=()=>ALL.filter(p=>!p.els[0].hidden&&!(p.id==='sperso'&&nw()));
+const bar=document.createElement('nav');bar.id='pgbar';bar.setAttribute('aria-label','Pages');
+bar.innerHTML='<div class="wrap"><button type="button" class="pga" id="pgp" aria-label="Page précédente">‹</button><div><button type="button" id="pgt" title="Toutes les rubriques"></button><div id="pgdots"></div></div><button type="button" class="pga" id="pgn" aria-label="Page suivante">›</button></div>';
+main.before(bar);
+let cur=ALL[0];
+const paint=()=>{const L=pages(),i=L.indexOf(cur);
+ALL.forEach(p=>p.els.forEach(e=>e.classList.toggle('pg-off',p!==cur)));
+document.body.dataset.pg=cur.id;bar.style.setProperty('--pc',cur.c);
+q('#pgt').textContent=cur.t+(nw()&&i>1&&cur.id!=='sia'?' · nouveautés':'');
+q('#pgp').disabled=i<=0;q('#pgn').disabled=i>=L.length-1;
+q('#pgdots').innerHTML=L.map(p=>`<button type="button" data-p="${p.id}" style="--d:${p.c}" aria-label="${p.t}"${p===cur?' aria-current="page"':''}><i></i></button>`).join('')};
+const url=p=>p.id==='edito'?location.pathname+location.search:'#'+p.id;
+const show=(p,push)=>{if(!p)return;const m=q('.bmenu');if(m)m.remove();const moved=p!==cur;cur=p;paint();
+if(moved){history[push?'pushState':'replaceState'](null,'',url(p));scrollTo(0,0);dispatchEvent(new Event('resize'));if(window.upd)upd()}};
+const step=d=>{const L=pages();return L[L.indexOf(cur)+d]};
+const anim=(els,from,to,ms)=>Promise.all(els.map(e=>e.animate?e.animate([{transform:`translateX(${from}px)`},{transform:`translateX(${to}px)`}],{duration:ms,easing:'ease-out'}).finished.catch(()=>{}):0));
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+let busy=false;
+const slide=async(d,x=0)=>{const p=step(d);if(!p||busy)return;if(still.matches){show(p);return}busy=true;const w=innerWidth;
+try{await anim(cur.els,x,-d*w*.6,110);cur.els.forEach(e=>e.style.transform='');show(p);await anim(p.els,d*w*.5,0,170)}finally{busy=false}};
+const pageOf=el=>el&&ALL.find(p=>p.els.some(e=>e===el||e.contains(el)));
+/* tout défilement demandé par la page (cartes, Nouveautés, liste des groupes) ouvre d'abord la bonne page */
+const siv=Element.prototype.scrollIntoView;
+Element.prototype.scrollIntoView=function(o){const p=pageOf(this);if(p){show(p);if(p.els.includes(this)){scrollTo(0,0);return}}siv.call(this,o)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||a.getAttribute('href').length<2)return;const p=pageOf(document.getElementById(a.getAttribute('href').slice(1)));if(p){e.preventDefault();show(p,true)}});
+q('#pgp').onclick=()=>show(step(-1));q('#pgn').onclick=()=>show(step(1));
+q('#pgt').onclick=()=>show(ALL.find(p=>p.id==='rubriques'),true);
+q('#pgdots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(ALL.find(p=>p.id===b.dataset.p))});
+const fromHash=()=>{const h=location.hash.slice(1);if(/^nouveaut/i.test(h))return;const p=h?ALL.find(p=>p.id===h)||pageOf(document.getElementById(h)):ALL[0];if(p){cur=p;paint();scrollTo(0,0);dispatchEvent(new Event('resize'));if(window.upd)upd()}};
+addEventListener('popstate',fromHash);addEventListener('hashchange',fromHash);
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft')show(step(-1));if(e.key==='ArrowRight')show(step(1))});
+/* swipe */
+let T=null;
+const reset=()=>{if(T&&T.h)cur.els.forEach(e=>e.style.transform='');T=null};
+document.addEventListener('touchstart',e=>{reset();if(busy||e.touches.length!==1||e.target.closest('dialog,.bmenu,input,textarea,select,#pgbar')||(window.visualViewport&&visualViewport.scale>1.05))return;
+for(let n=e.target;n&&n!==document.body;n=n.parentElement)if(n.scrollWidth>n.clientWidth+1&&/auto|scroll/.test(getComputedStyle(n).overflowX))return;
+const t=e.touches[0];T={x:t.clientX,y:t.clientY,dx:0,h:false,t:Date.now()}},{passive:true});
+document.addEventListener('touchmove',e=>{if(!T)return;if(e.touches.length!==1){reset();return}const t=e.touches[0],dx=t.clientX-T.x,dy=t.clientY-T.y;
+if(!T.h){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dx)<Math.abs(dy)*1.4){T=null;return}T.h=true}
+if(e.cancelable)e.preventDefault();T.dx=dx;const x=step(dx<0?1:-1)?dx:dx/4;cur.els.forEach(n=>n.style.transform=`translateX(${x}px)`)},{passive:false});
+document.addEventListener('touchend',()=>{if(!T||!T.h){T=null;return}const{dx,t}=T,d=dx<0?1:-1,go=step(d)&&(Math.abs(dx)>Math.min(90,innerWidth*.22)||(Math.abs(dx)>30&&Date.now()-t<300));
+if(go){T=null;slide(d,dx)}else{const els=cur.els;reset();anim(els,dx/(step(d)?1:4),0,150)}});
+document.addEventListener('touchcancel',reset);
+/* pages qui apparaissent ou disparaissent (favoris, agenda, Nouveautés) */
+const mo=new MutationObserver(()=>{if(!pages().includes(cur))cur=ALL[0];paint()});
+ALL.forEach(p=>mo.observe(p.els[0],{attributes:true,attributeFilter:['hidden']}));
+mo.observe(document.body,{attributes:true,attributeFilter:['class']});
+paint();fromHash();
+})()</script>
 </body>
 </html>
