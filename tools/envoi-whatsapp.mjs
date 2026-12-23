@@ -55,7 +55,7 @@ const nom = ({ id, text }) => {
   if (id === 'sgr') return propre(L[0] || '');
   return propre(L[0] || '');
 };
-const SECTIONS = [['s10', '🔴', 'Les 10 prochains jours'], ['s12', '🔵', 'Grandes salles'], ['festivals', '🟣', 'Festivals'], ['sgr', '🟠', 'Vos groupes']];
+const SECTIONS = [['s10', '🔴', 'Les petits bars'], ['s12', '🔵', 'Grandes salles'], ['festivals', '🟣', 'Festivals'], ['sgr', '🟠', 'Vos groupes']];
 let items = [];
 try { items = JSON.parse(fs.readFileSync(path.join(dir, 'nouveautes.json'), 'utf8')); } catch {}
 const MAXSEC = 10;
