@@ -621,8 +621,8 @@ section.band#sfav{--bb:#050404}
 <section class="band" id="s10" style="--c:#e3261b">
 <div class="bh"><span class="kick">À côté de chez vous</span><h2>Les petits bars</h2><span class="cnt" id="c10"></span></div>
 <div class="filters" id="filters">
-<button data-f="all">Tout</button>
-<button data-f="we" aria-pressed="true">Ce week-end</button>
+<button data-f="all" aria-pressed="true">Tout</button>
+<button data-f="we">Ce week-end</button>
 <button data-f="nw" class="fnw" hidden>Nouveau</button>
 </div>
 <div class="list clip open" id="week"></div>
@@ -898,7 +898,7 @@ const hlx=s=>{let h=esc(s);names(s).filter(isF).forEach(n=>{h=h.replace(esc(n),'
 const card=g=>{const x=dt(g.d);return `<article class="gig"><div class="day"><b>${x.getDate()}</b><span>${DAY[x.getDay()]} ${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][x.getMonth()]}</span>${vic(g.v)}</div><div class="gh"><span class="score${g.s>=4?' hi':''}">${g.s}/5 · ${lbl(g.s)}</span>${hasN(g.d,g.a)?NWB:''}${hasT(g.d,g.a)?TKB:''}<h3>${hlx(g.a)}</h3><div class="where">${esc(g.v)}${g.t?' · '+g.t:''}${g.p?' · '+esc(g.p):''}</div></div><p>${esc(g.x)}</p><div class="act">${icb(yt(g.q),spa(g.a),g.a)}<a target="_blank" rel="noopener" href="${g.u}">Infos</a>${fvb(g.d,g.a,g.v,g.u)}</div></article>`};
 const WE=(()=>{const n=new Date();n.setHours(12,0,0,0);const d=n.getDay();const f=new Date(n);f.setDate(n.getDate()+(d===6?-1:d===0?-2:(5-d)));return [0,1,2].map(i=>{const x=new Date(f);x.setDate(f.getDate()+i);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')})})();
 const tests={big:()=>true,all:()=>true,we:g=>WE.includes(g.d),top:g=>g.s>=4,nw:g=>hasN(g.d,g.a),free:g=>g.p==='Gratuit'};
-let cur='we',curN=false;
+let cur='all',curN=false;
 const NONE='<p class="nonew">Aucune nouveauté avec ce filtre.</p>';
 const render=()=>{const wl=(cur==='big'?W.slice().sort((a,b)=>(b.fb?1:0)-(a.fb?1:0)||b.s-a.s||(a.d<b.d?-1:1)):W).filter(tests[cur]).filter(g=>!curN||tests.nw(g)).slice(0,cur==='big'?4:99);window.SLW=wl;if(window.ST10)ST10();document.getElementById('week').innerHTML=wl.map(card).join('')||(curN?NONE:'');document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==='nw'?curN:b.dataset.f===cur))};
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f==='nw')curN=!curN;else cur=b.dataset.f;render()});
@@ -1347,6 +1347,14 @@ main section#s12.band #ysort.filters .fnw:not([hidden]){flex:none;margin:0 2px 0
 .cib[aria-expanded=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 .cib em{position:absolute;top:-4px;right:-4px;min-width:19px;padding:1px 4px;border-radius:12px;background:var(--acc);color:var(--on);font:800 11px/17px var(--bf);font-style:normal;text-align:center}
 #wqbox[hidden]{display:none}
+/* stats, loupe et liste à la taille du sélecteur Paris / France / Europe, icônes à droite (Seb 25/12) */
+.cbar .cnt .ch{box-sizing:border-box;height:60px;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:0 12px!important;border-radius:30px!important;font-size:12px!important;line-height:1.1}
+.cbar .cnt .ch b{font-size:20px;line-height:1;margin:0}
+.cbar .cib{width:60px;height:60px}
+.cbar{width:100%;align-self:stretch;box-sizing:border-box}.cbar .cnt{flex-wrap:nowrap!important}
+.cbar #sbtn{margin-left:auto}
+.cbar .cib svg{width:28px;height:28px}
+.cbar .cib em{top:-2px;right:-2px}
 </style>
 <script id="pager">(()=>{
 /* navigation par onglets en bas (22/12, look Braise) : Accueil, Salles, Groupes, Festivals, Bibiches */
