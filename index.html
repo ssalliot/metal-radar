@@ -410,8 +410,9 @@ footer p{max-width:80ch}
 .gdlg .gk{display:inline-block;background:#f39a2b;color:#1a0f02;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:4px}
 .gdlg h3{margin:8px 0 2px;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,5vw,48px);line-height:1;color:#f39a2b}
 .gdlg #gds{margin:4px 0 0;font-size:14px;color:#e8d9c4}.gdlg #gds b{color:#f39a2b}
-.gdlg .gx{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,154,43,.6);background:rgba(0,0,0,.25);color:#f39a2b;font-size:26px;line-height:1;cursor:pointer;padding:0}
-.gdlg .gx:hover{background:#f39a2b;color:#1a0f02}
+.gdlg .gx{flex:none;width:44px;height:44px;margin:-6px -10px 0 0;border:0;background:none;color:var(--ink);font-size:32px;font-weight:300;line-height:1;cursor:pointer;padding:0}
+.gdlg:focus{outline:none}
+.gdlg .gx:hover{color:#f39a2b}
 #gdq{display:block;width:calc(100% - 48px);margin:0 24px 8px;padding:11px 14px;border-radius:10px;border:1px solid rgba(243,154,43,.45);background:rgba(0,0,0,.35);color:var(--ink);font:500 15px Inter,sans-serif}
 #gdq:focus{outline:none;border-color:#f39a2b}
 #wq{display:block;width:100%;box-sizing:border-box;margin:0 0 12px;padding:12px 16px;border-radius:30px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 16px var(--bf)}
@@ -722,9 +723,13 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 })();
 </script>
 <style id="grpcss">
-#gadd{margin:0 24px 8px}#gadd>button,#gadd form button{min-height:46px;border-radius:30px;border:0;background:var(--acc);color:var(--on);font:800 14px var(--bf);cursor:pointer;padding:0 18px}
-#gadd>button{width:100%}#gadd form{display:flex;gap:8px}#gadd input{flex:1;min-width:0;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-family:var(--bf)}
-#gadd form[hidden],#gadd>button[hidden]{display:none}
+#gadd{margin:0}#gadd form button{min-height:46px;border-radius:30px;border:0;background:var(--acc);color:var(--on);font:800 14px var(--bf);cursor:pointer;padding:0 18px}
+.gsr{display:flex;gap:10px;margin:0 24px 8px}
+.gsr #gdqbox{flex:1;min-width:0;margin:0}
+.gsr #gdq{height:48px}
+.gsr .gplus{flex:none;width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:12px;background:var(--acc);color:var(--on);cursor:pointer}
+.gsr .gplus svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}#gadd form{display:flex;gap:8px;margin:0 24px 10px}#gadd input{flex:1;min-width:0;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-family:var(--bf)}
+#gadd form[hidden]{display:none}
 .grm{border:1px solid var(--line);border-radius:30px;background:none;color:var(--mute);font:600 11.5px var(--bf);padding:6px 12px;cursor:pointer}
 .gdw>.grm{position:absolute;right:6px;top:6px;width:28px;height:28px;padding:0;font-size:17px;line-height:1}.gdw>.gdb{padding-right:36px}
 </style>
@@ -751,9 +756,9 @@ const rm=name=>{if(confirm('Retirer « '+name+' » de vos groupes suivis ?'))put
 const button=(name,label)=>{const b=document.createElement('button');b.type='button';b.className='grm';b.textContent=label;b.setAttribute('aria-label','Retirer '+name);b.onclick=e=>{e.preventDefault();e.stopPropagation();rm(name)};return b};
 const decorate=()=>document.querySelectorAll('#gdc .gdw').forEach(d=>{if(!d.querySelector(':scope>.grm'))d.append(button(d.querySelector('.gdb b').textContent,'×'))});
 const ui=()=>{const q=document.getElementById('gdq');if(!q||document.getElementById('gadd'))return;
-const w=document.createElement('div');w.id='gadd';w.innerHTML='<button type="button">+ Ajouter un groupe</button><form hidden><input type="text" maxlength="60" placeholder="Nom du groupe" aria-label="Nom du groupe à suivre" autocomplete="off" enterkeyhint="done"><button type="submit">Ajouter</button></form>';
-(q.closest('.sbox')||q).before(w);const b=w.firstChild,f=w.lastChild,i=f.querySelector('input');
-b.onclick=()=>{b.hidden=true;f.hidden=false;i.focus()};
+const w=document.createElement('div');w.id='gadd';w.innerHTML='<button type="button" class="gplus" aria-label="Ajouter un groupe" title="Ajouter un groupe" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button><form hidden><input type="text" maxlength="60" placeholder="Nom du groupe" aria-label="Nom du groupe à suivre" autocomplete="off" enterkeyhint="done"><button type="submit">Ajouter</button></form>';
+const sb=q.closest('.sbox'),row=document.createElement('div');row.className='gsr';sb.before(row,w);const b=w.firstChild,f=w.lastChild,i=f.querySelector('input');row.append(sb,b);
+b.onclick=()=>{f.hidden=!f.hidden;b.setAttribute('aria-expanded',!f.hidden);if(!f.hidden)i.focus()};
 f.onsubmit=e=>{e.preventDefault();const n=clean(i.value);if(!slug(n))return toast('Écrivez le nom du groupe.');if(list&&list.some(x=>slug(x)===slug(n)))return toast('Vous suivez déjà ce groupe.');put(n,1)};
 const c=document.getElementById('gdc');if(c)new MutationObserver(decorate).observe(c,{childList:true});decorate();
 /* après un ajout ou un retrait, on revient dans la liste */
@@ -1046,7 +1051,7 @@ const G={};L.forEach(b=>{const k=b.normalize('NFD')[0].toUpperCase();(G[/[A-Z]/.
 document.getElementById('gdc').innerHTML=Object.keys(G).map(k=>`<div class="gdg"><span class="gdl">${k}</span><div class="gdcs">${G[k].map(b=>'<div class="gdw">'+(AP[b]?`<button type="button" class="gdb on${go(b)?' tk':''}" data-b="${esc(b)}"><b>${esc(b)}</b><small>${nx(b)}${go(b)?TKB:''}</small></button>`:`<div class="gdb"><b>${esc(b)}</b><small>${NOTE[b]?esc(NOTE[b]):'Rien d’annoncé'}</small></div>`)+sl(b)+'</div>').join('')}</div></div>`).join('');
 const q=document.getElementById('gdq');q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('#gdc .gdw').forEach(e=>e.hidden=!!v&&!e.querySelector('b').textContent.toLowerCase().includes(v));document.querySelectorAll('#gdc .gdg').forEach(g=>g.hidden=![...g.querySelectorAll('.gdw')].some(e=>!e.hidden))});
 document.getElementById('gdc').addEventListener('click',e=>{const x=e.target.closest('.gdb.on');if(!x)return;const d=document.getElementById('gdlg');d.close();const gb=document.getElementById('gbody');if(gb.hidden)document.getElementById('gopen').click();ws='date';wsN=false;wqi.value='';wqi.dispatchEvent(new Event('input'));const r=[...document.querySelectorAll('#watch>div')].find(r=>r.dataset.b===x.dataset.b);if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}})}
-{const d=document.getElementById('gdlg');document.getElementById('glbtn').addEventListener('click',()=>{d.showModal?d.showModal():d.setAttribute('open','');const q=document.getElementById('gdq');q.value='';q.dispatchEvent(new Event('input'))});d.querySelector('.gx').addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+{const d=document.getElementById('gdlg');document.getElementById('glbtn').addEventListener('click',()=>{d.showModal?d.showModal():d.setAttribute('open','');d.tabIndex=-1;d.focus();const q=document.getElementById('gdq');q.value='';q.dispatchEvent(new Event('input'))});d.querySelector('.gx').addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 
 frender();
 
