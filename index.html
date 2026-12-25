@@ -1317,6 +1317,10 @@ a.aff,#fest .gig .act a.aff,.pc .act a.det{background:rgba(255,255,255,.1)!impor
 body:not([data-pg="edito"]) .pied{display:none}
 #favtoast{bottom:calc(96px + var(--sab))!important}
 @media(min-width:700px){.jump,.jump:has(#jper:not([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+/* cartes : elles remplissent toujours toute la ligne, sans trou (Seb 25/12) */
+.jump:not(.pg-off){display:flex!important;flex-wrap:wrap}
+.jump a{flex:1 1 28%;min-width:0}
+@media(min-width:700px){.jump a{flex-basis:0}}
 /* navigation en bas */
 #tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + var(--sab));z-index:40;max-width:520px;margin:0 auto;height:70px;display:flex;justify-content:space-around;align-items:center;background:rgba(26,15,19,.96);border:1px solid var(--line);border-radius:35px;box-shadow:0 10px 30px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #tabs button{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:0;padding:0;color:var(--mute);font:600 10.5px var(--bf);cursor:pointer}
@@ -1366,13 +1370,13 @@ main section#s12.band #ysort.filters .fnw:not([hidden]){flex:none;margin:0 2px 0
 <script id="pager">(()=>{
 /* navigation par onglets en bas (22/12, look Braise) : Accueil, Salles, Groupes, Festivals, Bibiches */
 const main=document.querySelector('main'),q=s=>document.querySelector(s);
-const ALL=[['edito',['#cd','#jnew','#edito','.top','.jump','#sia']],['s10',['#s10'],'Les bars','n10'],['s12',['#s12']],['festivals',['#festivals']],['sperso',['#sperso'],'Programme'],['sfav',['#sfav'],'Wishlist','nfav']]
+const ALL=[['edito',['#cd','#edito','.top','#jnew','.jump','#sia']],['s10',['#s10'],'Les bars','n10'],['s12',['#s12']],['festivals',['#festivals']],['sperso',['#sperso'],'Programme'],['sfav',['#sfav'],'Wishlist','nfav']]
 .map(([id,s,t,n])=>{const els=s.map(q).filter(Boolean);return{id,t,n,els}}).filter(p=>p.els.length);
-const TABS=[['Accueil',['edito'],'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['Bars',['s10'],'<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['Concerts',['s12'],'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/>'],['Festivals',['festivals'],'<path d="M3 20L12 4l9 16zM12 4v16M9 20l3-6 3 6"/>'],['Bibiches',['sperso','sfav'],'<path d="M4 8h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4zM14 8v10"/>']];
+const TABS=[['Accueil',['edito'],'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['Bars',['s10'],'<path d="M5 9h10v11H5zM15 11h2a2 2 0 012 2v2a2 2 0 01-2 2h-2M8.5 12v5M11.5 12v5M5 9a3 3 0 012-4.6 3.3 3.3 0 015.4 0A3 3 0 0115 9"/>'],['Concerts',['s12'],'<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['Festivals',['festivals'],'<path d="M5 21V4M5 4h14l-3.5 4.5L19 13H5"/>'],['Bibiches',['sperso','sfav'],'<path d="M4 8h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4zM14 8v10"/>']];
 /* accueil : compteurs, édito, coup de cœur, tuiles, anecdote et objet */
 const ed=q('#edito'),top=q('.top'),cd=q('#cd');if(cd&&top){main.prepend(cd,ed,top)}
-/* Nouveautés : grand bouton jaune au-dessus de l’édito (Seb 25/12) */
-const jn=q('#jnew');if(jn&&ed)ed.before(jn);
+/* Nouveautés : grand bouton jaune juste au-dessus des cartes (Seb 25/12) */
+const jn=q('#jnew'),jp=q('.jump');if(jn&&jp)jp.before(jn);
 const sub=document.createElement('div');sub.id='sub';
 const nwbar=document.createElement('div');nwbar.id='nwbar';nwbar.hidden=true;nwbar.innerHTML='<span>Nouveautés seulement</span><button type="button">Tout revoir</button>';
 main.prepend(sub,nwbar);
