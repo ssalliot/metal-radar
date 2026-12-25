@@ -670,7 +670,7 @@ section.band#sfav{--bb:#050404}
 </div>
 </section>
 
-<dialog class="gdlg" id="gdlg" aria-label="Vos groupes suivis"><div class="gdh"><div><span class="gk">Vos groupes suivis</span><h3 id="gdt"></h3><p id="gds"></p></div><button type="button" class="gx" aria-label="Fermer">×</button></div><div class="sbox" id="gdqbox"><input type="search" id="gdq" placeholder="Chercher un groupe…" autocomplete="off"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gdc"></div></dialog>
+<dialog class="gdlg" id="gdlg" aria-label="Vos groupes suivis"><div class="gdh"><div><span class="gk">Vos groupes suivis</span><h3 id="gdt"></h3><p id="gds"></p></div><button type="button" class="gx" aria-label="Fermer">×</button></div><div class="sbox" id="gdqbox"><input type="search" id="gdq" placeholder="Chercher ou ajouter un groupe…" maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gdc"></div></dialog>
 <section class="band" id="sia" style="--c:#e8c547">
 <div class="bh"><span class="kick">Pour finir</span><h2>L’anecdote et l’objet du jour</h2></div>
 <div class="anec">
@@ -723,13 +723,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 })();
 </script>
 <style id="grpcss">
-#gadd{margin:0}#gadd form button{min-height:46px;border-radius:30px;border:0;background:var(--acc);color:var(--on);font:800 14px var(--bf);cursor:pointer;padding:0 18px}
 .gsr{display:flex;gap:10px;margin:0 24px 8px}
 .gsr #gdqbox{flex:1;min-width:0;margin:0}
 .gsr #gdq{height:48px}
 .gsr .gplus{flex:none;width:48px;height:48px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:12px;background:var(--acc);color:var(--on);cursor:pointer}
-.gsr .gplus svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}#gadd form{display:flex;gap:8px;margin:0 24px 10px}#gadd input{flex:1;min-width:0;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-family:var(--bf)}
-#gadd form[hidden]{display:none}
+.gsr .gplus svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}#gnone{margin:0 24px 10px;font-size:14px;color:var(--mute)}
+#gnone[hidden]{display:none}
 .grm{border:1px solid var(--line);border-radius:30px;background:none;color:var(--mute);font:600 11.5px var(--bf);padding:6px 12px;cursor:pointer}
 .gdw>.grm{position:absolute;right:6px;top:6px;width:28px;height:28px;padding:0;font-size:17px;line-height:1}.gdw>.gdb{padding-right:36px}
 </style>
@@ -756,10 +755,13 @@ const rm=name=>{if(confirm('Retirer « '+name+' » de vos groupes suivis ?'))put
 const button=(name,label)=>{const b=document.createElement('button');b.type='button';b.className='grm';b.textContent=label;b.setAttribute('aria-label','Retirer '+name);b.onclick=e=>{e.preventDefault();e.stopPropagation();rm(name)};return b};
 const decorate=()=>document.querySelectorAll('#gdc .gdw').forEach(d=>{if(!d.querySelector(':scope>.grm'))d.append(button(d.querySelector('.gdb b').textContent,'×'))});
 const ui=()=>{const q=document.getElementById('gdq');if(!q||document.getElementById('gadd'))return;
-const w=document.createElement('div');w.id='gadd';w.innerHTML='<button type="button" class="gplus" aria-label="Ajouter un groupe" title="Ajouter un groupe" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button><form hidden><input type="text" maxlength="60" placeholder="Nom du groupe" aria-label="Nom du groupe à suivre" autocomplete="off" enterkeyhint="done"><button type="submit">Ajouter</button></form>';
-const sb=q.closest('.sbox'),row=document.createElement('div');row.className='gsr';sb.before(row,w);const b=w.firstChild,f=w.lastChild,i=f.querySelector('input');row.append(sb,b);
-b.onclick=()=>{f.hidden=!f.hidden;b.setAttribute('aria-expanded',!f.hidden);if(!f.hidden)i.focus()};
-f.onsubmit=e=>{e.preventDefault();const n=clean(i.value);if(!slug(n))return toast('Écrivez le nom du groupe.');if(list&&list.some(x=>slug(x)===slug(n)))return toast('Vous suivez déjà ce groupe.');put(n,1)};
+/* un seul champ : on tape, la liste filtre ; le + ajoute le nom tapé (Seb 25/12) */
+const sb=q.closest('.sbox'),row=document.createElement('div');row.className='gsr';row.id='gadd';sb.before(row);
+const b=document.createElement('button');b.type='button';b.className='gplus';b.setAttribute('aria-label','Ajouter ce groupe');b.title='Ajouter ce groupe';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';row.append(sb,b);
+const none=document.createElement('p');none.id='gnone';none.hidden=true;none.textContent='Pas dans vos groupes suivis. Appuyez sur + pour l’ajouter.';row.after(none);
+q.addEventListener('input',()=>none.hidden=!clean(q.value)||[...document.querySelectorAll('#gdc .gdw')].some(e=>!e.hidden));
+q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur()});
+b.onclick=()=>{const n=clean(q.value);if(!slug(n)){q.focus();return toast('Écrivez d’abord le nom du groupe.')}if(list&&list.some(x=>slug(x)===slug(n)))return toast('Vous suivez déjà ce groupe.');put(n,1)};
 const c=document.getElementById('gdc');if(c)new MutationObserver(decorate).observe(c,{childList:true});decorate();
 /* après un ajout ou un retrait, on revient dans la liste */
 try{if(sessionStorage.getItem('mr-liste')){sessionStorage.removeItem('mr-liste');document.getElementById('glbtn').click()}}catch(x){}};
@@ -1049,7 +1051,7 @@ document.getElementById('gdt').textContent=FAV.length+' groupes';document.getEle
 const nx=b=>{const n=AP[b].length;return n+(n>1?' dates annoncées':' date annoncée')};const go=b=>AP[b].some(a=>a.t);
 const G={};L.forEach(b=>{const k=b.normalize('NFD')[0].toUpperCase();(G[/[A-Z]/.test(k)?k:'#']=G[/[A-Z]/.test(k)?k:'#']||[]).push(b)});
 document.getElementById('gdc').innerHTML=Object.keys(G).map(k=>`<div class="gdg"><span class="gdl">${k}</span><div class="gdcs">${G[k].map(b=>'<div class="gdw">'+(AP[b]?`<button type="button" class="gdb on${go(b)?' tk':''}" data-b="${esc(b)}"><b>${esc(b)}</b><small>${nx(b)}${go(b)?TKB:''}</small></button>`:`<div class="gdb"><b>${esc(b)}</b><small>${NOTE[b]?esc(NOTE[b]):'Rien d’annoncé'}</small></div>`)+sl(b)+'</div>').join('')}</div></div>`).join('');
-const q=document.getElementById('gdq');q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('#gdc .gdw').forEach(e=>e.hidden=!!v&&!e.querySelector('b').textContent.toLowerCase().includes(v));document.querySelectorAll('#gdc .gdg').forEach(g=>g.hidden=![...g.querySelectorAll('.gdw')].some(e=>!e.hidden))});
+const q=document.getElementById('gdq');q.addEventListener('input',()=>{const v=wnorm(q.value);document.querySelectorAll('#gdc .gdw').forEach(e=>e.hidden=!!v&&!wnorm(e.querySelector('b').textContent).includes(v));document.querySelectorAll('#gdc .gdg').forEach(g=>g.hidden=![...g.querySelectorAll('.gdw')].some(e=>!e.hidden))});
 document.getElementById('gdc').addEventListener('click',e=>{const x=e.target.closest('.gdb.on');if(!x)return;const d=document.getElementById('gdlg');d.close();const gb=document.getElementById('gbody');if(gb.hidden)document.getElementById('gopen').click();ws='date';wsN=false;wqi.value='';wqi.dispatchEvent(new Event('input'));const r=[...document.querySelectorAll('#watch>div')].find(r=>r.dataset.b===x.dataset.b);if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}})}
 {const d=document.getElementById('gdlg');document.getElementById('glbtn').addEventListener('click',()=>{d.showModal?d.showModal():d.setAttribute('open','');d.tabIndex=-1;d.focus();const q=document.getElementById('gdq');q.value='';q.dispatchEvent(new Event('input'))});d.querySelector('.gx').addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 
