@@ -414,6 +414,10 @@ footer p{max-width:80ch}
 .gdlg .gx:hover{background:#f39a2b;color:#1a0f02}
 #gdq{display:block;width:calc(100% - 48px);margin:0 24px 8px;padding:11px 14px;border-radius:10px;border:1px solid rgba(243,154,43,.45);background:rgba(0,0,0,.35);color:var(--ink);font:500 15px Inter,sans-serif}
 #gdq:focus{outline:none;border-color:#f39a2b}
+#wq{display:block;width:100%;box-sizing:border-box;margin:0 0 12px;padding:12px 16px;border-radius:30px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 16px var(--bf)}
+#wq:focus{outline:none;border-color:var(--acc,#ff8a1f)}
+#watch>.nonew{grid-column:1/-1}
+#wall{display:flex;align-items:center;justify-content:center;margin:0 auto}
 #gdc{padding:4px 24px 24px}
 .gdg{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 0;border-top:1px solid rgba(243,154,43,.15)}
 .gdg[hidden],.gdb[hidden],.gdw[hidden]{display:none}
@@ -651,6 +655,7 @@ section.band#sfav{--bb:#050404}
 <button data-s="az">A à Z</button>
 <button data-s="nw" class="fnw" hidden>Nouveau</button>
 </div>
+<input type="search" id="wq" placeholder="Chercher un groupe ou une salle…" aria-label="Chercher un groupe ou une salle" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
 <div class="watch open" id="watch"></div>
 <button class="more" data-t="watch">Replier</button>
 </div>
@@ -990,7 +995,7 @@ const frender=()=>{let l=FE.slice();if(fs==='km')l.sort((a,b)=>a.k-b.k);else{l.s
 document.getElementById('fsort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s==='nw')fsN=!fsN;else fs=b.dataset.s;frender()});
 frender();
 
-const AP={};const add=(b,o)=>{(AP[b]=AP[b]||[]).push(o)};
+const AP={};const add=(b,o)=>{o.b=b;(AP[b]=AP[b]||[]).push(o)};
 W.forEach(g=>names(g.a).forEach(n=>{const b=cf(n);if(b){const x=dt(g.d);add(b,{n:g.a,v:g.v,d:g.d,k:0,u:g.u,t:hasT(g.d,g.a),nw:hasN(g.d,g.a),s:`${esc(g.v)}, ${DAY[x.getDay()]} ${x.getDate()} ${MON[x.getMonth()]}`})}}));
 Y.forEach(r=>names(r[1]).forEach(n=>{const b=cf(n);if(b){const x=dt(r[0]);add(b,{n:r[1],v:r[2],d:r[0],k:0,u:vurl(r[2]),t:hasT(r[0],r[1]),nw:hasN(r[0],r[1]),s:`${esc(r[2])}, ${x.getDate()} ${MON[x.getMonth()]}`})}}));
 FE.forEach(f=>names(f[7]).forEach(n=>{const b=cf(n);if(b)add(b,{n:f[0],v:f[3]+', '+f[4],d:f[1],k:f.k,u:f[8],t:hasT(f[1],f[0]),nw:hasN(f[1],f[0]),s:`${esc(f[0])}, ${esc(f[2])}`,fe:1,c:f[4]})}));
@@ -1001,8 +1006,10 @@ const ANN={'Children of Bodom':'Concerts hommage à Alexi Laiho, par les membres
 const NOTE={};
 const seen=Object.keys(AP);seen.forEach(b=>AP[b].sort((x,y)=>x.d<y.d?-1:1));
 const first=b=>AP[b][0].d,near=b=>Math.min(...AP[b].map(a=>a.k));
-let ws='paris',wsN=false;
-const wf=a=>(!wsN||!!a.nw)&&(ws==='paris'?!a.fe&&!a.eu:ws==='fr'?(a.c||'France')==='France':ws==='fest'?!!a.fe:true);
+let ws='paris',wsN=false,wq='';
+const wnorm=s=>String(s).normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
+const whit=a=>!wq||[a.b,a.v,a.fe?a.n:''].some(x=>wnorm(x).includes(wq));
+const wf=a=>whit(a)&&(!wsN||!!a.nw)&&(ws==='paris'?!a.fe&&!a.eu:ws==='fr'?(a.c||'France')==='France':ws==='fest'?!!a.fe:true);
 const wrender=()=>{const l=seen.filter(b=>AP[b].some(wf));if(ws==='fr'||ws==='fest'||ws==='paris'){const fp=b=>AP[b].find(wf).d;l.sort((a,b)=>fp(a)<fp(b)?-1:1)}else 
 if(ws==='date')l.sort((a,b)=>first(a)<first(b)?-1:first(a)>first(b)?1:a.localeCompare(b));
 else if(ws==='km')l.sort((a,b)=>near(a)-near(b)||(first(a)<first(b)?-1:1));
@@ -1011,7 +1018,12 @@ else if(ws==='paris'){l.splice(0,l.length,...l.filter(b=>AP[b].some(a=>!a.fe)));
 else if(ws==='big'){l.splice(0,l.length,...l.filter(b=>BIGB.has(b)));l.sort((a,b)=>first(a)<first(b)?-1:1)}
 else l.sort((a,b)=>a.localeCompare(b));
 {const nd=l.reduce((s,b)=>s+AP[b].filter(wf).length,0),c=document.getElementById('cgr');if(c)c.innerHTML=`<span class="ch"><b>${nd}</b> date${nd>1?'s':''}</span><span class="ch"><b>${l.length}</b> groupe${l.length>1?'s':''}</span>`}document.getElementById('watch').innerHTML=l.map(b=>{const nd=AP[b].filter(wf).length;return `<div class="ok" data-b="${esc(b)}"><b>${esc(b)}${nd>4?` <span class="wn">(${nd})</span>`:''}</b>${ANN[b]?`<span class="ap" style="color:var(--mute)">${esc(ANN[b])}</span>`:''}<span class="wcs">${AP[b].filter(wf).map(a=>`<span class="wcw"><a target="_blank" rel="noopener" class="wc${a.fe||a.eu?'':' wp'}${a.t?' tk':''}" href="${a.u}">${a.eu?flag(a.c)+'<i>'+esc(a.ci)+'</i> ':a.fe?flag(a.c):flag('France')+'<i>Paris</i> '}${a.s}${a.fe||a.eu?` <i>${a.k?a.k.toLocaleString('fr-FR')+' km':'< 100 km'}</i>`:''}${a.t?TKB:''}${a.nw?NWB:''}</a>${fvb(a.d,a.n,a.v,a.u)}</span>`).join('')}</span></div>`}).join('')+Object.keys(NOTE).filter(b=>!AP[b]&&ws!=='paris').map(b=>`<div><b>${esc(b)}</b><span>${esc(NOTE[b])}</span></div>`).join('');
-document.querySelectorAll('#wsort button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==='nw'?wsN:x.dataset.s===ws));if(!l.length&&wsN)document.getElementById('watch').innerHTML=NONE};
+document.querySelectorAll('#wsort button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==='nw'?wsN:x.dataset.s===ws));if(!l.length&&wsN)document.getElementById('watch').innerHTML=NONE;
+if(!l.length&&wq){const all=seen.reduce((s,b)=>s+AP[b].filter(whit).length,0);document.getElementById('watch').innerHTML=`<p class="nonew">${all?'Aucune date avec ce filtre.':'Aucune date trouvée pour vos groupes suivis.'}</p>`+(all?`<button type="button" class="glbtn" id="wall">Voir ${all>1?'les '+all+' dates':'la date'} en Europe</button>`:'')}};
+const wqi=document.getElementById('wq');
+wqi.addEventListener('input',()=>{wq=wnorm(wqi.value);wrender()});
+wqi.addEventListener('keydown',e=>{if(e.key==='Enter')wqi.blur()});
+document.getElementById('watch').addEventListener('click',e=>{if(e.target.closest('#wall')){ws='date';wsN=false;wrender()}});
 document.getElementById('wsort').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!x.dataset.s)return;if(x.dataset.s==='nw')wsN=!wsN;else ws=x.dataset.s;wrender()});
 
 wrender();
@@ -1024,7 +1036,7 @@ const nx=b=>{const n=AP[b].length;return n+(n>1?' dates annoncées':' date annon
 const G={};L.forEach(b=>{const k=b.normalize('NFD')[0].toUpperCase();(G[/[A-Z]/.test(k)?k:'#']=G[/[A-Z]/.test(k)?k:'#']||[]).push(b)});
 document.getElementById('gdc').innerHTML=Object.keys(G).map(k=>`<div class="gdg"><span class="gdl">${k}</span><div class="gdcs">${G[k].map(b=>'<div class="gdw">'+(AP[b]?`<button type="button" class="gdb on${go(b)?' tk':''}" data-b="${esc(b)}"><b>${esc(b)}</b><small>${nx(b)}${go(b)?TKB:''}</small></button>`:`<div class="gdb"><b>${esc(b)}</b><small>${NOTE[b]?esc(NOTE[b]):'Rien d’annoncé'}</small></div>`)+sl(b)+'</div>').join('')}</div></div>`).join('');
 const q=document.getElementById('gdq');q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('#gdc .gdw').forEach(e=>e.hidden=!!v&&!e.querySelector('b').textContent.toLowerCase().includes(v));document.querySelectorAll('#gdc .gdg').forEach(g=>g.hidden=![...g.querySelectorAll('.gdw')].some(e=>!e.hidden))});
-document.getElementById('gdc').addEventListener('click',e=>{const x=e.target.closest('.gdb.on');if(!x)return;const d=document.getElementById('gdlg');d.close();const gb=document.getElementById('gbody');if(gb.hidden)document.getElementById('gopen').click();ws='date';wsN=false;wrender();const r=[...document.querySelectorAll('#watch>div')].find(r=>r.dataset.b===x.dataset.b);if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}})}
+document.getElementById('gdc').addEventListener('click',e=>{const x=e.target.closest('.gdb.on');if(!x)return;const d=document.getElementById('gdlg');d.close();const gb=document.getElementById('gbody');if(gb.hidden)document.getElementById('gopen').click();ws='date';wsN=false;wq=wqi.value='';wrender();const r=[...document.querySelectorAll('#watch>div')].find(r=>r.dataset.b===x.dataset.b);if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}})}
 {const d=document.getElementById('gdlg');document.getElementById('glbtn').addEventListener('click',()=>{d.showModal?d.showModal():d.setAttribute('open','');const q=document.getElementById('gdq');q.value='';q.dispatchEvent(new Event('input'))});d.querySelector('.gx').addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 
 frender();
