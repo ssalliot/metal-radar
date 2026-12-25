@@ -604,8 +604,7 @@ section.band#sfav{--bb:#050404}
 <a href="#sperso" id="jper" style="--c:#34d399" hidden><b>Les Bibiches</b><strong id="nper">–</strong><span id="uper">agenda</span></a>
 <a href="#sfav" id="jfav" style="--c:#ffd23f" hidden><b>Favoris</b><strong id="nfav">0</strong><span>sans billet</span></a>
 <a href="#s10" style="--c:#e3261b"><b>Les bars</b><strong id="n10">–</strong><span>concerts</span></a>
-<a href="#s12" style="--c:#4aa3df"><b>Grandes salles</b><strong id="n12">–</strong><span>dates</span></a>
-<a href="#sgr" style="--c:#f39a2b"><b>Groupes</b><strong id="ngr">–</strong><span>avec des dates</span></a>
+<a href="#s12" style="--c:#4aa3df"><b>Concerts</b><strong id="n12">–</strong><span>à Paris</span></a>
 <a href="#festivals" style="--c:#a78bfa"><b>Festivals</b><strong id="nfe">–</strong><span>en Europe</span></a>
 <a href="#s10" id="jnew" style="--c:#f1e8d6" aria-pressed="false"><b>Nouveautés</b><strong id="nnew">–</strong><span>à voir</span></a>
 </nav>
@@ -631,13 +630,19 @@ section.band#sfav{--bb:#050404}
 </section>
 
 <section class="band alt" id="s12" style="--c:#4aa3df">
-<div class="bh"><span class="kick">À réserver</span><h2>Les grandes salles parisiennes</h2><span class="cnt" id="c12"></span></div>
+<div class="bh"><span class="kick">Grandes salles et groupes suivis</span><h2>Les concerts</h2><span class="cnt" id="c12"></span></div>
+<div class="gact"><button type="button" class="glbtn" id="glbtn">Liste des groupes suivis</button></div>
+<div class="sbox" id="wqbox"><input type="search" id="wq" placeholder="Chercher un groupe ou une salle…" aria-label="Chercher un groupe ou une salle" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="filters" id="ysort">
-<button data-s="all" aria-pressed="true">Tout</button>
+<button data-s="paris" aria-pressed="true">Paris</button>
+<button data-s="fr">France</button>
+<button data-s="all">Europe</button>
 <button data-s="nw" class="fnw" hidden>Nouveau</button>
 </div>
+<div class="copt"><div class="seg" id="cwho"><button type="button" data-w="all" aria-pressed="true">Tous</button><button type="button" data-w="mine">Mes groupes</button></div><div class="seg" id="ctri"><button type="button" data-t="date" aria-pressed="true">Par date</button><button type="button" data-t="salle">Par salle</button></div></div>
+<p class="cnote" id="cnote" hidden>Hors de Paris, seuls vos groupes suivis sont relevés.</p>
 <div class="year clip open" id="year"></div>
-<button class="more" data-t="year">Voir toute l’année</button>
+<button class="more" data-t="year">Voir toutes les dates</button>
 </section>
 
 <section class="band alt" id="festivals" style="--c:#a78bfa">
@@ -652,24 +657,6 @@ section.band#sfav{--bb:#050404}
 <div class="fest clip open" id="fest"></div>
 <button class="more" data-t="fest">Voir tous les festivals</button>
 </section>
-<section class="band" id="sgr" style="--c:#f39a2b">
-<div class="ghead"><div class="bh"><span class="kick" id="kgr">Vos groupes suivis</span><h2>Mes groupes en concert</h2><span class="cnt" id="cgr"></span></div>
-<div class="gact"><button type="button" class="glbtn" id="glbtn">Liste des groupes suivis</button><button type="button" class="glbtn gopen" id="gopen" aria-expanded="false" aria-controls="gbody"><span>Voir tous vos groupes</span><i class="chev"></i></button></div></div>
-<div id="gbody">
-<div class="filters" id="wsort">
-<button data-s="date">Europe</button>
-<button data-s="fr">France</button>
-<button data-s="paris" aria-pressed="true">Paris</button>
-<button data-s="fest">En festival</button>
-<button data-s="az">A à Z</button>
-<button data-s="nw" class="fnw" hidden>Nouveau</button>
-</div>
-<div class="sbox" id="wqbox"><input type="search" id="wq" placeholder="Chercher un groupe ou une salle…" aria-label="Chercher un groupe ou une salle" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div class="watch open" id="watch"></div>
-<button class="more" data-t="watch">Replier</button>
-</div>
-</section>
-
 <dialog class="gdlg" id="gdlg" aria-label="Vos groupes suivis"><div class="gdh"><div><span class="gk">Vos groupes suivis</span><h3 id="gdt"></h3><p id="gds"></p></div><button type="button" class="gx" aria-label="Fermer">×</button></div><div class="sbox" id="gdqbox"><input type="search" id="gdq" placeholder="Chercher ou ajouter un groupe…" maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gdc"></div></dialog>
 <section class="band" id="sia" style="--c:#e8c547">
 <div class="bh"><span class="kick">Pour finir</span><h2>L’anecdote et l’objet du jour</h2></div>
@@ -918,14 +905,6 @@ const render=()=>{const wl=(cur==='big'?W.slice().sort((a,b)=>(b.fb?1:0)-(a.fb?1
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f==='nw')curN=!curN;else cur=b.dataset.f;render()});
 render();
 const hl=s=>names(s).map(n=>isF(n)?'<em class="fn">'+esc(n)+'</em>':esc(n)).join(' + ');
-const ARENA=new Set(['Accor Arena','Zénith','Adidas Arena','Plenitude Arena, Nanterre','La Seine Musicale']);
-Y.forEach(r=>{r[3]=names(r[1]).some(isF)?1:0});
-let ys='all',ysN=false;
-const yrender=()=>{const by={};const yl=Y.filter(r=>(ys==='all'||r[3]||ARENA.has(r[2]))&&(!ysN||hasN(r[0],r[1])));window.SLY=yl;if(window.ST12)ST12();yl.forEach(r=>{const k=r[0].slice(0,7);(by[k]=by[k]||[]).push(r)});
-document.getElementById('year').innerHTML=`<div class="rows">`+Object.keys(by).sort().map(k=>{const m=+k.slice(5)-1,an=k.slice(0,4)>(yl[0]||[''])[0].slice(0,4)?' '+k.slice(0,4):'';return `${by[k].map(r=>`<div class="row${hasT(r[0],r[1])?' tk':''}" data-f="${r[3]?1:''}"><span class="n">${dt(r[0]).getDate()}<i>${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][m]}${an}</i></span><div><b>${hlx(r[1])}</b><small>${hasN(r[0],r[1])?NWB:''}${hasT(r[0],r[1])?TKB:''}${esc(r[2])} · ${esc(r[5])}${r[4]?' · <span class="fit">pour vous</span>':''}</small></div><span class="yb">${icb(yt(r[1].split(' + ')[0]+' live'),r[1].split(' + ')[0],r[1])}<a target="_blank" rel="noopener" href="${vurl(r[2])}">Salle</a><a target="_blank" rel="noopener" href="${r[6]||('https://www.google.com/search?q='+encodeURIComponent(r[1].split(' + ')[0]+' '+r[2]+' billets '+r[0].slice(0,4)))}">Billets</a>${fvb(r[0],r[1],r[2],r[6]||vurl(r[2]))}</span></div>`).join('')}`}).join('')+`</div>`;
-document.querySelectorAll('#ysort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==='nw'?ysN:b.dataset.s===ys));if(!yl.length&&ysN)document.getElementById('year').innerHTML=NONE};
-document.getElementById('ysort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s==='nw')ysN=!ysN;else ys=b.dataset.s;yrender()});
-yrender();
 const FE=[
 ["L’Paille à Sonique","2027-02-05","5–6 février","Luisant","France",48.43,1.47,"Tagada Jones, Sidilarsen, Didier Super, Kháos Karma","https://xtremnoise.com/festival/l-paille-a-sonique-5"],
 ["Cernunnos Pagan Fest","2027-02-12","12–14 février","Noisiel","France",48.85,2.63,"Einherjer, Saor, Vreid, Svartsot","https://www.cernunnospaganfest.fr"],
@@ -1021,48 +1000,72 @@ const ANN={'Children of Bodom':'Concerts hommage à Alexi Laiho, par les membres
 const NOTE={};
 const seen=Object.keys(AP);seen.forEach(b=>AP[b].sort((x,y)=>x.d<y.d?-1:1));
 const first=b=>AP[b][0].d,near=b=>Math.min(...AP[b].map(a=>a.k));
-let ws='paris',wsN=false,wq='';
+let cw='paris',cwho='all',ctri='date',cn=false,cq='',cband='';
 const wnorm=s=>String(s).normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
-const whit=a=>!wq||[a.b,a.v,a.fe?a.n:''].some(x=>wnorm(x).includes(wq));
-const wf=a=>whit(a)&&(!wsN||!!a.nw)&&(ws==='paris'?!a.fe&&!a.eu:ws==='fr'?(a.c||'France')==='France':ws==='fest'?!!a.fe:true);
-const wrender=()=>{const l=seen.filter(b=>AP[b].some(wf));if(ws==='fr'||ws==='fest'||ws==='paris'){const fp=b=>AP[b].find(wf).d;l.sort((a,b)=>fp(a)<fp(b)?-1:1)}else 
-if(ws==='date')l.sort((a,b)=>first(a)<first(b)?-1:first(a)>first(b)?1:a.localeCompare(b));
-else if(ws==='km')l.sort((a,b)=>near(a)-near(b)||(first(a)<first(b)?-1:1));
-else if(ws==='nb')l.sort((a,b)=>AP[b].length-AP[a].length||a.localeCompare(b));
-else if(ws==='paris'){l.splice(0,l.length,...l.filter(b=>AP[b].some(a=>!a.fe)));const fp=b=>AP[b].find(a=>!a.fe).d;l.sort((a,b)=>fp(a)<fp(b)?-1:1)}
-else if(ws==='big'){l.splice(0,l.length,...l.filter(b=>BIGB.has(b)));l.sort((a,b)=>first(a)<first(b)?-1:1)}
-else l.sort((a,b)=>a.localeCompare(b));
-{const nd=l.reduce((s,b)=>s+AP[b].filter(wf).length,0),c=document.getElementById('cgr');if(c)c.innerHTML=`<span class="ch"><b>${nd}</b> date${nd>1?'s':''}</span><span class="ch"><b>${l.length}</b> groupe${l.length>1?'s':''}</span>`}document.getElementById('watch').innerHTML=l.map(b=>{const nd=AP[b].filter(wf).length;return `<div class="ok" data-b="${esc(b)}"><b>${esc(b)}${nd>4?` <span class="wn">(${nd})</span>`:''}</b>${ANN[b]?`<span class="ap" style="color:var(--mute)">${esc(ANN[b])}</span>`:''}<span class="wcs">${AP[b].filter(wf).map(a=>`<span class="wcw"><a target="_blank" rel="noopener" class="wc${a.fe||a.eu?'':' wp'}${a.t?' tk':''}" href="${a.u}">${a.eu?flag(a.c)+'<i>'+esc(a.ci)+'</i> ':a.fe?flag(a.c):flag('France')+'<i>Paris</i> '}${a.s}${a.fe||a.eu?` <i>${a.k?a.k.toLocaleString('fr-FR')+' km':'< 100 km'}</i>`:''}${a.t?TKB:''}${a.nw?NWB:''}</a>${fvb(a.d,a.n,a.v,a.u)}</span>`).join('')}</span></div>`}).join('')+Object.keys(NOTE).filter(b=>!AP[b]&&ws!=='paris').map(b=>`<div><b>${esc(b)}</b><span>${esc(NOTE[b])}</span></div>`).join('');
-document.querySelectorAll('#wsort button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==='nw'?wsN:x.dataset.s===ws));if(!l.length&&wsN)document.getElementById('watch').innerHTML=NONE;
-if(!l.length&&wq){const all=seen.reduce((s,b)=>s+AP[b].filter(whit).length,0);document.getElementById('watch').innerHTML=`<p class="nonew">${all?'Aucune date avec ce filtre.':'Aucune date trouvée pour vos groupes suivis.'}</p>`+(all?`<button type="button" class="glbtn" id="wall">Voir ${all>1?'les '+all+' dates':'la date'} en Europe</button>`:'')}};
+const MO3=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+/* une ligne par concert : grandes salles (Y), bars avec vos groupes (W), tournées (EU) et festivals de vos groupes (FE) */
+const CL=(()=>{const L=[];const mine=a=>names(a).map(cf).filter(Boolean);const same=(a,b)=>a.some(x=>b.includes(x));
+Y.forEach(r=>L.push({d:r[0],n:r[1],v:r[2],g:r[5],paris:1,fr:1,mine:mine(r[1]),u:r[6]||'',fu:r[6]||vurl(r[2])}));
+W.forEach(g=>{const m=mine(g.a);if(m.length&&!L.some(c=>c.d===g.d&&same(c.mine,m)))L.push({d:g.d,n:g.a,v:g.v,paris:1,fr:1,bar:1,mine:m,u:g.u,fu:g.u})});
+const F=FE.map(f=>({f,m:names(f[7]).map(cf).filter(Boolean)})).filter(x=>x.m.length);
+F.forEach(({f,m})=>L.push({d:f[1],n:f[0],dl:f[2],v:f[3]+', '+f[4],c:f[4],k:f.k,fr:f[4]==='France',fe:1,mine:m,u:f[8],fu:f[8]}));
+const eu={};EU.forEach(([b0,d,ci,co,v,k,u])=>{const b=cf(b0);if(!b||d<T0)return;
+if(F.some(({f,m})=>m.includes(b)&&wnorm(v).includes(wnorm(f[0]))&&Math.abs(Date.parse(d)-Date.parse(f[1]))<=4*864e5))return;
+const key=d+'|'+wnorm(ci)+'|'+wnorm(v);const o=eu[key];
+if(o){if(!o.mine.includes(b)){o.mine.push(b);o.n+=' + '+b}return}
+if(k<40&&co==='France'&&L.some(c=>c.paris&&c.d===d&&c.mine.includes(b)))return;
+L.push(eu[key]={d,n:b,v:ci+', '+v,c:co,k,paris:co==='France'&&k<40,fr:co==='France',eu:1,mine:[b],u,fu:u})});
+L.forEach(c=>{c.t=hasT(c.d,c.n);c.nw=c.eu?c.mine.some(b=>hasN(c.d,b)):hasN(c.d,c.n);c.h=wnorm([c.n,c.v,c.mine.join(' ')].join(' '))});
+return L.filter(c=>c.d>=T0).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.n.localeCompare(b.n))})();
+const cwhere=(c,w)=>w==='paris'?!!c.paris&&!c.fe:w==='fr'?!!c.fr:true;
+const cfind=c=>cband?c.mine.includes(cband):!cq||c.h.includes(cq);
+const cok=(c,w,who)=>cwhere(c,w)&&(who==='mine'?c.mine.length>0:!c.bar)&&(!cn||c.nw)&&cfind(c);
+/* mode Nouveautés : toute l'Europe, tous les concerts, nouveaux seulement ; la fonction rendue remet vos réglages */
+window.CNW=()=>{const o={cw,cwho,cn,cq,cband,v:wqi.value};const set=x=>{({cw,cwho,cn,cq,cband}=x);wqi.value=x.v;document.querySelector('#wqbox .sclr').hidden=!x.v;yrender()};
+if(CL.some(c=>c.nw))set({cw:'all',cwho:'all',cn:true,cq:'',cband:'',v:''});return()=>set(o)};
+const crow=c=>{const x=dt(c.d),an=c.d.slice(0,4)>T0.slice(0,4)?' '+c.d.slice(2,4):'';const first=String(c.n).split(' + ')[0];
+const place=c.fe?flag(c.c)+esc(c.dl)+' · '+esc(c.v):c.eu?(c.paris?'':flag(c.c))+esc(c.v):esc(c.v)+(c.g?' · '+esc(c.g):'');
+const dist=(c.eu||c.fe)&&!c.paris?' · '+(c.k?c.k.toLocaleString('fr-FR')+' km':'< 100 km'):'';
+const link=c.u||('https://www.google.com/search?q='+encodeURIComponent(first+' '+c.v+' billets '+c.d.slice(0,4)));
+return `<div class="row${c.t?' tk':''}"><span class="n">${x.getDate()}<i>${MO3[x.getMonth()]}${an}</i></span><div><b>${hlx(c.n)}</b><small>${c.nw?NWB:''}${c.t?TKB:''}${c.fe?'Festival · ':''}${place}${dist}</small>${c.fe?`<small class="cwith">Avec ${c.mine.map(b=>'<em class="fn">'+esc(b)+'</em>').join(', ')}</small>`:''}</div><span class="yb">${c.fe?'':icb(yt(first+' live'),first,c.n)}${!c.eu&&!c.fe?`<a target="_blank" rel="noopener" href="${vurl(c.v)}">Salle</a>`:''}<a target="_blank" rel="noopener" href="${link}">${c.fe||c.eu?'Infos':'Billets'}</a>${fvb(c.d,c.n,c.v,c.fu)}</span></div>`};
+const yrender=()=>{const l=CL.filter(c=>cok(c,cw,cwho));const el=document.getElementById('year');let h='';
+if(ctri==='salle'){const g={};l.forEach(c=>{const k=c.fe?c.n:c.v;(g[k]=g[k]||[]).push(c)});
+h=Object.keys(g).sort((a,b)=>a.localeCompare(b,'fr')).map(k=>`<h3 class="vh">${esc(k)}<span>${g[k].length}</span></h3>`+g[k].map(crow).join('')).join('')}
+else h=l.map(crow).join('');
+el.innerHTML=l.length?`<div class="rows">${h}</div>`:'';
+if(!l.length){const more=CL.filter(c=>cfind(c)&&(!cn||c.nw)&&!c.bar).length;
+el.innerHTML=`<p class="nonew">${cn?'Aucune nouveauté avec ces filtres.':'Aucun concert avec ces filtres.'}</p>`+(more?`<button type="button" class="glbtn" id="wall">Voir ${more>1?'les '+more+' dates':'la date'} en Europe</button>`:'')}
+const nm=l.filter(c=>c.mine.length).length;document.getElementById('c12').innerHTML=`<span class="ch"><b>${l.length}</b> date${l.length>1?'s':''}</span>`+(cwho==='all'?`<span class="ch"><b>${nm}</b> avec vos groupes</span>`:'');
+document.getElementById('cnote').hidden=!(cwho==='all'&&cw!=='paris');
+document.querySelectorAll('#ysort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==='nw'?cn:b.dataset.s===cw));
+document.querySelectorAll('#cwho button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===cwho));
+document.querySelectorAll('#ctri button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===ctri))};
+document.getElementById('ysort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s==='nw')cn=!cn;else cw=b.dataset.s;yrender()});
+document.querySelector('#s12 .copt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w)cwho=b.dataset.w;else ctri=b.dataset.t;yrender()});
 const wqi=document.getElementById('wq');
 document.querySelectorAll('.sbox').forEach(b=>{const i=b.querySelector('input'),x=b.querySelector('.sclr');i.addEventListener('input',()=>x.hidden=!i.value);x.addEventListener('click',()=>{i.value='';i.dispatchEvent(new Event('input'));i.focus()})});
-wqi.addEventListener('input',()=>{wq=wnorm(wqi.value);wrender()});
+wqi.addEventListener('input',()=>{cq=wnorm(wqi.value);cband='';yrender()});
 wqi.addEventListener('keydown',e=>{if(e.key==='Enter')wqi.blur()});
-document.getElementById('watch').addEventListener('click',e=>{if(e.target.closest('#wall')){ws='date';wsN=false;wrender()}});
-document.getElementById('wsort').addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!x.dataset.s)return;if(x.dataset.s==='nw')wsN=!wsN;else ws=x.dataset.s;wrender()});
-
-wrender();
+document.getElementById('year').addEventListener('click',e=>{if(e.target.closest('#wall')){cw='all';cwho='all';yrender()}});
+yrender();
 const rest=FAV.filter(b=>!AP[b]).sort((a,b)=>a.localeCompare(b));
 
-document.getElementById('glbtn').innerHTML='<i class="gli"><b></b><b></b><b></b></i><span>Liste des groupes suivis</span><em>('+FAV.length+')</em>';{const g=document.getElementById('gopen'),gb=document.getElementById('gbody');g.querySelector('span').textContent='Voir tous vos groupes ('+seen.length+')';const gs=document.querySelector('#sgr .gsub');if(gs)gs.textContent='Toutes les dates de vos '+FAV.length+' groupes, à Paris, en tournée et dans les festivals d’Europe.';g.addEventListener('click',()=>{const o=gb.hidden;gb.hidden=!o;g.setAttribute('aria-expanded',o);g.classList.toggle('op',o);g.querySelector('span').textContent=o?'Replier':'Voir tous vos groupes ('+seen.length+')';if(!o)document.getElementById('sgr').scrollIntoView({block:'start'})})}
-{const SITE={"Hanabie": "https://hanabie.jp/", "Metallica": "https://www.metallica.com/", "Machine Head": "https://www.machinehead1.com/", "Guns N' Roses": "https://www.gunsnroses.com/", "Ultra Vomit": "https://ultra-vomit.com/", "Shaka Ponk": "https://www.shakaponk.com/", "Indochine": "https://www.indo.fr/", "Limp Bizkit": "https://www.limpbizkit.com/", "Twenty One Pilots": "https://www.twentyonepilots.com/", "Lofofora": "https://www.lofofora.com/", "Last Train": "https://www.lasttrain.fr/", "Biffy Clyro": "https://www.biffyclyro.com/", "Pantera": "https://pantera.com/", "Iron Maiden": "https://ironmaiden.com/", "Battle Beast": "https://battlebeast.fi/", "Volbeat": "https://www.volbeat.dk/", "Epica": "https://epica.nl/", "System of a Down": "https://systemofadown.com/", "Amon Amarth": "https://www.amonamarth.com/", "Korn": "https://kornofficial.com/", "Electric Callboy": "https://electriccallboy.com/", "Megadeth": "https://www.megadeth.com/", "Sabaton": "https://www.sabaton.net/", "The Offspring": "https://www.offspring.com/", "Alice Cooper": "https://www.alicecooper.com/", "The Pretty Reckless": "https://theprettyreckless.com/", "Sepultura": "https://sepultura.com.br/", "Cavalera": "https://www.cavaleraconspiracy.net/", "Anthrax": "https://www.anthrax.com/", "Mastodon": "https://www.mastodonrocks.com/", "Down": "https://down-nola.com/", "Igorrr": "https://www.igorrr.com/", "Lost in Kiev": "https://lostinkiev.bandcamp.com/", "Foo Fighters": "https://foofighters.com/", "Queens of the Stone Age": "https://qotsa.com/", "Slipknot": "https://slipknot1.com/", "Babymetal": "https://babymetal.com/", "Sex Pistols": "https://www.sexpistolsofficial.com/", "Body Count": "https://bodycountband.com/", "Biohazard": "https://www.biohazard.com/", "Suicidal Tendencies": "https://www.suicidaltendenciesofficial.com/", "Cradle of Filth": "https://www.cradleoffilth.com/", "Slash": "https://www.slashonline.com/", "Blink-182": "https://blink182.com/", "Gojira": "https://www.gojira-music.com/", "Landmvrks": "https://www.landmvrks.com/", "Rise of the Northstar": "https://www.rotnsofficial.com/", "Marilyn Manson": "https://www.marilynmanson.com/", "Les Wampas": "https://www.wampas.com/", "Children of Bodom": "https://www.cobhc.com/", "Eiffel": "https://eiffelnews.com/", "No One Is Innocent": "https://www.nooneisinnocent.net/", "Apocalyptica": "https://www.apocalyptica.com/", "Within Temptation": "https://www.within-temptation.com/", "The Smashing Pumpkins": "https://www.smashingpumpkins.com/", "The Warning": "https://thewarningband.com/", "Airbourne": "https://airbournerock.com/", "The Killers": "https://www.thekillersmusic.com/"};const sl=b=>SITE[b]?`<a target="_blank" rel="noopener" class="gsl" href="${SITE[b]}" rel="noopener">Site officiel</a>`:`<a target="_blank" rel="noopener" class="gsl gss" href="https://www.google.com/search?q=${encodeURIComponent(b+' groupe site officiel')}" rel="noopener">Chercher le site</a>`;const MO=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];const L=FAV.slice().sort((a,b)=>a.localeCompare(b,'fr'));const ok=L.filter(b=>AP[b]).length;
+document.getElementById('glbtn').innerHTML='<i class="gli"><b></b><b></b><b></b></i><span>Liste des groupes suivis</span><em>('+FAV.length+')</em>';{const SITE={"Hanabie": "https://hanabie.jp/", "Metallica": "https://www.metallica.com/", "Machine Head": "https://www.machinehead1.com/", "Guns N' Roses": "https://www.gunsnroses.com/", "Ultra Vomit": "https://ultra-vomit.com/", "Shaka Ponk": "https://www.shakaponk.com/", "Indochine": "https://www.indo.fr/", "Limp Bizkit": "https://www.limpbizkit.com/", "Twenty One Pilots": "https://www.twentyonepilots.com/", "Lofofora": "https://www.lofofora.com/", "Last Train": "https://www.lasttrain.fr/", "Biffy Clyro": "https://www.biffyclyro.com/", "Pantera": "https://pantera.com/", "Iron Maiden": "https://ironmaiden.com/", "Battle Beast": "https://battlebeast.fi/", "Volbeat": "https://www.volbeat.dk/", "Epica": "https://epica.nl/", "System of a Down": "https://systemofadown.com/", "Amon Amarth": "https://www.amonamarth.com/", "Korn": "https://kornofficial.com/", "Electric Callboy": "https://electriccallboy.com/", "Megadeth": "https://www.megadeth.com/", "Sabaton": "https://www.sabaton.net/", "The Offspring": "https://www.offspring.com/", "Alice Cooper": "https://www.alicecooper.com/", "The Pretty Reckless": "https://theprettyreckless.com/", "Sepultura": "https://sepultura.com.br/", "Cavalera": "https://www.cavaleraconspiracy.net/", "Anthrax": "https://www.anthrax.com/", "Mastodon": "https://www.mastodonrocks.com/", "Down": "https://down-nola.com/", "Igorrr": "https://www.igorrr.com/", "Lost in Kiev": "https://lostinkiev.bandcamp.com/", "Foo Fighters": "https://foofighters.com/", "Queens of the Stone Age": "https://qotsa.com/", "Slipknot": "https://slipknot1.com/", "Babymetal": "https://babymetal.com/", "Sex Pistols": "https://www.sexpistolsofficial.com/", "Body Count": "https://bodycountband.com/", "Biohazard": "https://www.biohazard.com/", "Suicidal Tendencies": "https://www.suicidaltendenciesofficial.com/", "Cradle of Filth": "https://www.cradleoffilth.com/", "Slash": "https://www.slashonline.com/", "Blink-182": "https://blink182.com/", "Gojira": "https://www.gojira-music.com/", "Landmvrks": "https://www.landmvrks.com/", "Rise of the Northstar": "https://www.rotnsofficial.com/", "Marilyn Manson": "https://www.marilynmanson.com/", "Les Wampas": "https://www.wampas.com/", "Children of Bodom": "https://www.cobhc.com/", "Eiffel": "https://eiffelnews.com/", "No One Is Innocent": "https://www.nooneisinnocent.net/", "Apocalyptica": "https://www.apocalyptica.com/", "Within Temptation": "https://www.within-temptation.com/", "The Smashing Pumpkins": "https://www.smashingpumpkins.com/", "The Warning": "https://thewarningband.com/", "Airbourne": "https://airbournerock.com/", "The Killers": "https://www.thekillersmusic.com/"};const sl=b=>SITE[b]?`<a target="_blank" rel="noopener" class="gsl" href="${SITE[b]}" rel="noopener">Site officiel</a>`:`<a target="_blank" rel="noopener" class="gsl gss" href="https://www.google.com/search?q=${encodeURIComponent(b+' groupe site officiel')}" rel="noopener">Chercher le site</a>`;const MO=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];const L=FAV.slice().sort((a,b)=>a.localeCompare(b,'fr'));const ok=L.filter(b=>AP[b]).length;
 document.getElementById('gdt').textContent=FAV.length+' groupes';document.getElementById('gds').innerHTML=`<b>${ok}</b> avec des dates annoncées · <span>${FAV.length-ok}</span> sans date pour l’instant`;
 const nx=b=>{const n=AP[b].length;return n+(n>1?' dates annoncées':' date annoncée')};const go=b=>AP[b].some(a=>a.t);
 const G={};L.forEach(b=>{const k=b.normalize('NFD')[0].toUpperCase();(G[/[A-Z]/.test(k)?k:'#']=G[/[A-Z]/.test(k)?k:'#']||[]).push(b)});
 document.getElementById('gdc').innerHTML=Object.keys(G).map(k=>`<div class="gdg"><span class="gdl">${k}</span><div class="gdcs">${G[k].map(b=>'<div class="gdw">'+(AP[b]?`<button type="button" class="gdb on${go(b)?' tk':''}" data-b="${esc(b)}"><b>${esc(b)}</b><small>${nx(b)}${go(b)?TKB:''}</small></button>`:`<div class="gdb"><b>${esc(b)}</b><small>${NOTE[b]?esc(NOTE[b]):'Rien d’annoncé'}</small></div>`)+sl(b)+'</div>').join('')}</div></div>`).join('');
 const q=document.getElementById('gdq');q.addEventListener('input',()=>{const v=wnorm(q.value);document.querySelectorAll('#gdc .gdw').forEach(e=>e.hidden=!!v&&!wnorm(e.querySelector('b').textContent).includes(v));document.querySelectorAll('#gdc .gdg').forEach(g=>g.hidden=![...g.querySelectorAll('.gdw')].some(e=>!e.hidden))});
-document.getElementById('gdc').addEventListener('click',e=>{const x=e.target.closest('.gdb.on');if(!x)return;const d=document.getElementById('gdlg');d.close();const gb=document.getElementById('gbody');if(gb.hidden)document.getElementById('gopen').click();ws='date';wsN=false;wqi.value='';wqi.dispatchEvent(new Event('input'));const r=[...document.querySelectorAll('#watch>div')].find(r=>r.dataset.b===x.dataset.b);if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}})}
+document.getElementById('gdc').addEventListener('click',e=>{const x=e.target.closest('.gdb.on');if(!x)return;document.getElementById('gdlg').close();cw='all';cwho='mine';cn=false;cband=x.dataset.b;cq='';wqi.value=cband;document.querySelector('#wqbox .sclr').hidden=false;yrender();document.getElementById('s12').scrollIntoView({block:'start'})})}
 {const d=document.getElementById('gdlg');document.getElementById('glbtn').addEventListener('click',()=>{d.showModal?d.showModal():d.setAttribute('open','');d.tabIndex=-1;d.focus();const q=document.getElementById('gdq');q.value='';q.dispatchEvent(new Event('input'))});d.querySelector('.gx').addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 
 frender();
 
 {const setc=(id,s)=>{const e=document.getElementById(id);if(e)e.textContent=s};
 setc('c10',W.length+' concerts');setc('n10',W.length);
-setc('c12',Y.length+' concerts');setc('n12',Y.length);
-setc('ngr',seen.length);
+setc('n12',CL.filter(c=>cwhere(c,'paris')&&!c.bar).length);
 setc('cfe',FE.length+' festivals');setc('nfe',FE.length);
-const lab={week:'Voir tous les concerts',year:'Voir toutes les dates',watch:'Voir tous vos groupes',fest:'Voir tous les festivals',perso:'Voir tout votre agenda'};
+const lab={week:'Voir tous les concerts',year:'Voir toutes les dates',fest:'Voir tous les festivals',perso:'Voir tout votre agenda'};
 const items=c=>c.id==='year'?[...c.querySelectorAll('.row')]:c.id==='perso'?[...c.querySelectorAll(':scope>.pc')]:[...c.children];
 const lim=c=>{if(c.id!=='year'&&c.id!=='fest')return 4;const g=c.id==='year'?c.querySelector('.rows'):c;if(!g)return 4;const n=getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length||1;return n*Math.ceil(4/n)};
 window.upd=()=>document.querySelectorAll('.more').forEach(b=>{const c=document.getElementById(b.dataset.t);const op=c.classList.contains('open');const it=items(c);const L=lim(c);
@@ -1071,9 +1074,9 @@ if(c.id==='year')c.querySelectorAll('.month').forEach(m=>m.classList.toggle('hid
 b.hidden=it.length<=L;b.classList.toggle('op',op);b.innerHTML=`<span class="mp">${op?'Replier':lab[b.dataset.t]}${op?'':`<b class="mc">${it.length}</b>`}<i class="chev"></i></span>`});
 document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{const c=document.getElementById(b.dataset.t);c.classList.toggle('open');upd();if(!c.classList.contains('open'))c.closest('section').scrollIntoView({block:'start'})}));
 {const sh=(sel,n)=>{const b=document.querySelector(sel);if(b)b.hidden=!n};
-sh('#filters .fnw',W.filter(g=>hasN(g.d,g.a)).length);sh('#ysort .fnw',Y.filter(r=>hasN(r[0],r[1])).length);
-sh('#wsort .fnw',seen.filter(b=>AP[b].some(a=>a.nw)).length);sh('#fsort .fnw',FE.filter(f=>hasN(f[1],f[0])).length);window.NWC=W.filter(g=>hasN(g.d,g.a)).length+Y.filter(r=>hasN(r[0],r[1])).length+FE.filter(f=>hasN(f[1],f[0])).length+seen.filter(b=>AP[b].some(a=>a.nw)).length}
-const mo=new MutationObserver(upd);['week','year','watch','fest','perso'].forEach(i=>mo.observe(document.getElementById(i),{childList:true}));upd();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(upd,150)});}
+sh('#filters .fnw',W.filter(g=>hasN(g.d,g.a)).length);sh('#ysort .fnw',CL.filter(c=>c.nw).length);
+sh('#fsort .fnw',FE.filter(f=>hasN(f[1],f[0])).length);window.NWC=W.filter(g=>hasN(g.d,g.a)).length+Y.filter(r=>hasN(r[0],r[1])).length+FE.filter(f=>hasN(f[1],f[0])).length+CL.filter(c=>c.eu&&c.nw).length}
+const mo=new MutationObserver(upd);['week','year','fest','perso'].forEach(i=>mo.observe(document.getElementById(i),{childList:true}));upd();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(upd,150)});}
 
 /* ajuste le texte des cartes : chiffre identique et dominant, titre et unité à la largeur */
 {const fit=()=>document.querySelectorAll('.jump a').forEach(a=>{const cs=getComputedStyle(a);const W=a.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);const H=a.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
@@ -1125,10 +1128,6 @@ const lg='';
 // 10 jours
 window.ST10=()=>{const W=window.SLW||[];const fr=W.filter(g=>/gratuit/i.test(g.p)).length;const pr=W.map(g=>parseFloat((g.p||'').replace(',','.'))).filter(n=>!isNaN(n));const fv=W.filter(g=>g.fb&&g.fb.length).length;const [tv,tn]=top(W.map(g=>g.v));
 set('c10',ch('',`<b>${W.length}</b> date${W.length>1?"s":""}`)+(pr.length?ch('',Math.min(...pr)===Math.max(...pr)?`<b>${Math.min(...pr).toLocaleString('fr-FR')} €</b>`:`de <b>${Math.min(...pr).toLocaleString('fr-FR')}</b> à <b>${Math.max(...pr).toLocaleString('fr-FR')} €</b>`):'')+(fr?ch('',`<b>${fr}</b> gratuit${fr>1?'s':''}`):'')+(fv?ch('',`<b>${fv}</b> de vos groupes`):'')+lg)};ST10();
-// 12 mois
-window.ST12=()=>{const Y=window.SLY||[];const fv=Y.filter(r=>r[3]).length;
-set('c12',ch('',`<b>${Y.length}</b> date${Y.length>1?'s':''}`)+ch('',`<b>${fv}</b> avec vos groupes`))};ST12();
-// vos groupes
 // festivals
 window.STFE=()=>{const FE=window.SLF||[];const pays=new Set(FE.map(f=>f[4])).size;const fv=FE.filter(f=>f.fv).length;
 set('cfe',ch('',`<b>${FE.length}</b> festival${FE.length>1?'s':''}`)+ch('',`<b>${pays}</b> pays`)+ch('',`<b>${fv}</b> avec vos groupes`))};STFE();
@@ -1154,9 +1153,9 @@ if(navigator.clipboard)navigator.clipboard.writeText(s).then(ok,fb);else fb()})}
 
 </script>
 <script>(()=>{const J=document.getElementById('jnew');if(!J)return;let n=0;n=window.NWC||0;document.getElementById('nnew').textContent=n;try{fit()}catch(e){}
-const rows=['filters','ysort','fsort','wsort'];let saved=null,opened=[],gOpened=false;const on=()=>document.body.classList.contains('nwmode');
-const enter=()=>{saved={};rows.forEach(id=>{const r=document.getElementById(id);if(!r)return;const nw=r.querySelector('.fnw');saved[id]={p:r.querySelector('button[aria-pressed="true"]:not(.fnw)'),n:!!nw&&nw.getAttribute('aria-pressed')==='true'};if(nw&&!nw.hidden){const a=r.querySelector('[data-f="all"],[data-s="all"],[data-s="date"]');if(a)a.click();if(!saved[id].n)nw.click()}});opened=[];document.querySelectorAll('.more').forEach(b=>{const c=document.getElementById(b.dataset.t);if(c&&!c.classList.contains('open')){c.classList.add('open');opened.push(c)}});if(window.upd)upd();const gb=document.getElementById('gbody');gOpened=false;if(gb&&gb.hidden){document.getElementById('gopen').click();gOpened=true}document.body.classList.add('nwmode');J.setAttribute('aria-pressed','true')};
-const leave=()=>{rows.forEach(id=>{const s=saved&&saved[id];if(!s)return;const nw=document.querySelector('#'+id+' .fnw');if(nw&&(nw.getAttribute('aria-pressed')==='true')!==s.n)nw.click();if(s.p&&s.p.getAttribute('aria-pressed')!=='true')s.p.click()});opened.forEach(c=>c.classList.remove('open'));if(window.upd)upd();if(gOpened){const gb=document.getElementById('gbody');if(gb&&!gb.hidden)document.getElementById('gopen').click()}document.body.classList.remove('nwmode');J.setAttribute('aria-pressed','false')};
+const rows=['filters','fsort'];let undo=null;let saved=null,opened=[];const on=()=>document.body.classList.contains('nwmode');
+const enter=()=>{saved={};if(window.CNW)undo=CNW();rows.forEach(id=>{const r=document.getElementById(id);if(!r)return;const nw=r.querySelector('.fnw');saved[id]={p:r.querySelector('button[aria-pressed="true"]:not(.fnw)'),n:!!nw&&nw.getAttribute('aria-pressed')==='true'};if(nw&&!nw.hidden){const a=r.querySelector('[data-f="all"],[data-s="all"],[data-s="date"]');if(a)a.click();if(!saved[id].n)nw.click()}});opened=[];document.querySelectorAll('.more').forEach(b=>{const c=document.getElementById(b.dataset.t);if(c&&!c.classList.contains('open')){c.classList.add('open');opened.push(c)}});if(window.upd)upd();document.body.classList.add('nwmode');J.setAttribute('aria-pressed','true')};
+const leave=()=>{if(undo){undo();undo=null}rows.forEach(id=>{const s=saved&&saved[id];if(!s)return;const nw=document.querySelector('#'+id+' .fnw');if(nw&&(nw.getAttribute('aria-pressed')==='true')!==s.n)nw.click();if(s.p&&s.p.getAttribute('aria-pressed')!=='true')s.p.click()});opened.forEach(c=>c.classList.remove('open'));if(window.upd)upd();document.body.classList.remove('nwmode');J.setAttribute('aria-pressed','false')};
 const go=h=>setTimeout(()=>{const e=document.querySelector(h);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},60);
 J.addEventListener('click',ev=>{ev.preventDefault();if(on()){leave();go('.jump')}else{enter();go('#s10')}});
 document.querySelectorAll('.jump a:not(#jnew)').forEach(a=>a.addEventListener('click',ev=>{if(on()){ev.preventDefault();leave();go(a.getAttribute('href'))}}));
@@ -1317,12 +1316,26 @@ body:not([data-pg="edito"]) .pied{display:none}
 #tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
 @media(min-width:1640px){.dcol{top:90px!important}}
 </style>
+<style id="cstyle">
+#s12 .gact{justify-content:flex-start;margin:0 0 10px}
+.copt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.seg{display:flex;flex:1 1 auto;padding:3px;gap:3px;border:1px solid var(--line);border-radius:30px}
+.seg button{flex:1 1 auto;min-height:36px;padding:0 9px;border:0;border-radius:30px;background:none;color:var(--mute);font:700 12.5px var(--bf);white-space:nowrap;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.cnote{margin:0 0 10px;font-size:13px;color:var(--mute)}
+#s12 .vh{grid-column:1/-1;margin:14px 0 2px;font-size:17px;display:flex;align-items:baseline;gap:8px}
+#s12 .vh:first-child{margin-top:0}
+#s12 .vh span{font-size:12px;color:var(--mute);font-weight:600}
+#s12 .row small .flag{width:15px;height:10px;margin-right:5px;vertical-align:baseline}
+#s12 .row small.cwith{display:block}
+#s12 #wall{margin:0 0 8px}
+</style>
 <script id="pager">(()=>{
 /* navigation par onglets en bas (22/12, look Braise) : Accueil, Salles, Groupes, Festivals, Bibiches */
 const main=document.querySelector('main'),q=s=>document.querySelector(s);
-const ALL=[['edito',['#cd','#edito','.top','.jump','#sia']],['s10',['#s10'],'Les bars','n10'],['s12',['#s12'],'Les grandes salles','n12'],['sgr',['#sgr']],['festivals',['#festivals']],['sperso',['#sperso'],'Programme'],['sfav',['#sfav'],'Wishlist','nfav']]
+const ALL=[['edito',['#cd','#edito','.top','.jump','#sia']],['s10',['#s10'],'Les bars','n10'],['s12',['#s12']],['festivals',['#festivals']],['sperso',['#sperso'],'Programme'],['sfav',['#sfav'],'Wishlist','nfav']]
 .map(([id,s,t,n])=>{const els=s.map(q).filter(Boolean);return{id,t,n,els}}).filter(p=>p.els.length);
-const TABS=[['Accueil',['edito'],'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['Salles',['s10','s12'],'<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['Groupes',['sgr'],'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M16 5a3.500 3.500 0 010 6M17 14c2.500.5 4 2.500 4 6"/>'],['Festivals',['festivals'],'<path d="M3 20L12 4l9 16zM12 4v16M9 20l3-6 3 6"/>'],['Bibiches',['sperso','sfav'],'<path d="M4 8h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4zM14 8v10"/>']];
+const TABS=[['Accueil',['edito'],'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['Bars',['s10'],'<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['Concerts',['s12'],'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M8 21h8"/>'],['Festivals',['festivals'],'<path d="M3 20L12 4l9 16zM12 4v16M9 20l3-6 3 6"/>'],['Bibiches',['sperso','sfav'],'<path d="M4 8h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4zM14 8v10"/>']];
 /* accueil : compteurs, édito, coup de cœur, tuiles, anecdote et objet */
 const ed=q('#edito'),top=q('.top'),cd=q('#cd');if(cd&&top){main.prepend(cd,ed,top)}
 const sub=document.createElement('div');sub.id='sub';
@@ -1364,7 +1377,7 @@ const pageOf=el=>el&&ALL.find(p=>p.els.some(e=>e===el||e.contains(el)));
 const siv=Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView=function(o){const p=pageOf(this);if(p){show(p);if(p.els[0]===this){scrollTo(0,0);return}}siv.call(this,o)};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||a.getAttribute('href').length<2)return;const p=pageOf(document.getElementById(a.getAttribute('href').slice(1)));if(p){e.preventDefault();show(p,true)}});
-const fromHash=()=>{const h=location.hash.slice(1);if(/^nouveaut/i.test(h))return;const p=h&&h!=='rubriques'?byId(h)||pageOf(document.getElementById(h)):ALL[0];if(p){cur=p;paint();scrollTo(0,0);dispatchEvent(new Event('resize'));if(window.upd)upd()}};
+const fromHash=()=>{const h=location.hash.slice(1).replace(/^sgr$/,'s12');if(/^nouveaut/i.test(h))return;const p=h&&h!=='rubriques'?byId(h)||pageOf(document.getElementById(h)):ALL[0];if(p){cur=p;paint();scrollTo(0,0);dispatchEvent(new Event('resize'));if(window.upd)upd()}};
 addEventListener('popstate',fromHash);addEventListener('hashchange',fromHash);
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft')show(step(-1));if(e.key==='ArrowRight')show(step(1))});
 /* swipe */
