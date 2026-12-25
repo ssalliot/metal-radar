@@ -418,6 +418,14 @@ footer p{max-width:80ch}
 #wq:focus{outline:none;border-color:var(--acc,#ff8a1f)}
 #watch>.nonew{grid-column:1/-1}
 #wall{display:flex;align-items:center;justify-content:center;margin:0 auto}
+.sbox{position:relative}
+.sbox input{padding-right:48px!important}
+.sbox input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.sbox .sclr{position:absolute;right:0;top:0;bottom:0;width:48px;display:flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+.sbox .sclr[hidden]{display:none}
+.sbox .sclr svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+#wqbox{margin:0 0 12px}#wqbox input{margin:0}
+#gdqbox{margin:0 24px 8px}#gdqbox input{width:100%;box-sizing:border-box;margin:0}
 #gdc{padding:4px 24px 24px}
 .gdg{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 0;border-top:1px solid rgba(243,154,43,.15)}
 .gdg[hidden],.gdb[hidden],.gdw[hidden]{display:none}
@@ -655,13 +663,13 @@ section.band#sfav{--bb:#050404}
 <button data-s="az">A à Z</button>
 <button data-s="nw" class="fnw" hidden>Nouveau</button>
 </div>
-<input type="search" id="wq" placeholder="Chercher un groupe ou une salle…" aria-label="Chercher un groupe ou une salle" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+<div class="sbox" id="wqbox"><input type="search" id="wq" placeholder="Chercher un groupe ou une salle…" aria-label="Chercher un groupe ou une salle" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="watch open" id="watch"></div>
 <button class="more" data-t="watch">Replier</button>
 </div>
 </section>
 
-<dialog class="gdlg" id="gdlg" aria-label="Vos groupes suivis"><div class="gdh"><div><span class="gk">Vos groupes suivis</span><h3 id="gdt"></h3><p id="gds"></p></div><button type="button" class="gx" aria-label="Fermer">×</button></div><input type="search" id="gdq" placeholder="Chercher un groupe…" autocomplete="off"><div id="gdc"></div></dialog>
+<dialog class="gdlg" id="gdlg" aria-label="Vos groupes suivis"><div class="gdh"><div><span class="gk">Vos groupes suivis</span><h3 id="gdt"></h3><p id="gds"></p></div><button type="button" class="gx" aria-label="Fermer">×</button></div><div class="sbox" id="gdqbox"><input type="search" id="gdq" placeholder="Chercher un groupe…" autocomplete="off"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gdc"></div></dialog>
 <section class="band" id="sia" style="--c:#e8c547">
 <div class="bh"><span class="kick">Pour finir</span><h2>L’anecdote et l’objet du jour</h2></div>
 <div class="anec">
@@ -744,7 +752,7 @@ const button=(name,label)=>{const b=document.createElement('button');b.type='but
 const decorate=()=>document.querySelectorAll('#gdc .gdw').forEach(d=>{if(!d.querySelector(':scope>.grm'))d.append(button(d.querySelector('.gdb b').textContent,'×'))});
 const ui=()=>{const q=document.getElementById('gdq');if(!q||document.getElementById('gadd'))return;
 const w=document.createElement('div');w.id='gadd';w.innerHTML='<button type="button">+ Ajouter un groupe</button><form hidden><input type="text" maxlength="60" placeholder="Nom du groupe" aria-label="Nom du groupe à suivre" autocomplete="off" enterkeyhint="done"><button type="submit">Ajouter</button></form>';
-q.before(w);const b=w.firstChild,f=w.lastChild,i=f.querySelector('input');
+(q.closest('.sbox')||q).before(w);const b=w.firstChild,f=w.lastChild,i=f.querySelector('input');
 b.onclick=()=>{b.hidden=true;f.hidden=false;i.focus()};
 f.onsubmit=e=>{e.preventDefault();const n=clean(i.value);if(!slug(n))return toast('Écrivez le nom du groupe.');if(list&&list.some(x=>slug(x)===slug(n)))return toast('Vous suivez déjà ce groupe.');put(n,1)};
 const c=document.getElementById('gdc');if(c)new MutationObserver(decorate).observe(c,{childList:true});decorate();
@@ -1021,6 +1029,7 @@ else l.sort((a,b)=>a.localeCompare(b));
 document.querySelectorAll('#wsort button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==='nw'?wsN:x.dataset.s===ws));if(!l.length&&wsN)document.getElementById('watch').innerHTML=NONE;
 if(!l.length&&wq){const all=seen.reduce((s,b)=>s+AP[b].filter(whit).length,0);document.getElementById('watch').innerHTML=`<p class="nonew">${all?'Aucune date avec ce filtre.':'Aucune date trouvée pour vos groupes suivis.'}</p>`+(all?`<button type="button" class="glbtn" id="wall">Voir ${all>1?'les '+all+' dates':'la date'} en Europe</button>`:'')}};
 const wqi=document.getElementById('wq');
+document.querySelectorAll('.sbox').forEach(b=>{const i=b.querySelector('input'),x=b.querySelector('.sclr');i.addEventListener('input',()=>x.hidden=!i.value);x.addEventListener('click',()=>{i.value='';i.dispatchEvent(new Event('input'));i.focus()})});
 wqi.addEventListener('input',()=>{wq=wnorm(wqi.value);wrender()});
 wqi.addEventListener('keydown',e=>{if(e.key==='Enter')wqi.blur()});
 document.getElementById('watch').addEventListener('click',e=>{if(e.target.closest('#wall')){ws='date';wsN=false;wrender()}});
@@ -1036,7 +1045,7 @@ const nx=b=>{const n=AP[b].length;return n+(n>1?' dates annoncées':' date annon
 const G={};L.forEach(b=>{const k=b.normalize('NFD')[0].toUpperCase();(G[/[A-Z]/.test(k)?k:'#']=G[/[A-Z]/.test(k)?k:'#']||[]).push(b)});
 document.getElementById('gdc').innerHTML=Object.keys(G).map(k=>`<div class="gdg"><span class="gdl">${k}</span><div class="gdcs">${G[k].map(b=>'<div class="gdw">'+(AP[b]?`<button type="button" class="gdb on${go(b)?' tk':''}" data-b="${esc(b)}"><b>${esc(b)}</b><small>${nx(b)}${go(b)?TKB:''}</small></button>`:`<div class="gdb"><b>${esc(b)}</b><small>${NOTE[b]?esc(NOTE[b]):'Rien d’annoncé'}</small></div>`)+sl(b)+'</div>').join('')}</div></div>`).join('');
 const q=document.getElementById('gdq');q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('#gdc .gdw').forEach(e=>e.hidden=!!v&&!e.querySelector('b').textContent.toLowerCase().includes(v));document.querySelectorAll('#gdc .gdg').forEach(g=>g.hidden=![...g.querySelectorAll('.gdw')].some(e=>!e.hidden))});
-document.getElementById('gdc').addEventListener('click',e=>{const x=e.target.closest('.gdb.on');if(!x)return;const d=document.getElementById('gdlg');d.close();const gb=document.getElementById('gbody');if(gb.hidden)document.getElementById('gopen').click();ws='date';wsN=false;wq=wqi.value='';wrender();const r=[...document.querySelectorAll('#watch>div')].find(r=>r.dataset.b===x.dataset.b);if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}})}
+document.getElementById('gdc').addEventListener('click',e=>{const x=e.target.closest('.gdb.on');if(!x)return;const d=document.getElementById('gdlg');d.close();const gb=document.getElementById('gbody');if(gb.hidden)document.getElementById('gopen').click();ws='date';wsN=false;wqi.value='';wqi.dispatchEvent(new Event('input'));const r=[...document.querySelectorAll('#watch>div')].find(r=>r.dataset.b===x.dataset.b);if(r){r.scrollIntoView({block:'center',behavior:'smooth'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}})}
 {const d=document.getElementById('gdlg');document.getElementById('glbtn').addEventListener('click',()=>{d.showModal?d.showModal():d.setAttribute('open','');const q=document.getElementById('gdq');q.value='';q.dispatchEvent(new Event('input'))});d.querySelector('.gx').addEventListener('click',()=>d.close?d.close():d.removeAttribute('open'));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 
 frender();
