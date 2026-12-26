@@ -1577,6 +1577,15 @@ main section#s12.band #ysort.filters .fnw:not([hidden]),main section#festivals.b
 .cbar .cib svg{width:28px;height:28px}
 .cbar .cib em{top:-2px;right:-2px}
 </style>
+<style id="statstxt">
+/* statistiques Bars / Concerts / Festivals : texte simple, sans bulles (Seb 26/12) */
+body .bh #c10.cnt,body .bh #c12.cnt,body .bh #cfe.cnt{display:block!important;line-height:1.6;color:var(--mute)}
+body .bh #c10.cnt .ch,body .bh #c12.cnt .ch,body .bh #cfe.cnt .ch{display:inline-block!important;height:auto!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;white-space:nowrap!important;margin:0!important;text-align:left;flex:none!important;font-size:15px!important;line-height:1.6!important}
+body .bh #c10.cnt .ch b,body .bh #c12.cnt .ch b,body .bh #cfe.cnt .ch b{font-size:inherit;line-height:inherit;color:var(--c)}
+body .bh #c10 .ch:not(:last-child)::after{content:"·";margin:0 7px}
+/* à côté des boutons : une statistique par ligne */
+body .bh #c12.cnt .ch,body .bh #cfe.cnt .ch{display:block!important;white-space:normal!important;font-size:14px!important;line-height:1.45!important}
+</style>
 <script id="pager">(()=>{
 /* navigation par onglets en bas (22/12, look Braise) : Accueil, Salles, Groupes, Festivals, Bibiches */
 const main=document.querySelector('main'),q=s=>document.querySelector(s);
