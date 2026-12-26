@@ -1460,6 +1460,7 @@ section.band::before{display:none}
 /* sous-onglets et filtres */
 #sub{display:flex;gap:3px;padding:3px;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:30px}
 #sub[hidden],#nwbar[hidden]{display:none}
+.bh+#sub{margin:12px 0}
 #sub button{flex:1;min-height:40px;border:0;border-radius:30px;background:none;color:var(--ink);font-weight:800;font-size:13.5px;cursor:pointer}
 #sub button[aria-current]{background:linear-gradient(135deg,#ffb020,#ff6a1f);color:var(--on)}
 #nwbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:8px 8px 8px 16px;border-radius:30px;background:#f3ead2;color:#111;font-weight:800;font-size:13px}
@@ -1616,6 +1617,8 @@ const S=TABS[ti][1].map(byId).filter(p=>p&&L.includes(p));
 sub.hidden=S.length<2;
 const h=S.map(p=>{const n=p.n&&q('#'+p.n);return`<button type="button" data-p="${p.id}"${p===cur?' aria-current="page"':''}>${p.t}${n&&/\d/.test(n.textContent)?' · '+n.textContent:''}</button>`}).join('');
 if(sub.innerHTML!==h)sub.innerHTML=h;
+/* titre de la page au-dessus des filtres Programme / Wishlist, comme les autres pages (Seb 26/12) */
+const bh=!sub.hidden&&cur.els[0].querySelector('.bh');if(bh&&bh.nextElementSibling!==sub)bh.after(sub);
 nwbar.hidden=!nw()};
 const url=p=>p.id==='edito'?location.pathname+location.search:'#'+p.id;
 const show=(p,push)=>{if(!p)return;const m=q('.bmenu');if(m)m.remove();const moved=p!==cur;cur=p;paint();
