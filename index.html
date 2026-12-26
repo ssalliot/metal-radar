@@ -701,7 +701,7 @@ if(!on)return;
 try{F=JSON.parse(localStorage.getItem('mr-favoris'))||{}}catch(x){}
 const ok=x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&typeof x.n==='string';
 window.isNon=n=>!!F[nonk(n).k];
-const paint=()=>document.querySelectorAll('.fvb').forEach(b=>{b.setAttribute('aria-pressed',!!F[b.dataset.k]);if(b.classList.contains('nob')&&!b.closest('#favs')){const c=b.closest('article,.row');if(c)c.classList.toggle('nonh',!!F[b.dataset.k])}});
+const paint=()=>document.querySelectorAll('.fvb').forEach(b=>{b.setAttribute('aria-pressed',!!F[b.dataset.k]);if(b.classList.contains('nob')&&!b.closest('#favs')){const c=b.closest('article,.row');if(c&&!c.dataset.part)c.classList.toggle('nonh',!!F[b.dataset.k])}});
 const nons=()=>Object.entries(F).filter(([k,x])=>k.startsWith('non_')&&x&&typeof x.n==='string'&&(!/ 20\d\d$/.test(x.n)||nonk(x.n).k===k)).sort((a,b)=>a[1].n.localeCompare(b[1].n,'fr'));
 let sig='';
 const nonsync=()=>{const L=nons(),s=L.map(x=>x[0]).join();
@@ -720,10 +720,23 @@ const keep=()=>{try{localStorage.setItem('mr-favoris',JSON.stringify(F))}catch(x
 let pending=0,seq=0;
 const load=async()=>{const s=seq;try{const r=await fetch(FAVDB+'/favoris.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json()||{};if(s!==seq||pending)return;F=j;ready=true;keep();msg('');show()}catch(x){msg('La liste partagée ne répond pas pour le moment.')}};
 const toast=window.bulle=s=>{let t=document.getElementById('favtoast');if(!t){t=document.createElement('div');t.id='favtoast';t.setAttribute('role','alert')}(document.querySelector('dialog[open]')||document.body).appendChild(t);t.textContent=s;void t.offsetWidth;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>{t.classList.remove('on');t.h=setTimeout(()=>t.remove(),600)},4000)};
+// Pouce en bas (26/12) : la carte bascule et s’efface, puis se replie, avant d’être masquée. Toutes les cartes affichées du même nom partent ensemble.
+const sortie=k=>{const C=[...new Set([...document.querySelectorAll('.fvb.nob')].filter(x=>x.dataset.k===k&&!x.closest('#favs')).map(x=>x.closest('article,.row')))].filter(c=>c&&c.getClientRects().length);
+const doux=matchMedia('(prefers-reduced-motion:reduce)').matches,A=[],fin=ms=>new Promise(r=>setTimeout(r,ms));
+C.forEach(c=>{c.dataset.part=1;c.style.pointerEvents='none';c.querySelectorAll('.nob').forEach(x=>x.setAttribute('aria-pressed','true'))});
+const jouer=(f,o)=>C.forEach(c=>{if(c.animate)A.push(c.animate(f(c),{fill:'forwards',...o}))});
+const libre=()=>C.forEach(c=>delete c.dataset.part);
+const rendre=()=>{A.forEach(a=>a.cancel());C.forEach(c=>c.style.pointerEvents='')};
+const partie=(async()=>{if(!C.length)return;
+if(doux){jouer(()=>[{opacity:1},{opacity:0}],{duration:200});return fin(200)}
+jouer(()=>[{transform:'none',opacity:1},{transform:'translateX(3%) rotate(.6deg)',opacity:1,offset:.2},{transform:'translateX(-110%) rotate(-6deg)',opacity:0}],{duration:420,delay:120,easing:'cubic-bezier(.4,0,.7,.4)'});await fin(540);
+jouer(c=>{const y=getComputedStyle(c);c.style.overflow='hidden';return [{height:c.offsetHeight+'px',minHeight:0,boxSizing:'border-box',paddingTop:y.paddingTop,paddingBottom:y.paddingBottom,marginTop:y.marginTop,marginBottom:y.marginBottom,borderTopWidth:y.borderTopWidth,borderBottomWidth:y.borderBottomWidth},{height:0,minHeight:0,boxSizing:'border-box',paddingTop:0,paddingBottom:0,marginTop:0,marginBottom:0,borderTopWidth:0,borderBottomWidth:0}]},{duration:240,easing:'ease-in-out'});await fin(240);C.forEach(c=>c.style.overflow='')})();
+return {partie,libre,rendre}};
 document.addEventListener('click',async ev=>{const b=ev.target.closest('.fvb');if(!b)return;ev.preventDefault();ev.stopPropagation();
 const {k,d,n,v,u}=b.dataset,old=F[k];
 if(old)delete F[k];else F[k]={d,n:n.slice(0,160),v:v.slice(0,160),u:u.slice(0,500)};
-seq++;pending++;show();
+seq++;pending++;
+const a=!old&&k.startsWith('non_')?sortie(k):null;if(a)a.partie.then(()=>{a.libre();show();a.rendre()});else show();
 if(!old&&k.startsWith('non_'))toast('«\u00a0'+n+'\u00a0» masqué. Pour le revoir\u00a0: bouton pouce, en haut des Concerts.');
 try{const r=await fetch(FAVDB+'/favoris/'+encodeURIComponent(k)+'.json',old?{method:'DELETE'}:{method:'PUT',body:JSON.stringify(F[k])});if(!r.ok)throw 0;keep()}
 catch(x){if(old)F[k]=old;else delete F[k];show();toast('Non enregistré, réessayez dans un instant.')}
