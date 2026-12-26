@@ -719,12 +719,12 @@ const msg=s=>document.querySelectorAll('#favmsg').forEach(m=>m.textContent=s);
 const keep=()=>{try{localStorage.setItem('mr-favoris',JSON.stringify(F))}catch(x){}};
 let pending=0,seq=0;
 const load=async()=>{const s=seq;try{const r=await fetch(FAVDB+'/favoris.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json()||{};if(s!==seq||pending)return;F=j;ready=true;keep();msg('');show()}catch(x){msg('La liste partagée ne répond pas pour le moment.')}};
-const toast=s=>{let t=document.getElementById('favtoast');if(!t){t=document.createElement('div');t.id='favtoast';t.setAttribute('role','alert');t.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#ffd23f;color:#111;padding:12px 16px;font-weight:700;text-align:center';document.body.appendChild(t)}t.textContent=s;t.hidden=false;clearTimeout(t.h);t.h=setTimeout(()=>t.hidden=true,4000)};
+const toast=window.bulle=s=>{let t=document.getElementById('favtoast');if(!t){t=document.createElement('div');t.id='favtoast';t.setAttribute('role','alert')}(document.querySelector('dialog[open]')||document.body).appendChild(t);t.textContent=s;void t.offsetWidth;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>{t.classList.remove('on');t.h=setTimeout(()=>t.remove(),600)},4000)};
 document.addEventListener('click',async ev=>{const b=ev.target.closest('.fvb');if(!b)return;ev.preventDefault();ev.stopPropagation();
 const {k,d,n,v,u}=b.dataset,old=F[k];
 if(old)delete F[k];else F[k]={d,n:n.slice(0,160),v:v.slice(0,160),u:u.slice(0,500)};
 seq++;pending++;show();
-if(!old&&k.startsWith('non_'))toast('« '+n+' » masqué. Pour le revoir : bouton pouce, en haut des Concerts.');
+if(!old&&k.startsWith('non_'))toast('«\u00a0'+n+'\u00a0» masqué. Pour le revoir\u00a0: bouton pouce, en haut des Concerts.');
 try{const r=await fetch(FAVDB+'/favoris/'+encodeURIComponent(k)+'.json',old?{method:'DELETE'}:{method:'PUT',body:JSON.stringify(F[k])});if(!r.ok)throw 0;keep()}
 catch(x){if(old)F[k]=old;else delete F[k];show();toast('Non enregistré, réessayez dans un instant.')}
 finally{pending--}},true);
@@ -763,7 +763,7 @@ const canon=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k].n,o[k].s]));
 const reload=()=>{try{sessionStorage.setItem('mr-nosplash','1');if(document.querySelector('#gdlg[open]'))sessionStorage.setItem('mr-liste','1')}catch(x){}location.reload()};
 const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o));return localStorage.getItem(KEY)!==null}catch(x){return false}};
 const fetchAll=async()=>{const r=await fetch(DB+'/groupes.json',{cache:'no-store'});if(!r.ok)throw 0;return await r.json()||{}};
-const toast=s=>{const t=document.createElement('div');t.id='favtoast';t.setAttribute('role','alert');t.style.cssText='position:fixed;left:12px;right:12px;z-index:60;background:#ffd23f;color:#111;padding:12px 16px;border-radius:16px;font-weight:700;text-align:center';t.textContent=s;(document.querySelector('dialog[open]')||document.body).appendChild(t);setTimeout(()=>t.remove(),4000)};
+const toast=s=>window.bulle&&window.bulle(s);
 let busy=false;
 const put=async(name,s)=>{if(busy)return;busy=true;const k=slug(name);
 try{const r=await fetch(DB+'/groupes/'+k+'.json',{method:'PUT',body:JSON.stringify({n:name,s})});if(!r.ok)throw 0;G=await fetchAll();if(save(G))reload();else toast('Enregistré. Rechargez la page.')}
@@ -1496,7 +1496,9 @@ a.aff,#fest .gig .act a.aff,.pc .act a.det{background:rgba(255,255,255,.1)!impor
 #sia .olab{background:var(--acc);border-radius:6px}
 .pied{border:0;padding:8px 0 0;font-size:12px}
 body:not([data-pg="edito"]) .pied{display:none}
-#favtoast{bottom:calc(96px + var(--sab))!important}
+/* message en bulle, fondu à l'entrée et à la sortie (Seb 26/12) */
+#favtoast{position:fixed;left:16px;right:16px;bottom:calc(96px + var(--sab));z-index:60;margin:0 auto;width:fit-content;max-width:420px;background:#ffd23f;color:#111;padding:14px 22px;border-radius:24px;font-weight:700;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;opacity:0;transition:opacity .5s ease}
+#favtoast.on{opacity:1}
 @media(min-width:700px){.jump,.jump:has(#jper:not([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))!important}}
 /* cartes : elles remplissent toujours toute la ligne, sans trou (Seb 25/12) */
 .jump:not(.pg-off){display:flex!important;flex-wrap:wrap}
