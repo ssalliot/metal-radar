@@ -1143,9 +1143,9 @@ msum();new MutationObserver(msum).observe(document.getElementById('year'),{child
 const nx=JSON.parse(document.getElementById('persodata').textContent||'[]').filter(x=>(x.t==='concert'||x.t==='fest')&&jd(x.d1||x.d0)>=0).sort((a,b)=>a.d0<b.d0?-1:1).slice(0,4);
 nx.forEach((x,i)=>{const n=jd(x.d0);out.push(`<span role="button" tabindex="0" aria-haspopup="dialog" data-i="${i}"><b>${n>0?'J-'+n:'Jour J'}</b><em>${esc(x.ti)}</em></span>`)});
 set('cd',out.join(''))
-const bd=document.createElement('dialog');bd.id='bdlg';document.body.append(bd);
+const bd=document.createElement('dialog');bd.id='bdlg';bd.tabIndex=-1;bd.addEventListener('close',()=>setTimeout(()=>{const f=document.activeElement;if(f&&f.blur)f.blur()}));document.body.append(bd);
 const open=el=>{const x=nx[+el.dataset.i],k=[].concat(x.tk||[]);
-bd.innerHTML=`<h3>${esc(x.ti)}</h3><p>${esc([x.d,x.pl].filter(Boolean).join(' · '))}</p>`+(k.length?k.map((u,j)=>`<a class="bl" target="_blank" rel="noopener" href="${esc(u)}">${k.length>1?'Billet '+(j+1):'Voir le billet'}</a>`).join(''):'<p>Pas encore de billet.</p>')+'<button type="button">Fermer</button>';bd.showModal()};
+bd.innerHTML=`<h3>${esc(x.ti)}</h3><p>${esc([x.d,x.pl].filter(Boolean).join(' · '))}</p>`+(k.length?k.map((u,j)=>`<a class="bl" target="_blank" rel="noopener" href="${esc(u)}">${k.length>1?'Billet '+(j+1):'Voir le billet'}</a>`).join(''):'<p>Pas encore de billet.</p>')+'<button type="button">Fermer</button>';bd.showModal();bd.focus()};
 bd.addEventListener('click',ev=>{if(ev.target===bd||ev.target.closest('button'))bd.close()});
 const C=document.getElementById('cd'),hit=ev=>{const el=ev.target.closest('[data-i]');if(el){ev.preventDefault();open(el)}};
 C.addEventListener('click',hit);C.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' ')hit(ev)});}}
@@ -1216,7 +1216,9 @@ body:not([data-pg="edito"])>header{display:none}
 .cd span{flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;text-align:center;padding:9px 5px;border-radius:18px;min-width:0}
 .cd b{white-space:nowrap}
 .cd span{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.cd span:active{border-color:var(--acc)}
+/* aucun contour au toucher ni au retour de la fenêtre (Seb 26/12) */
+.cd span:focus,.cd span:focus-visible,#bdlg:focus,#bdlg :focus,#bdlg :focus-visible{outline:none!important}
+#bdlg a,#bdlg button{-webkit-tap-highlight-color:transparent}
 #bdlg{width:min(340px,calc(100% - 32px));box-sizing:border-box;padding:20px;border:1px solid var(--line);border-radius:22px;background:#221c22;color:var(--ink);text-align:center}
 #bdlg::backdrop{background:rgba(0,0,0,.7)}
 #bdlg h3{margin:0;font-size:22px}
