@@ -719,7 +719,7 @@ const msg=s=>document.querySelectorAll('#favmsg').forEach(m=>m.textContent=s);
 const keep=()=>{try{localStorage.setItem('mr-favoris',JSON.stringify(F))}catch(x){}};
 let pending=0,seq=0;
 const load=async()=>{const s=seq;try{const r=await fetch(FAVDB+'/favoris.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json()||{};if(s!==seq||pending)return;F=j;ready=true;keep();msg('');show()}catch(x){msg('La liste partagée ne répond pas pour le moment.')}};
-const toast=window.bulle=s=>{let t=document.getElementById('favtoast');if(!t){t=document.createElement('div');t.id='favtoast';t.setAttribute('role','alert')}(document.querySelector('dialog[open]')||document.body).appendChild(t);t.textContent=s;void t.offsetWidth;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>{t.classList.remove('on');t.h=setTimeout(()=>t.remove(),600)},4000)};
+const toast=window.bulle=(s,revoir)=>{let t=document.getElementById('favtoast');if(!t){t=document.createElement('div');t.id='favtoast';t.setAttribute('role','alert')}(document.querySelector('dialog[open]')||document.body).appendChild(t);t.textContent=s;t.classList.toggle('nonopen',!!revoir);t.setAttribute('role',revoir?'button':'alert');revoir?t.tabIndex=0:t.removeAttribute('tabindex');t.onclick=revoir?()=>{clearTimeout(t.h);t.remove()}:null;t.onkeydown=revoir?ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t.click()}}:null;void t.offsetWidth;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>{t.classList.remove('on');t.h=setTimeout(()=>t.remove(),600)},revoir?6000:4000)};
 // Pouce en bas (26/12) : la carte bascule et s’efface, puis se replie, avant d’être masquée. Toutes les cartes affichées du même nom partent ensemble.
 const sortie=k=>{const C=[...new Set([...document.querySelectorAll('.fvb.nob')].filter(x=>x.dataset.k===k&&!x.closest('#favs')).map(x=>x.closest('article,.row')))].filter(c=>c&&c.getClientRects().length);
 const doux=matchMedia('(prefers-reduced-motion:reduce)').matches,A=[],fin=ms=>new Promise(r=>setTimeout(r,ms));
@@ -737,14 +737,22 @@ const {k,d,n,v,u}=b.dataset,old=F[k];
 if(old)delete F[k];else F[k]={d,n:n.slice(0,160),v:v.slice(0,160),u:u.slice(0,500)};
 seq++;pending++;
 const a=!old&&k.startsWith('non_')?sortie(k):null;if(a)a.partie.then(()=>{a.libre();show();a.rendre()});else show();
-if(!old&&k.startsWith('non_'))toast('«\u00a0'+n+'\u00a0» masqué. Pour le revoir\u00a0: bouton pouce, en haut des Concerts.');
+if(!old&&k.startsWith('non_'))toast('«\u00a0'+n+'\u00a0» masqué. Touchez ici pour le revoir.',true);
 try{const r=await fetch(FAVDB+'/favoris/'+encodeURIComponent(k)+'.json',old?{method:'DELETE'}:{method:'PUT',body:JSON.stringify(F[k])});if(!r.ok)throw 0;keep()}
 catch(x){if(old)F[k]=old;else delete F[k];show();toast('Non enregistré, réessayez dans un instant.')}
 finally{pending--}},true);
+// Rétablir (26/12) : la ligne s’allume, file vers la droite puis se replie. La liste n’est redessinée qu’après la dernière ligne partie.
+let partants=0;
+const retour=async c=>{if(!c||!c.animate)return show();partants++;c.style.pointerEvents='none';c.style.overflow='hidden';
+const fin=a=>a.finished.catch(()=>{}),f={fill:'forwards'};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)await fin(c.animate([{opacity:1},{opacity:0}],{...f,duration:200}));
+else{await fin(c.animate([{transform:'none',opacity:1,background:'transparent'},{transform:'scale(1.03)',opacity:1,background:'rgba(255,138,31,.35)',offset:.3},{transform:'translateX(110%) rotate(5deg)',opacity:0,background:'rgba(255,138,31,.35)'}],{...f,duration:560,easing:'cubic-bezier(.4,0,.7,.4)'}));
+const y=getComputedStyle(c);await fin(c.animate([{height:c.offsetHeight+'px',minHeight:0,boxSizing:'border-box',paddingTop:y.paddingTop,paddingBottom:y.paddingBottom,borderTopWidth:y.borderTopWidth},{height:0,minHeight:0,boxSizing:'border-box',paddingTop:0,paddingBottom:0,borderTopWidth:0}],{...f,duration:240,easing:'ease-in-out'}))}
+if(!--partants){show();const v=document.querySelector('#nonlist .nonew');if(v&&v.animate)v.animate([{opacity:0},{opacity:1}],{duration:300})}};
 document.addEventListener('click',async ev=>{const d=document.getElementById('nondlg');
 if(ev.target.closest('.nonopen')){nonsync();d.showModal();return}
 if(ev.target===d||ev.target.closest('#nondlg .gx')){d.close();return}
-const b=ev.target.closest('.nonback');if(!b)return;const k=b.dataset.k,old=F[k];if(!old)return;delete F[k];seq++;pending++;show();
+const b=ev.target.closest('.nonback');if(!b)return;const k=b.dataset.k,old=F[k];if(!old)return;delete F[k];seq++;pending++;retour(b.closest('.nonrow'));
 try{const r=await fetch(FAVDB+'/favoris/'+encodeURIComponent(k)+'.json',{method:'DELETE'});if(!r.ok)throw 0;keep()}
 catch(x){F[k]=old;show();d.close();toast('Non enregistré, réessayez dans un instant.')}
 finally{pending--}});
@@ -1517,6 +1525,7 @@ body:not([data-pg="edito"]) .pied{display:none}
 /* message en bulle, fondu à l'entrée et à la sortie (Seb 26/12) */
 #favtoast{position:fixed;left:16px;right:16px;bottom:calc(96px + var(--sab));z-index:60;margin:0 auto;width:fit-content;max-width:420px;background:#ffd23f;color:#111;padding:14px 22px;border-radius:24px;font-weight:700;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;opacity:0;transition:opacity .5s ease}
 #favtoast.on{opacity:1}
+#favtoast.on.nonopen{pointer-events:auto;cursor:pointer}
 @media(min-width:700px){.jump,.jump:has(#jper:not([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))!important}}
 /* cartes : elles remplissent toujours toute la ligne, sans trou (Seb 25/12) */
 .jump:not(.pg-off){display:flex!important;flex-wrap:wrap}
@@ -1659,6 +1668,7 @@ paint();fromHash();
 #bilan .ch span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px}
 #bilan .ch small{color:var(--mute)}
 .nonh{display:none!important}
+#nonlist{overflow-x:hidden}
 .nonrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
 .nonrow .nonnom{flex:1;min-width:0}.nonrow .nonnom small{display:block;font-size:12.5px;opacity:.7}.nonrow a.ic svg{height:26px}.nonback{flex:none;padding:8px 14px;border:1px solid var(--acc);border-radius:20px;background:none;color:var(--acc);font:700 14px var(--bf);cursor:pointer}
 #nonbtn svg{fill:currentColor;stroke:none}
