@@ -565,6 +565,7 @@ body.nwmode #sperso{display:none!important}
 .fvb[aria-pressed=true]{color:#ffd23f;border-color:#ffd23f}
 .fvb[aria-pressed=true] svg{fill:currentColor}
 .fvb.nob[aria-pressed=true]{color:#ff5a4f;border-color:#ff5a4f}
+.fvb.oui[aria-pressed=true]{color:#5fd97a;border-color:#5fd97a}
 .act .fvb{flex:none}
 .fvg{display:inline-flex;flex:none;gap:4px}
 #fest .gig .act{flex-wrap:wrap!important}
@@ -577,6 +578,7 @@ body.nwmode #sperso{display:none!important}
 .hero .btns .fvb{color:#141210;border-color:#141210;min-height:44px;width:44px}
 .hero .btns .fvb[aria-pressed=true]{background:#141210;color:#ffd23f}
 .hero .btns .fvb.nob[aria-pressed=true]{color:#ff5a4f}
+.hero .btns .fvb.oui[aria-pressed=true]{color:#5fd97a}
 section.band#sfav{--bb:#050404}
 #sfav .row .j{color:#ffd23f;font-weight:700}
 #favmsg{color:#ffd23f;font-weight:700}
@@ -675,7 +677,7 @@ section.band#sfav{--bb:#050404}
 </div>
 </section>
 </main>
-<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> dimanche 27 décembre 2026 à 0 h 18, générée en 10 minutes environ.</p></div></footer>
+<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> dimanche 27 décembre 2026 à 16 h 00, générée en 10 minutes environ.</p></div></footer>
 
 
 <script id="favjs">
@@ -689,11 +691,14 @@ const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9
 // « Pas intéressé » (26/12) : masque le groupe ou le festival (toutes ses dates) dans les listes ; fenêtre #nondlg pour rétablir. Rangé dans /favoris sous « non_nom »
 // avec la date 0000-00-00 : jamais dans la liste des favoris ni dans le message WhatsApp.
 const NON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5h-9.3c-1 0-1.8.6-2.1 1.6l-1.9 6.7c-.4 1.400.6 2.700 2.1 2.700h5.400l-.9 4.100c-.3 1.300.6 2.400 1.900 2.100L17 13.500zM17 3.500h3.500v10H17z"/></svg>';
+// « J'aime bien » (27/12) : pouce en haut, la carte reste en place avec le pouce allumé, un second toucher l'éteint. Rangé sous « oui_nom », mêmes règles de durée que « non_nom ».
+const OUI=NON.replace('<path ','<path transform="matrix(1 0 0 -1 0 24)" ');
 const nomde=n=>String(n).split(':').pop().split(/ \+ | • |, /)[0].replace(/\s+20\d\d$/,'').trim();
 // Festival : le repère ne vaut que pour l'édition affichée (l'année fait partie de la clé), il tombe donc tout seul à l'édition suivante. Groupe : sans limite (Seb 26/12).
 const nonk=n=>{const s=key('',nomde(n)).slice(1);let f;f=(window.FEL||[]).find(x=>key('',nomde(x[0])).slice(1)===s);const an=f?f[1].slice(0,4):'';return {k:'non_'+s+(an?'-'+an:''),n:nomde(n)+(an?' '+an:'')}};
 const nob=n=>{const {k,n:nom}=nonk(n);return `<button type="button" class="fvb nob" data-k="${k}" data-d="0000-00-00" data-n="${e(nom)}" data-v="" data-u="" aria-pressed="false" aria-label="Pas intéressé" title="Pas intéressé">${NON}</button>`};
-const btn=(k,d,n,v,u)=>`<span class="fvg"><button type="button" class="fvb" data-k="${k}" data-d="${e(d)}" data-n="${e(n)}" data-v="${e(v)}" data-u="${e(u)}" aria-pressed="false" aria-label="Favori" title="Favori">${STAR}</button>${nob(n)}</span>`;
+const ouib=n=>{const {k,n:nom}=nonk(n);return `<button type="button" class="fvb oui" data-k="oui_${k.slice(4)}" data-d="0000-00-00" data-n="${e(nom)}" data-v="" data-u="" aria-pressed="false" aria-label="J’aime bien" title="J’aime bien">${OUI}</button>`};
+const btn=(k,d,n,v,u)=>`<span class="fvg"><button type="button" class="fvb" data-k="${k}" data-d="${e(d)}" data-n="${e(n)}" data-v="${e(v)}" data-u="${e(u)}" aria-pressed="false" aria-label="Favori" title="Favori">${STAR}</button>${ouib(n)}${nob(n)}</span>`;
 // d, n, v sont passés en texte brut
 window.fvb=(d,n,v,u)=>on?btn(key(d,n),d,n,v||'',u||''):'';
 let F={},ready=false;
@@ -735,11 +740,12 @@ return {partie,libre,rendre}};
 document.addEventListener('click',async ev=>{const b=ev.target.closest('.fvb');if(!b)return;ev.preventDefault();ev.stopPropagation();
 const {k,d,n,v,u}=b.dataset,old=F[k];
 if(old)delete F[k];else F[k]={d,n:n.slice(0,160),v:v.slice(0,160),u:u.slice(0,500)};
+const autre=old?'':k.startsWith('non_')?'oui_'+k.slice(4):k.startsWith('oui_')?'non_'+k.slice(4):'',avant=F[autre];if(avant)delete F[autre];
 seq++;pending++;
 const a=!old&&k.startsWith('non_')?sortie(k):null;if(a)a.partie.then(()=>{a.libre();show();a.rendre()});else show();
 if(!old&&k.startsWith('non_'))toast('«\u00a0'+n+'\u00a0» masqué. Touchez ici pour le revoir.',true);
-try{const r=await fetch(FAVDB+'/favoris/'+encodeURIComponent(k)+'.json',old?{method:'DELETE'}:{method:'PUT',body:JSON.stringify(F[k])});if(!r.ok)throw 0;keep()}
-catch(x){if(old)F[k]=old;else delete F[k];show();toast('Non enregistré, réessayez dans un instant.')}
+try{const r=await fetch(FAVDB+'/favoris/'+encodeURIComponent(k)+'.json',old?{method:'DELETE'}:{method:'PUT',body:JSON.stringify(F[k])});if(!r.ok)throw 0;if(avant){const r2=await fetch(FAVDB+'/favoris/'+encodeURIComponent(autre)+'.json',{method:'DELETE'});if(!r2.ok)throw 0}keep()}
+catch(x){if(old)F[k]=old;else delete F[k];if(avant)F[autre]=avant;show();toast('Non enregistré, réessayez dans un instant.')}
 finally{pending--}},true);
 // Rétablir (26/12) : la ligne s’allume, file vers la droite puis se replie. La liste n’est redessinée qu’après la dernière ligne partie.
 let partants=0;
