@@ -753,7 +753,7 @@ const keep=()=>{try{localStorage.setItem('mr-favoris',JSON.stringify(F))}catch(x
 let pending=0,seq=0;
 const load=async()=>{const s=seq;try{const r=await fetch(FAVDB+'/favoris.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json()||{};if(s!==seq||pending)return;F=j;ready=true;keep();msg('');show()}catch(x){msg('La liste partagée ne répond pas pour le moment.')}};
 const toast=window.bulle=(s,revoir,annuler)=>{let t=document.getElementById('favtoast');if(!t){t=document.createElement('div');t.id='favtoast';t.setAttribute('role','alert')}(document.querySelector('dialog[open]')||document.body).appendChild(t);t.textContent=s;t.classList.toggle('nonopen',!!revoir);t.setAttribute('role',revoir?'button':'alert');revoir?t.tabIndex=0:t.removeAttribute('tabindex');t.onclick=revoir?()=>{clearTimeout(t.h);t.remove()}:null;t.onkeydown=revoir?ev=>{if(ev.target===t&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();t.click()}}:null;if(annuler){const a=document.createElement('button');a.type='button';a.className='annul';a.textContent='Annuler';a.onclick=ev=>{ev.stopPropagation();clearTimeout(t.h);t.remove();annuler()};t.appendChild(a)}void t.offsetWidth;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>{t.classList.remove('on');t.h=setTimeout(()=>t.remove(),600)},revoir?6000:4000)};
-// Pouce en bas (26/12) : la carte bascule et s’efface, puis se replie, avant d’être masquée. Toutes les cartes affichées du même nom partent ensemble.
+// Pouce en bas (26/12) : la carte bascule et s’efface, avant d’être masquée. Toutes les cartes affichées du même nom partent ensemble.
 const sortie=k=>{const C=[...new Set([...document.querySelectorAll('.fvb.nob')].filter(x=>x.dataset.k===k&&!x.closest('#favs')).map(x=>x.closest('article,.row')))].filter(c=>c&&c.getClientRects().length);
 const doux=matchMedia('(prefers-reduced-motion:reduce)').matches,A=[],fin=ms=>new Promise(r=>setTimeout(r,ms));
 C.forEach(c=>{c.dataset.part=1;c.style.pointerEvents='none';c.querySelectorAll('.nob').forEach(x=>x.setAttribute('aria-pressed','true'))});
@@ -763,15 +763,28 @@ const rendre=()=>{A.forEach(a=>a.cancel());C.forEach(c=>c.style.pointerEvents=''
 const partie=(async()=>{if(!C.length)return;
 if(doux){jouer(()=>[{opacity:1},{opacity:0}],{duration:200});return fin(200)}
 jouer(()=>[{transform:'none',opacity:1},{transform:'translateX(3%) rotate(.6deg)',opacity:1,offset:.2},{transform:'translateX(-110%) rotate(-6deg)',opacity:0}],{duration:420,delay:120,easing:'cubic-bezier(.4,0,.7,.4)'});await fin(540);
-jouer(c=>{const y=getComputedStyle(c);c.style.overflow='hidden';return [{height:c.offsetHeight+'px',minHeight:0,boxSizing:'border-box',paddingTop:y.paddingTop,paddingBottom:y.paddingBottom,marginTop:y.marginTop,marginBottom:y.marginBottom,borderTopWidth:y.borderTopWidth,borderBottomWidth:y.borderBottomWidth},{height:0,minHeight:0,boxSizing:'border-box',paddingTop:0,paddingBottom:0,marginTop:0,marginBottom:0,borderTopWidth:0,borderBottomWidth:0}]},{duration:240,easing:'ease-in-out'});await fin(240);C.forEach(c=>c.style.overflow='')})();
-return {partie,libre,rendre}};
+})();
+// Puis les fiches du dessous glissent à leur nouvelle place (28/12) : on relève les positions, on masque la carte (les listes sont
+// reconstruites, d’où le repérage par le texte), et chaque fiche part de son ancienne position.
+const SEL='main article,main .row,main h2,main h3,main h4,main .month,main section,main .glbtn,main .nonlink,main .pied,footer';
+const releve=()=>{const n={};return [...document.querySelectorAll(SEL)].filter(x=>x.getClientRects().length&&!x.dataset.part).map(x=>{const t=x.tagName+x.id+(x.matches('section,.month')?(x.querySelector('h2,h3')||{}).textContent||'':x.textContent);n[t]=(n[t]||0)+1;return {x,id:t+'#'+n[t],r:x.getBoundingClientRect()}})};
+const glisser=async masquer=>{if(doux||!C.length)return masquer();
+const avant=new Map(releve().map(o=>[o.id,o.r]));masquer();await null;
+const D=new Map(),H=innerHeight,L=releve();
+L.forEach(o=>{const a=avant.get(o.id);if(a)D.set(o.x,{x:a.left-o.r.left,y:a.top-o.r.top,vu:(a.bottom>0&&a.top<H)||(o.r.bottom>0&&o.r.top<H)})});
+L.forEach(({x,r})=>{const d=D.get(x),o={duration:320,easing:'cubic-bezier(.3,.7,.3,1)'};if(!x.animate)return;
+if(!d){if(r.top<H&&r.bottom>0&&x.matches('article,.row'))x.animate([{opacity:0},{opacity:1}],o);return}
+let p=x.parentElement;while(p&&!D.has(p))p=p.parentElement;
+const dx=d.x-(p?D.get(p).x:0),dy=d.y-(p?D.get(p).y:0);
+if(d.vu&&(Math.abs(dx)>1||Math.abs(dy)>1))x.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],o)})};
+return {partie,libre,rendre,glisser}};
 document.addEventListener('click',async ev=>{const b=ev.target.closest('.fvb');if(!b)return;ev.preventDefault();ev.stopPropagation();
 const {k,d,n,v,u}=b.dataset,old=F[k];
 if(old)delete F[k];else F[k]={d,n:n.slice(0,160),v:k.startsWith('non_')?new Date().toISOString():v.slice(0,160),u:u.slice(0,500)};
 const neuf=F[k];let fini;const sauve=new Promise(r=>fini=r);
 const autre=old?'':k.startsWith('non_')?'oui_'+k.slice(4):k.startsWith('oui_')?'non_'+k.slice(4):'',avant=F[autre];if(avant)delete F[autre];
 seq++;pending++;
-const a=!old&&k.startsWith('non_')?sortie(k):null;if(a)a.partie.then(()=>{a.libre();show();a.rendre()});else show();
+const a=!old&&k.startsWith('non_')?sortie(k):null;if(a)a.partie.then(()=>a.glisser(()=>{a.libre();show();a.rendre()}));else show();
 if(!old&&k.startsWith('non_'))dernierfe=/ 20\d\d$/.test(n),toast('«\u00a0'+n+'\u00a0» masqué. Touchez ici pour le revoir.',true,async()=>{
 if(!F[k])return;delete F[k];if(avant)F[autre]=avant;seq++;pending++;show();
 const url=c=>FAVDB+'/favoris/'+encodeURIComponent(c)+'.json';
