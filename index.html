@@ -627,9 +627,9 @@ section.band#sfav{--bb:#050404}
 <button type="button" class="rback" aria-label="Retour à l’accueil" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button>
 <div class="bh"><span class="kick">Résultats de la recherche</span><h2 id="rtitre"></h2><span id="rcnt" role="status"></span></div>
 <div class="filters" id="rsort">
-<button type="button" data-s="paris" aria-pressed="false">Paris</button>
+<button type="button" data-s="paris" aria-pressed="true">Paris</button>
 <button type="button" data-s="fr" aria-pressed="false">France</button>
-<button type="button" data-s="all" aria-pressed="true">Europe</button>
+<button type="button" data-s="all" aria-pressed="false">Europe</button>
 </div>
 <div id="ryear"></div>
 </section>
@@ -1301,7 +1301,7 @@ const L=CL.filter(c=>!c.fe);
 W.forEach(g=>{if(!names(g.a).some(cf)&&!L.some(c=>c.d===g.d&&tete(c.n)===tete(g.a)))L.push({d:g.d,n:g.a,v:g.v,paris:1,bar:1,mine:[],u:g.u,fu:g.u,t:hasT(g.d,g.a),nw:hasN(g.d,g.a)})});
 FE.forEach(f=>L.push({d:f[1],d0:debut(f),d1:fin(f),n:f[0],dl:f[2],v:f[3]+', '+f[4],c:f[4],k:f.k,kr:f.kr,fe:1,mine:names(f[7]).map(cf).filter(Boolean),u:f[8],fu:f[8],t:hasT(f[1],f[0]),nw:hasN(f[1],f[0])}));
 return L};
-let a='',b='',ou='all';
+let a='',b='',ou='paris';
 /* mêmes lieux que sur la page Concerts (Seb 28/12) ; un festival compte pour Paris à moins de 100 km */
 const ici=c=>ou==='paris'?(c.fe?c.kr<100:!!c.paris):ou==='fr'?(c.fe?c.c==='France':!!(c.paris||c.fr)):true;
 const jl=(d,an)=>{const x=dt(d);return (x.getDate()===1?'1er':x.getDate())+' '+M[x.getMonth()]+(an?' '+x.getFullYear():'')};
@@ -1333,7 +1333,7 @@ const t=e.target.closest('button');if(!t||t.disabled)return;
 if(t.dataset.d){const d=t.dataset.d;if(!d0||d1||d<d0){d0=d;d1=''}else d1=d;cal();const n=D.querySelector(`[data-d="${d}"]`);if(n&&e.detail===0)n.focus()}
 else if(t.dataset.m){const x=new Date(+vu.slice(0,4),+vu.slice(5,7)-1+ +t.dataset.m,1);vu=iso(x).slice(0,7);cal();if(t.disabled)D.focus()}
 else if(t.classList.contains('cann'))D.close();
-else if(t.classList.contains('cok')){a=d0;b=d1;S.hidden=false;rendu();garde();D.close();history.pushState({rech:1},'','#recherche');dispatchEvent(new PopStateEvent('popstate'))}});
+else if(t.classList.contains('cok')){a=d0;b=d1;ou='paris';S.hidden=false;rendu();garde();D.close();history.pushState({rech:1},'','#recherche');dispatchEvent(new PopStateEvent('popstate'))}});
 D.addEventListener('close',()=>setTimeout(()=>{const f=document.activeElement;if(f===F)f.blur()}));
 /* glisser à gauche ou à droite change de mois (Seb 28/12) */
 {let T=null;D.addEventListener('touchstart',e=>{T=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
