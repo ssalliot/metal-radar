@@ -710,8 +710,8 @@ const paint=()=>document.querySelectorAll('.fvb').forEach(b=>{b.setAttribute('ar
 const nons=()=>Object.entries(F).filter(([k,x])=>k.startsWith('non_')&&x&&typeof x.n==='string'&&(!/ 20\d\d$/.test(x.n)||nonk(x.n).k===k)).sort((a,b)=>a[1].n.localeCompare(b[1].n,'fr'));
 let sig='';
 // Statistiques des Concerts (28/12) : nombre de pouces en haut et en bas, groupes et festivals.
-const pouces=window.POUCES=()=>{const bas=nons().length,haut=Object.entries(F).filter(([k,x])=>k.startsWith('oui_')&&x&&typeof x.n==='string'&&(!/ 20\d\d$/.test(x.n)||nonk(x.n).k.slice(4)===k.slice(4))).length;
-document.querySelectorAll('.pouces').forEach(m=>{m.innerHTML=`<span aria-label="${haut} pouce${haut>1?'s':''} vers le haut">${OUI}<b>${haut}</b></span><span aria-label="${bas} pouce${bas>1?'s':''} vers le bas">${NON}<b>${bas}</b></span>`;m.hidden=false})};
+const pouces=window.POUCES=()=>{const fe=x=>/ 20\d\d$/.test(x[1].n),B=nons(),H=Object.entries(F).filter(([k,x])=>k.startsWith('oui_')&&x&&typeof x.n==='string'&&(!/ 20\d\d$/.test(x.n)||nonk(x.n).k.slice(4)===k.slice(4)));
+document.querySelectorAll('.pouces').forEach(m=>{const f=!!m.closest('#festivals'),haut=(f?H.filter(fe):H).length,bas=(f?B.filter(fe):B).length;m.innerHTML=`<span aria-label="${haut} pouce${haut>1?'s':''} vers le haut">${OUI}<b>${haut}</b></span><span aria-label="${bas} pouce${bas>1?'s':''} vers le bas">${NON}<b>${bas}</b></span>`;m.hidden=false})};
 // Fenêtre « Masqués » (28/12) : festivals seuls depuis la page Festivals, groupes seuls depuis les autres pages.
 let nonfe=false,dernierfe=false;
 const estfe=x=>/ 20\d\d$/.test(x[1].n);
@@ -1332,7 +1332,7 @@ window.ST10=()=>{const W=window.SLW||[];const fr=W.filter(g=>/gratuit/i.test(g.p
 set('c10',ch('',`<b>${W.length}</b> date${W.length>1?"s":""}`)+(pr.length?ch('',Math.min(...pr)===Math.max(...pr)?`<b>${Math.min(...pr).toLocaleString('fr-FR')} €</b>`:`de <b>${Math.min(...pr).toLocaleString('fr-FR')}</b> à <b>${Math.max(...pr).toLocaleString('fr-FR')} €</b>`):'')+(fr?ch('',`<b>${fr}</b> gratuit${fr>1?'s':''}`):'')+(fv?ch('',`<b>${fv}</b> de vos groupes`):'')+lg)};ST10();
 // festivals
 window.STFE=()=>{const FE=window.SLF||[];const pays=new Set(FE.map(f=>f[4])).size;const fv=FE.filter(f=>f.fv).length;
-set('cfe',ch('',`<b>${FE.length}</b> festival${FE.length>1?'s':''}`)+ch('',`<b>${pays}</b> pays`)+ch('',`<b>${fv}</b> avec vos groupes`))};STFE();
+set('cfe',ch('',`<b>${FE.length}</b> festival${FE.length>1?'s':''}`)+ch('',`<b>${pays}</b> pays`)+ch('',`<b>${fv}</b> avec vos groupes`)+'<span class="ch pouces" hidden></span>');window.POUCES&&POUCES()};STFE();
 // résumés des mois (12 mois)
 const msum=()=>document.querySelectorAll('#year .month').forEach(m=>{const h=m.querySelector('h3');if(!h)return;const rs=[...m.querySelectorAll('.row')];const fv=m.querySelectorAll('.row.fav').length;const vs=rs.map(r=>{const s=r.querySelector('small');return s?s.textContent.split(' · ')[0]:''});const [tv,tn]=top(vs);
 let s=h.querySelector('.ms');if(!s){s=document.createElement('span');s.className='ms';h.appendChild(s)}s.innerHTML=`<span>${rs.length} date${rs.length>1?'s':''}</span>${fv?`<span>${fv} de vos groupes</span>`:''}${tn>1?`<span>${esc(tv)} ×${tn}</span>`:''}`});
@@ -1602,10 +1602,13 @@ body .bh #c10.cnt .ch b,body .bh #c12.cnt .ch b,body .bh #cfe.cnt .ch b{font-siz
 body .bh #c10 .ch:not(:last-child)::after{content:"·";margin:0 7px}
 /* à côté des boutons : une statistique par ligne */
 body .bh #c12.cnt .ch,body .bh #cfe.cnt .ch{display:block!important;white-space:normal!important;font-size:14px!important;line-height:1.45!important}
-body .bh #c12.cnt .ch.pouces:not([hidden]){display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:16px}
-body .bh #c12 .pouces[hidden]{display:none!important}
-body .bh #c12 .pouces>span{display:inline-flex;align-items:center;gap:5px}
-body .bh #c12 .pouces svg{width:15px;height:15px;fill:currentColor;stroke:none}
+body .bh #c12.cnt .ch.pouces:not([hidden]),body .bh #cfe.cnt .ch.pouces:not([hidden]){display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:16px}
+body .bh #c12 .pouces[hidden],body .bh #cfe .pouces[hidden]{display:none!important}
+body .bh #c12 .pouces>span,body .bh #cfe .pouces>span{display:inline-flex;align-items:center;gap:5px}
+body .bh #c12 .pouces svg,body .bh #cfe .pouces svg{width:15px;height:15px;fill:currentColor;stroke:none}
+/* Festivals (28/12) : « festivals · pays » sur une ligne pour que les pouces ne prennent pas de hauteur en plus */
+body .bh #cfe.cnt .ch:nth-child(-n+2){display:inline-block!important;white-space:nowrap!important}
+body .bh #cfe.cnt .ch:first-child::after{content:"·";margin:0 6px}
 </style>
 <script id="pager">(()=>{
 /* navigation par onglets en bas (22/12, look Braise) : Accueil, Salles, Groupes, Festivals, Bibiches */
