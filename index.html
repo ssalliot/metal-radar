@@ -132,7 +132,7 @@ section.band.alt .row,section.band.alt .mapw{background:#2a2622}
 .cnt{order:3;font-size:14px;color:var(--mute)}
 .band .filters button[aria-pressed=true]{background:var(--c);color:#111;border-color:var(--c)}
 .band .month h3{color:var(--c)}
-#s12 .row .yb a.yt{background:var(--red)}
+:is(#s12,#recherche) .row .yb a.yt{background:var(--red)}
 .hid{display:none!important}
 .band .gig,.band .row,.watch>div{border-left:3px solid var(--c)}
 
@@ -364,14 +364,14 @@ footer p{max-width:80ch}
 .maptog{display:block;margin:4px auto 20px;min-height:44px;padding:0 22px;background:transparent;color:var(--ink);border:2px solid var(--c);font:700 15px Inter,sans-serif;cursor:pointer}.maptog:hover{background:var(--c);color:#111}#festivals .mapw[hidden]{display:none}
 #fest .fc{position:relative}#fest .fc .flogo{position:absolute;top:12px;right:12px;width:84px;height:56px;object-fit:contain;object-position:right top;filter:drop-shadow(0 0 1px rgba(255,255,255,.75)) drop-shadow(0 0 1px rgba(255,255,255,.75))}#fest .fc.lgo h3,#fest .fc.lgo .fd,#fest .fc.lgo .pl{padding-right:94px}
 .bmenu.pm{border-color:#f3efe6;min-width:180px}.bmenu.pm a.mi{display:flex;align-items:center;gap:12px;color:#fff}.bmenu.pm a svg{height:24px;width:auto;flex:0 0 auto}.bmenu.pm .br{display:flex;align-items:center;gap:6px;padding:4px 8px 4px 14px}.bmenu.pm .br span{flex:1;color:#fff;font-weight:700;font-size:15px;margin-right:8px}.bmenu.pm .br a.mx{padding:6px;display:inline-flex}.bmenu.pm a:hover{background:#2a2523}
-#s12 .rows{grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:4px}
-#s12 .row{grid-template-columns:30px minmax(0,1fr) auto;gap:10px;padding:5px 10px}
-#s12 .row .n{font-size:18px}
-#s12 .row b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-#s12 .row small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#s12 .row .yb{display:flex;align-items:center;gap:4px;grid-column:3}
-#s12 .row .yb a{min-height:26px;padding:3px 8px;font-size:12px}
-#s12 .row .yb a.ic svg{height:22px}
+:is(#s12,#recherche) .rows{grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:4px}
+:is(#s12,#recherche) .row{grid-template-columns:30px minmax(0,1fr) auto;gap:10px;padding:5px 10px}
+:is(#s12,#recherche) .row .n{font-size:18px}
+:is(#s12,#recherche) .row b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+:is(#s12,#recherche) .row small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#s12,#recherche) .row .yb{display:flex;align-items:center;gap:4px;grid-column:3}
+:is(#s12,#recherche) .row .yb a{min-height:26px;padding:3px 8px;font-size:12px}
+:is(#s12,#recherche) .row .yb a.ic svg{height:22px}
 #s12 .month h3{margin:14px 0 6px}
 #sgr .watch{display:block;columns:2 480px;column-gap:6px}#sgr .watch>div{break-inside:avoid;margin:0 0 4px}
 #sgr .watch>div{padding:6px 10px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px;align-items:center}
@@ -381,11 +381,11 @@ footer p{max-width:80ch}
 #sgr .wc{font-size:12px;line-height:1.3;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:3px 7px;background:rgba(0,0,0,.25)}
 #sgr .wc i{font-style:normal;color:var(--c);font-weight:700}
 #sgr .wc:hover{border-color:var(--c)}
-@media(max-width:600px){#sgr .watch>div{grid-template-columns:1fr}#sgr .wcs,#sgr .watch>div>span:not(.wcs){grid-column:1}#s12 .row{grid-template-columns:26px minmax(0,1fr)}#s12 .row .yb{grid-column:2}}
-#s12 .row .n{display:flex;flex-direction:column;align-items:center;line-height:1}
-#s12 .row .n i{font:600 10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--c);margin-top:2px;font-style:normal}
-#s12 .row{grid-template-columns:38px minmax(0,1fr) auto}
-#s12 .rows{margin-top:6px}
+@media(max-width:600px){#sgr .watch>div{grid-template-columns:1fr}#sgr .wcs,#sgr .watch>div>span:not(.wcs){grid-column:1}:is(#s12,#recherche) .row{grid-template-columns:26px minmax(0,1fr)}:is(#s12,#recherche) .row .yb{grid-column:2}}
+:is(#s12,#recherche) .row .n{display:flex;flex-direction:column;align-items:center;line-height:1}
+:is(#s12,#recherche) .row .n i{font:600 10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--c);margin-top:2px;font-style:normal}
+:is(#s12,#recherche) .row{grid-template-columns:38px minmax(0,1fr) auto}
+:is(#s12,#recherche) .rows{margin-top:6px}
 .side li{grid-template-columns:52px minmax(0,1fr) auto;align-items:center;padding:8px 10px;gap:10px}
 .side li .tl{margin-top:0;gap:4px;align-items:center}
 .side li .tl a{min-height:30px;padding:0 10px}
@@ -448,7 +448,7 @@ footer p{max-width:80ch}
 @media(max-width:600px){.gact .glbtn{margin-left:0}}
 .nwb{display:inline-block;background:#f5e6c8;color:#111;font:800 12px/1 Inter,sans-serif;letter-spacing:.01em;padding:4px 7px;border-radius:3px;margin-right:6px;vertical-align:middle;white-space:nowrap}
 .tkb{display:inline-block;background:#2ecc71;color:#06130b;font:800 12px/1 Inter,sans-serif;letter-spacing:.01em;padding:4px 7px;border-radius:3px;margin-right:6px;vertical-align:middle;white-space:nowrap}
-#s12 .row.tk{box-shadow:inset 0 0 0 2px #2ecc71}
+:is(#s12,#recherche) .row.tk{box-shadow:inset 0 0 0 2px #2ecc71}
 .fc.tk{box-shadow:inset 0 0 0 2px #2ecc71}
 #sgr .wc.tk{border-color:#2ecc71}#sgr .wc .nwb{font-size:9px;padding:2px 4px;margin:0 0 0 6px}#sgr .wc .tkb{color:#06130b!important;opacity:1;font-size:9px;padding:2px 4px;margin-right:3px}
 .pc .tkb{align-self:flex-start;margin:2px 0}
@@ -615,6 +615,16 @@ section.band#sfav{--bb:#050404}
 <a href="#festivals" style="--c:#a78bfa"><b>Festivals</b><strong id="nfe">–</strong><span>en Europe</span></a>
 <a href="#s10" id="jnew" style="--c:#f1e8d6" aria-pressed="false"><b>Nouveautés</b><strong id="nnew">–</strong><span>à voir</span></a>
 </nav>
+<form id="chercher">
+<h2>Concerts et festivals entre deux dates</h2>
+<div class="rd"><label>Début<input type="date" id="rd0" required></label><label>Fin<input type="date" id="rd1" required></label></div>
+<button type="submit">Rechercher</button>
+</form>
+<section class="band" id="recherche" style="--c:#ff8a1f" hidden>
+<button type="button" class="rback">&larr; Accueil</button>
+<div class="bh"><span class="kick">Résultats de la recherche</span><h2 id="rtitre"></h2><span id="rcnt" role="status"></span></div>
+<div id="ryear"></div>
+</section>
 <section class="band" id="sperso" style="--c:#34d399" hidden>
 <div class="bh"><span class="kick">Votre agenda</span><h2>Le programme des Bibiches</h2></div>
 <div class="perso" id="perso"></div>
@@ -1267,6 +1277,41 @@ window.SBOX=o=>{sbox.hidden=!o;sbtn.setAttribute('aria-expanded',o)};
 sbtn.addEventListener('click',()=>{if(sbox.hidden){SBOX(true);wqi.focus()}else{wqi.value='';wqi.dispatchEvent(new Event('input'));SBOX(false)}});
 document.getElementById('year').addEventListener('click',e=>{if(e.target.closest('#wall')){cw='all';cwho='all';yrender()}});
 yrender();
+/* Recherche entre deux dates, bornes comprises : grandes salles, petits bars, tournées des groupes suivis et festivals */
+(()=>{
+const F=document.getElementById('chercher'),I=document.getElementById('rd0'),J=document.getElementById('rd1'),S=document.getElementById('recherche');
+const M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const auj=iso(new Date());
+/* dernier jour d'un festival, lu dans son libellé (« 30 juin – 3 juillet ») ; dates à confirmer : tout le mois */
+const fin=f=>{const y=+f[1].slice(0,4),m0=+f[1].slice(5,7)-1;if(/confirmer/.test(f[2]))return iso(new Date(y,m0+1,0));
+const x=[...f[2].matchAll(/(\d+)(?:er)?\s+([a-zéû]+)/g)].pop(),m=x?M.indexOf(x[2]):-1;return m<0?f[1]:iso(new Date(m<m0?y+1:y,m,+x[1]))};
+const debut=f=>/confirmer/.test(f[2])?f[1].slice(0,8)+'01':f[1];
+const tete=a=>wnorm(names(a)[0]);
+const tous=()=>{
+const L=CL.filter(c=>!c.fe);
+W.forEach(g=>{if(!names(g.a).some(cf)&&!L.some(c=>c.d===g.d&&tete(c.n)===tete(g.a)))L.push({d:g.d,n:g.a,v:g.v,paris:1,bar:1,mine:[],u:g.u,fu:g.u,t:hasT(g.d,g.a),nw:hasN(g.d,g.a)})});
+FE.forEach(f=>L.push({d:f[1],d0:debut(f),d1:fin(f),n:f[0],dl:f[2],v:f[3]+', '+f[4],c:f[4],k:f.k,fe:1,mine:names(f[7]).map(cf).filter(Boolean),u:f[8],fu:f[8],t:hasT(f[1],f[0]),nw:hasN(f[1],f[0])}));
+return L};
+let a='',b='';
+const jl=(d,an)=>{const x=dt(d);return (x.getDate()===1?'1er':x.getDate())+' '+M[x.getMonth()]+(an?' '+x.getFullYear():'')};
+const rendu=()=>{if(!a)return;
+const l=tous().filter(c=>(c.d1||c.d)>=(a>auj?a:auj)&&(c.d0||c.d)<=b&&!(window.isNon&&isNon(c.n))).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.n.localeCompare(y.n));
+const an=a.slice(0,4)!==b.slice(0,4);
+document.getElementById('rtitre').textContent=a===b?'Le '+jl(a,1):'Du '+(a.slice(0,7)===b.slice(0,7)?(+a.slice(8)===1?'1er':+a.slice(8)):jl(a,an))+' au '+jl(b,1);
+const nf=l.filter(c=>c.fe).length,nc=l.length-nf;
+document.getElementById('rcnt').innerHTML=`<b>${nc}</b> concert${nc>1?'s':''} · <b>${nf}</b> festival${nf>1?'s':''}`;
+let h='',mois='';l.forEach(c=>{const m=c.d.slice(0,7);if(m!==mois){mois=m;h+=`<h3 class="vh">${M[+m.slice(5)-1]} ${m.slice(0,4)}</h3>`}h+=crow(c)});
+document.getElementById('ryear').innerHTML=l.length?`<div class="rows">${h}</div>`:'<p class="nonew">Aucun concert ni festival entre ces dates.</p>'};
+const garde=()=>{try{sessionStorage.setItem('mr-recherche',a+' '+b)}catch(x){}};
+const cherche=()=>{a=I.value;b=J.value;if(a>b){[a,b]=[b,a];I.value=a;J.value=b}S.hidden=false;rendu();garde()};
+F.addEventListener('submit',e=>{e.preventDefault();if(!I.value||!J.value)return;cherche();document.activeElement.blur();history.pushState({rech:1},'','#recherche');dispatchEvent(new PopStateEvent('popstate'))});
+S.querySelector('.rback').addEventListener('click',()=>{if(history.state&&history.state.rech)history.back();else document.getElementById('edito').scrollIntoView()});
+const avant=window.NONR;window.NONR=()=>{avant&&avant();rendu()};
+I.min=J.min=auj;I.value=auj;J.value=iso(new Date(Date.now()+30*864e5));
+/* page rechargée : on retrouve la dernière recherche de la visite */
+try{const [x,y]=(sessionStorage.getItem('mr-recherche')||'').split(' ');if(x&&y&&y>=auj){I.value=x;J.value=y;cherche()}}catch(x){}
+})();
 const rest=FAV.filter(b=>!AP[b]).sort((a,b)=>a.localeCompare(b));
 
 document.getElementById('glbtn').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><em>'+FAV.length+'</em>';{const SITE={"Mademoiselle K": "https://linktr.ee/01mademoisellek", "Hanabie": "https://hanabie.jp/", "Metallica": "https://www.metallica.com/", "Machine Head": "https://www.machinehead1.com/", "Guns N' Roses": "https://www.gunsnroses.com/", "Ultra Vomit": "https://ultra-vomit.com/", "Shaka Ponk": "https://www.shakaponk.com/", "Indochine": "https://www.indo.fr/", "Limp Bizkit": "https://www.limpbizkit.com/", "Twenty One Pilots": "https://www.twentyonepilots.com/", "Lofofora": "https://www.lofofora.com/", "Last Train": "https://www.lasttrain.fr/", "Biffy Clyro": "https://www.biffyclyro.com/", "Pantera": "https://pantera.com/", "Iron Maiden": "https://ironmaiden.com/", "Battle Beast": "https://battlebeast.fi/", "Volbeat": "https://www.volbeat.dk/", "Epica": "https://epica.nl/", "System of a Down": "https://systemofadown.com/", "Amon Amarth": "https://www.amonamarth.com/", "Korn": "https://kornofficial.com/", "Electric Callboy": "https://electriccallboy.com/", "Megadeth": "https://www.megadeth.com/", "Sabaton": "https://www.sabaton.net/", "The Offspring": "https://www.offspring.com/", "Alice Cooper": "https://www.alicecooper.com/", "The Pretty Reckless": "https://theprettyreckless.com/", "Sepultura": "https://sepultura.com.br/", "Cavalera": "https://www.cavaleraconspiracy.net/", "Anthrax": "https://www.anthrax.com/", "Mastodon": "https://www.mastodonrocks.com/", "Down": "https://down-nola.com/", "Igorrr": "https://www.igorrr.com/", "Lost in Kiev": "https://lostinkiev.bandcamp.com/", "Foo Fighters": "https://foofighters.com/", "Queens of the Stone Age": "https://qotsa.com/", "Slipknot": "https://slipknot1.com/", "Babymetal": "https://babymetal.com/", "Sex Pistols": "https://www.sexpistolsofficial.com/", "Body Count": "https://bodycountband.com/", "Biohazard": "https://www.biohazard.com/", "Suicidal Tendencies": "https://www.suicidaltendenciesofficial.com/", "Cradle of Filth": "https://www.cradleoffilth.com/", "Slash": "https://www.slashonline.com/", "Blink-182": "https://blink182.com/", "Gojira": "https://www.gojira-music.com/", "Landmvrks": "https://www.landmvrks.com/", "Rise of the Northstar": "https://www.rotnsofficial.com/", "Marilyn Manson": "https://www.marilynmanson.com/", "Les Wampas": "https://www.wampas.com/", "Children of Bodom": "https://www.cobhc.com/", "Eiffel": "https://eiffelnews.com/", "No One Is Innocent": "https://www.nooneisinnocent.net/", "Apocalyptica": "https://www.apocalyptica.com/", "Within Temptation": "https://www.within-temptation.com/", "The Smashing Pumpkins": "https://www.smashingpumpkins.com/", "The Warning": "https://thewarningband.com/", "Airbourne": "https://airbournerock.com/", "The Killers": "https://www.thekillersmusic.com/"};window.BILAND={W,Y,FE,EU,FAV,SITE:Object.keys(SITE)};const sl=b=>SITE[b]?`<a target="_blank" rel="noopener" class="gsl" href="${SITE[b]}" rel="noopener">Site officiel</a>`:`<a target="_blank" rel="noopener" class="gsl gss" href="https://www.google.com/search?q=${encodeURIComponent(b+' groupe site officiel')}" rel="noopener">Chercher le site</a>`;const MO=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];const L=FAV.slice().sort((a,b)=>a.localeCompare(b,'fr'));const ok=L.filter(b=>AP[b]).length;
@@ -1382,7 +1427,7 @@ const rows=['filters','fsort'];let undo=null;let saved=null,opened=[];const on=(
 const enter=()=>{saved={};if(window.CNW)undo=CNW();rows.forEach(id=>{const r=document.getElementById(id);if(!r)return;const nw=r.querySelector('.fnw');saved[id]={p:r.parentNode.querySelector('#ftop [data-s="big"][aria-pressed="true"]')||r.querySelector('button[aria-pressed="true"]:not(.fnw)'),n:!!nw&&nw.getAttribute('aria-pressed')==='true'};if(nw&&!nw.hidden){const a=r.querySelector('[data-f="all"],[data-s="all"],[data-s="date"]');if(a)a.click();if(!saved[id].n)nw.click()}});opened=[];document.querySelectorAll('.more').forEach(b=>{const c=document.getElementById(b.dataset.t);if(c&&!c.classList.contains('open')){c.classList.add('open');opened.push(c)}});if(window.upd)upd();document.body.classList.add('nwmode');J.setAttribute('aria-pressed','true')};
 const leave=()=>{if(undo){undo();undo=null}rows.forEach(id=>{const s=saved&&saved[id];if(!s)return;const nw=document.querySelector('#'+id+' .fnw');if(nw&&(nw.getAttribute('aria-pressed')==='true')!==s.n)nw.click();if(s.p&&s.p.getAttribute('aria-pressed')!=='true')s.p.click()});opened.forEach(c=>c.classList.remove('open'));if(window.upd)upd();document.body.classList.remove('nwmode');J.setAttribute('aria-pressed','false')};
 const go=h=>setTimeout(()=>{const e=document.querySelector(h);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},60);
-J.addEventListener('click',ev=>{ev.preventDefault();if(on()){leave();go('.jump')}else{enter();go('#s10')}});
+J.addEventListener('click',ev=>{ev.preventDefault();if(on()){leave();go('#edito')}else{enter();go('#s10')}});
 document.querySelectorAll('.jump a:not(#jnew)').forEach(a=>a.addEventListener('click',ev=>{if(on()){ev.preventDefault();leave();go(a.getAttribute('href'))}}));
 /* lien direct #nouveautes (message WhatsApp) : ouvre la page avec la carte Nouveautés déjà sélectionnée */
 if(/^#nouveaut/i.test(location.hash)){const run=()=>{if(!on())enter();go('#s10')};if(document.readyState==='complete')setTimeout(run,300);else addEventListener('load',()=>setTimeout(run,300))}})()</script>
@@ -1514,13 +1559,13 @@ section.band .gig,section.band .row,section.band .watch>div,section.band .fc,sec
 
 #perso,#favs{background:none}
 #perso .pc{border-radius:22px}
-.day,#s12 .row .n,#perso .row .n,#favs .row .n{font-family:var(--bf);font-weight:800;background:rgba(255,138,31,.14);border-radius:14px;padding:7px 2px;text-align:center;align-self:start}
+.day,:is(#s12,#recherche) .row .n,#perso .row .n,#favs .row .n{font-family:var(--bf);font-weight:800;background:rgba(255,138,31,.14);border-radius:14px;padding:7px 2px;text-align:center;align-self:start}
 .day b,.row .n{font-family:var(--bf);font-weight:800}
 .day span,.row .n i{color:var(--acc)!important}
-#s12 .row{grid-template-columns:44px minmax(0,1fr)!important;padding:11px 12px!important;align-items:start}
-#s12 .row .yb{grid-column:2!important}
-#s12 .row b{white-space:normal;font-size:15px}#s12 .row small{white-space:normal;font-size:12.5px}
-#s12 .rows{gap:8px}
+:is(#s12,#recherche) .row{grid-template-columns:44px minmax(0,1fr)!important;padding:11px 12px!important;align-items:start}
+:is(#s12,#recherche) .row .yb{grid-column:2!important}
+:is(#s12,#recherche) .row b{white-space:normal;font-size:15px}:is(#s12,#recherche) .row small{white-space:normal;font-size:12.5px}
+:is(#s12,#recherche) .rows{gap:8px}
 .month h3{color:var(--acc)!important;font-size:19px!important}
 .rows{gap:8px}
 .act a,.row a,.yb a,.tl a,.gsl{border-radius:30px}
@@ -1531,7 +1576,7 @@ section.band .gig,section.band .row,section.band .watch>div,section.band .fc,sec
 a.aff,#fest .gig .act a.aff,.pc .act a.det{background:rgba(255,255,255,.1)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
 .tkb,.row small .tkb{background:var(--acc)!important;color:var(--on)!important;border-radius:6px}
 .nwb{background:#f3ead2;border-radius:6px}
-#s12 .row.tk,.fc.tk,#fest .gig.tk{box-shadow:inset 0 0 0 2px var(--acc)}
+:is(#s12,#recherche) .row.tk,.fc.tk,#fest .gig.tk{box-shadow:inset 0 0 0 2px var(--acc)}
 #sgr .wc{border-radius:30px;padding:5px 10px}
 #sgr .wc.tk{border-color:var(--acc)}
 #sgr .watch>div{padding:10px 14px;margin-bottom:8px}
@@ -1583,8 +1628,8 @@ body:not([data-pg="edito"]) .pied{display:none}
 #s12 .vh{grid-column:1/-1;margin:14px 0 2px;font-size:17px;display:flex;align-items:baseline;gap:8px}
 #s12 .vh:first-child{margin-top:0}
 #s12 .vh span{font-size:12px;color:var(--mute);font-weight:600}
-#s12 .row small .flag{width:15px;height:10px;margin-right:5px;vertical-align:baseline}
-#s12 .row small.cwith{display:block}
+:is(#s12,#recherche) .row small .flag{width:15px;height:10px;margin-right:5px;vertical-align:baseline}
+:is(#s12,#recherche) .row small.cwith{display:block}
 #s12 #wall{margin:0 0 8px}
 /* Paris / France / Europe : grand sélecteur (Seb 25/12) */
 main section#s12.band #ysort.filters,main section#festivals.band #fsort.filters,main section#s10.band #filters.filters{gap:4px;margin:0 0 10px;padding:5px;background:#24161b!important;border:1px solid var(--line);border-radius:30px;overflow:visible;top:calc(var(--sat) + 6px);box-shadow:0 8px 18px rgba(0,0,0,.45)!important}
@@ -1611,6 +1656,24 @@ main section#s12.band #ysort.filters .fnw:not([hidden]),main section#festivals.b
 .cbar .cib svg{width:28px;height:28px}
 .cbar .cib em{top:-2px;right:-2px}
 </style>
+<style id="rechcss">
+/* recherche entre deux dates (Seb 28/12) : remplace les cartes de statistiques de l'accueil */
+main>nav.jump.jump{display:none!important}
+#chercher{margin:0 0 4px;padding:16px;background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:24px}
+#chercher h2{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--acc);margin:0 0 10px}
+#chercher .rd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#chercher label{display:block;font-size:12px;font-weight:700;color:var(--mute)}
+#chercher input{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:14px;background:#1a0f13;color:var(--ink);font-family:var(--bf);font-weight:700;color-scheme:dark;-webkit-appearance:none;appearance:none}
+#chercher input::-webkit-date-and-time-value{text-align:left;margin:0}
+#chercher>button{width:100%;margin-top:10px;min-height:48px;border:0;border-radius:30px;background:var(--acc);color:var(--on);font-weight:800;font-size:16px;cursor:pointer}
+#recherche .rback{min-height:40px;margin:0 0 10px;padding:0 16px;border:1px solid var(--line);border-radius:30px;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+#recherche #rcnt{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+#recherche #rcnt b{color:var(--acc)}
+#recherche .vh{grid-column:1/-1;margin:14px 0 2px;font-size:19px;color:var(--acc);text-transform:capitalize}
+#recherche .vh:first-child{margin-top:0}
+#recherche .row small .flag{width:15px;height:10px;margin-right:5px;vertical-align:baseline}
+#recherche .row small.cwith{display:block}
+</style>
 <style id="statstxt">
 /* statistiques Bars / Concerts / Festivals : texte simple, sans bulles (Seb 26/12) */
 body .bh #c10.cnt,body .bh #c12.cnt,body .bh #cfe.cnt{display:block!important;line-height:1.6;color:var(--mute)}
@@ -1630,9 +1693,9 @@ body .bh #cfe.cnt .ch:first-child::after{content:"·";margin:0 6px}
 <script id="pager">(()=>{
 /* navigation par onglets en bas (22/12, look Braise) : Accueil, Salles, Groupes, Festivals, Bibiches */
 const main=document.querySelector('main'),q=s=>document.querySelector(s);
-const ALL=[['edito',['#cd','#edito','.top','#jnew','.jump','#sia']],['s10',['#s10'],'Les bars','n10'],['s12',['#s12']],['festivals',['#festivals']],['sperso',['#sperso'],'Programme'],['sfav',['#sfav'],'Wishlist','nfav']]
+const ALL=[['edito',['#cd','#edito','.top','#jnew','.jump','#chercher','#sia']],['recherche',['#recherche']],['s10',['#s10'],'Les bars','n10'],['s12',['#s12']],['festivals',['#festivals']],['sperso',['#sperso'],'Programme'],['sfav',['#sfav'],'Wishlist','nfav']]
 .map(([id,s,t,n])=>{const els=s.map(q).filter(Boolean);return{id,t,n,els}}).filter(p=>p.els.length);
-const TABS=[['Accueil',['edito'],'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['Bars',['s10'],'<path d="M5 9h10v11H5zM15 11h2a2 2 0 012 2v2a2 2 0 01-2 2h-2M8.5 12v5M11.5 12v5M5 9a3 3 0 012-4.6 3.3 3.3 0 015.4 0A3 3 0 0115 9"/>'],['Concerts',['s12'],'<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['Festivals',['festivals'],'<path d="M5 21V4M5 4h14l-3.5 4.5L19 13H5"/>'],['Bibiches',['sperso','sfav'],'<path d="M4 8h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4zM14 8v10"/>']];
+const TABS=[['Accueil',['edito','recherche'],'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['Bars',['s10'],'<path d="M5 9h10v11H5zM15 11h2a2 2 0 012 2v2a2 2 0 01-2 2h-2M8.5 12v5M11.5 12v5M5 9a3 3 0 012-4.6 3.3 3.3 0 015.4 0A3 3 0 0115 9"/>'],['Concerts',['s12'],'<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['Festivals',['festivals'],'<path d="M5 21V4M5 4h14l-3.5 4.5L19 13H5"/>'],['Bibiches',['sperso','sfav'],'<path d="M4 8h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4zM14 8v10"/>']];
 /* accueil : compteurs, édito, coup de cœur, tuiles, anecdote et objet */
 const ed=q('#edito'),top=q('.top'),cd=q('#cd');if(cd&&top){main.prepend(cd,ed,top)}
 /* Nouveautés : grand bouton jaune juste au-dessus des cartes (Seb 25/12) */
@@ -1653,7 +1716,7 @@ const paint=()=>{const L=pages(),ti=tabOf(cur);last[ti]=cur.id;
 ALL.forEach(p=>p.els.forEach(e=>e.classList.toggle('pg-off',p!==cur)));
 document.body.dataset.pg=cur.id;
 [...bar.children].forEach((b,i)=>{b.hidden=!TABS[i][1].some(id=>L.some(p=>p.id===id));if(i===ti)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-const S=TABS[ti][1].map(byId).filter(p=>p&&L.includes(p));
+const S=TABS[ti][1].map(byId).filter(p=>p&&p.t&&L.includes(p));
 sub.hidden=S.length<2;
 const h=S.map(p=>{const n=p.n&&q('#'+p.n);return`<button type="button" data-p="${p.id}"${p===cur?' aria-current="page"':''}>${p.t}${n&&/\d/.test(n.textContent)?' · '+n.textContent:''}</button>`}).join('');
 if(sub.innerHTML!==h)sub.innerHTML=h;
@@ -1665,8 +1728,8 @@ const show=(p,push)=>{if(!p)return;const m=q('.bmenu');if(m)m.remove();const mov
 if(moved){history[push?'pushState':'replaceState'](null,'',url(p));scrollTo(0,0);dispatchEvent(new Event('resize'));if(window.upd)upd()}};
 sub.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(byId(b.dataset.p))});
 bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,L=pages();
-if(tabOf(cur)===i){scrollTo({top:0,behavior:'smooth'});return}
-show([last[i],...TABS[i][1]].map(byId).find(p=>p&&L.includes(p)),true)});
+if(tabOf(cur)===i&&cur.id!=='recherche'){scrollTo({top:0,behavior:'smooth'});return}
+show([i?last[i]:'edito',...TABS[i][1]].map(byId).find(p=>p&&L.includes(p)),true)});
 const step=d=>{const L=pages();return L[L.indexOf(cur)+d]};
 const anim=(els,from,to,ms)=>Promise.all(els.map(e=>e.animate?e.animate([{transform:`translateX(${from}px)`},{transform:`translateX(${to}px)`}],{duration:ms,easing:'ease-out'}).finished.catch(()=>{}):0));
 const still=matchMedia('(prefers-reduced-motion:reduce)');
@@ -1726,16 +1789,16 @@ paint();fromHash();
 #nonbtn svg,#fnonbtn svg{fill:currentColor;stroke:none}
 .nonlink[hidden]{display:none!important}
 /* Concerts et festivals (28/12) : six boutons carrés identiques ; liens à gauche, étoile et pouces à droite */
-#year .row .yb,#fest .gig .act{grid-column:1/-1!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:100%;min-width:0}
-#year .row .yb .fvg,#fest .gig .act .fvg{display:contents}
-#year .row .yb .fvg>.fvb:first-child,#fest .gig .act .fvg>.fvb:first-child{margin-left:auto}
-#year .row .yb a.cbt,#year .row .yb a.ic.pl,#year .row .yb .fvb,#fest .gig .act a.cbt,#fest .gig .act .fvb{box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;flex:0 1 46px!important;width:46px;min-width:0!important;height:46px;min-height:46px!important;margin-top:0;margin-bottom:0;padding:0!important;border:1px solid var(--line)!important;border-radius:12px!important;background:transparent!important}
-#year .row .yb a.cbt,#year .row .yb a.ic.pl,#fest .gig .act a.cbt{color:var(--ink)!important}
-#year .row .yb .fvb[aria-pressed=true],#fest .gig .act .fvb[aria-pressed=true]{border-color:currentColor!important}
-#year .row .yb a.cbt svg,#fest .gig .act a.cbt svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#year .row .yb a.ic.pl svg{height:28px;width:28px}
-#year .row .yb .fvb svg,#fest .gig .act .fvb svg{width:24px;height:24px}
-@media(max-width:360px){#year .row .yb a.cbt,#year .row .yb a.ic.pl,#year .row .yb .fvb,#fest .gig .act a.cbt,#fest .gig .act .fvb{flex-basis:36px!important;width:36px}}
+:is(#year,#ryear) .row .yb,#fest .gig .act{grid-column:1/-1!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:100%;min-width:0}
+:is(#year,#ryear) .row .yb .fvg,#fest .gig .act .fvg{display:contents}
+:is(#year,#ryear) .row .yb .fvg>.fvb:first-child,#fest .gig .act .fvg>.fvb:first-child{margin-left:auto}
+:is(#year,#ryear) .row .yb a.cbt,:is(#year,#ryear) .row .yb a.ic.pl,:is(#year,#ryear) .row .yb .fvb,#fest .gig .act a.cbt,#fest .gig .act .fvb{box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;flex:0 1 46px!important;width:46px;min-width:0!important;height:46px;min-height:46px!important;margin-top:0;margin-bottom:0;padding:0!important;border:1px solid var(--line)!important;border-radius:12px!important;background:transparent!important}
+:is(#year,#ryear) .row .yb a.cbt,:is(#year,#ryear) .row .yb a.ic.pl,#fest .gig .act a.cbt{color:var(--ink)!important}
+:is(#year,#ryear) .row .yb .fvb[aria-pressed=true],#fest .gig .act .fvb[aria-pressed=true]{border-color:currentColor!important}
+:is(#year,#ryear) .row .yb a.cbt svg,#fest .gig .act a.cbt svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:is(#year,#ryear) .row .yb a.ic.pl svg{height:28px;width:28px}
+:is(#year,#ryear) .row .yb .fvb svg,#fest .gig .act .fvb svg{width:24px;height:24px}
+@media(max-width:360px){:is(#year,#ryear) .row .yb a.cbt,:is(#year,#ryear) .row .yb a.ic.pl,:is(#year,#ryear) .row .yb .fvb,#fest .gig .act a.cbt,#fest .gig .act .fvb{flex-basis:36px!important;width:36px}}
 #nontri{margin:0 16px 10px;flex:none}#nontri[hidden]{display:none}
 #favtoast .annul{display:block;margin:10px auto 0;min-height:40px;padding:0 22px;border:0;border-radius:20px;background:#111;color:#ffd23f;font:800 15px var(--bf);cursor:pointer}
 .nonlink{display:block;margin:14px auto 0;background:none;border:0;color:var(--mut,var(--ink));text-decoration:underline;font:600 14px var(--bf);cursor:pointer}
