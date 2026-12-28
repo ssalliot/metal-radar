@@ -684,7 +684,7 @@ section.band#sfav{--bb:#050404}
 <button class="more" data-t="fest">Voir tous les festivals</button>
 <button type="button" class="nonlink nonopen" hidden>Masqués : <span class="nonn"></span>, les revoir</button>
 </section>
-<dialog class="gdlg" id="nondlg" aria-label="Masqués"><div class="gdh"><div><span class="gk">Pas intéressés</span><h3>Masqués</h3><p>Absents des listes. La flèche les fait revenir.</p></div><button type="button" class="gx" aria-label="Fermer">×</button></div><div class="seg" id="nontri" role="group" aria-label="Trier les masqués"><button type="button" data-t="nom" aria-pressed="true">Par nom</button><button type="button" data-t="date" aria-pressed="false">Par date de masquage</button></div><div id="nonlist"></div></dialog>
+<dialog class="gdlg" id="nondlg" aria-label="Masqués"><div class="gdh"><div><span class="gk">Pas intéressés</span><h3>Masqués</h3><p>Absents des listes. La flèche les fait revenir.</p></div><button type="button" class="gx" aria-label="Fermer">×</button></div><div class="seg" id="nontri" role="group" aria-label="Trier les masqués"><button type="button" data-t="date" aria-pressed="true">Par date de masquage</button><button type="button" data-t="nom" aria-pressed="false">Par nom</button></div><div id="nonlist"></div></dialog>
 <dialog class="gdlg" id="gdlg" aria-label="Vos groupes suivis"><div class="gdh"><div><span class="gk">Vos groupes suivis</span><h3 id="gdt"></h3><p id="gds"></p></div><button type="button" class="gx" aria-label="Fermer">×</button></div><div class="sbox" id="gdqbox"><input type="search" id="gdq" placeholder="Chercher ou ajouter un groupe…" maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gdc"></div></dialog>
 <section class="band" id="sia" style="--c:#e8c547">
 <div class="bh"><span class="kick">Pour finir</span><h2>L’anecdote et l’objet du jour</h2></div>
@@ -731,7 +731,7 @@ let sig='';
 const pouces=window.POUCES=()=>{const fe=x=>/ 20\d\d$/.test(x[1].n),B=nons(),H=Object.entries(F).filter(([k,x])=>k.startsWith('oui_')&&x&&typeof x.n==='string'&&(!/ 20\d\d$/.test(x.n)||nonk(x.n).k.slice(4)===k.slice(4)));
 document.querySelectorAll('.pouces').forEach(m=>{const f=!!m.closest('#festivals'),haut=(f?H.filter(fe):H).length,bas=(f?B.filter(fe):B).length;m.innerHTML=`<span aria-label="${haut} pouce${haut>1?'s':''} vers le haut">${OUI}<b>${haut}</b></span><span aria-label="${bas} pouce${bas>1?'s':''} vers le bas">${NON}<b>${bas}</b></span>`;m.hidden=false})};
 // Fenêtre « Masqués » (28/12) : festivals seuls depuis la page Festivals, groupes seuls depuis les autres pages.
-let nonfe=false,dernierfe=false,nontri='nom';
+let nonfe=false,dernierfe=false,nontri='date';
 // Tri par date de masquage (28/12), du plus récent au plus ancien. La date est rangée dans « v » (les règles de la base refusent un nouveau champ).
 const quand=x=>/^\d{4}-\d\d-\d\dT/.test(x[1].v)?x[1].v:'';
 const jour=x=>quand(x)?'masqué le '+new Date(quand(x)).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'';
