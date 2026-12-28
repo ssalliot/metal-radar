@@ -638,7 +638,7 @@ section.band#sfav{--bb:#050404}
 </section>
 
 <section class="band alt" id="s12" style="--c:#4aa3df">
-<div class="bh"><span class="kick">Grandes salles et groupes suivis</span><h2>Les concerts</h2><div class="cbar"><span class="cnt" id="c12"></span><button type="button" class="cib" id="sbtn" aria-label="Rechercher un groupe, une salle ou un style" title="Rechercher" aria-expanded="false" aria-controls="wqbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="cib" id="glbtn" aria-label="Liste des groupes suivis" title="Liste des groupes suivis"></button><button type="button" class="cib nonopen" id="nonbtn" aria-label="Groupes et festivals masqués" title="Masqués"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5h-9.3c-1 0-1.8.6-2.1 1.6l-1.9 6.7c-.4 1.4.6 2.7 2.1 2.7h5.4l-.9 4.1c-.3 1.3.6 2.4 1.9 2.1L17 13.5zM17 3.5h3.5v10H17z"/></svg><em class="nonn" hidden></em></button></div></div>
+<div class="bh"><span class="kick">Grandes salles et groupes suivis</span><h2>Les concerts</h2><div class="cbar"><span class="cnt" id="c12"></span><button type="button" class="cib" id="sbtn" aria-label="Rechercher un groupe, une salle ou un style" title="Rechercher" aria-expanded="false" aria-controls="wqbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="cib" id="glbtn" aria-label="Liste des groupes suivis" title="Liste des groupes suivis"></button><button type="button" class="cib nonopen" id="nonbtn" aria-label="Concerts masqués" title="Masqués"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5h-9.3c-1 0-1.8.6-2.1 1.6l-1.9 6.7c-.4 1.4.6 2.7 2.1 2.7h5.4l-.9 4.1c-.3 1.3.6 2.4 1.9 2.1L17 13.5zM17 3.5h3.5v10H17z"/></svg><em class="nonn" hidden></em></button></div></div>
 <div class="sbox" id="wqbox" hidden><input type="search" id="wq" placeholder="Groupe, salle ou style…" aria-label="Chercher un groupe ou une salle" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="filters" id="ysort">
 <button data-s="paris" aria-pressed="true">Paris</button>
@@ -653,7 +653,7 @@ section.band#sfav{--bb:#050404}
 </section>
 
 <section class="band alt" id="festivals" style="--c:#a78bfa">
-<div class="bh"><span class="kick">Road trip</span><h2>Les festivals métal en Europe, 2027</h2><div class="cbar"><span class="cnt" id="cfe"></span><button type="button" class="cib" id="fbtn" aria-label="Rechercher un artiste ou un festival" title="Rechercher" aria-expanded="false" aria-controls="fqbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></div></div>
+<div class="bh"><span class="kick">Road trip</span><h2>Les festivals métal en Europe, 2027</h2><div class="cbar"><span class="cnt" id="cfe"></span><button type="button" class="cib" id="fbtn" aria-label="Rechercher un artiste ou un festival" title="Rechercher" aria-expanded="false" aria-controls="fqbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="cib nonopen" id="fnonbtn" aria-label="Festivals masqués" title="Festivals masqués"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5h-9.3c-1 0-1.8.6-2.1 1.6l-1.9 6.7c-.4 1.4.6 2.7 2.1 2.7h5.4l-.9 4.1c-.3 1.3.6 2.4 1.9 2.1L17 13.5zM17 3.5h3.5v10H17z"/></svg><em class="nonn" hidden></em></button></div></div>
 <div class="sbox" id="fqbox" hidden><input type="search" id="fq" placeholder="Chercher un artiste ou un festival…" aria-label="Chercher un artiste ou un festival" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="filters" id="fsort">
 <button data-s="paris">Paris</button>
@@ -712,9 +712,12 @@ let sig='';
 // Statistiques des Concerts (28/12) : nombre de pouces en haut et en bas, groupes et festivals.
 const pouces=window.POUCES=()=>{const bas=nons().length,haut=Object.entries(F).filter(([k,x])=>k.startsWith('oui_')&&x&&typeof x.n==='string'&&(!/ 20\d\d$/.test(x.n)||nonk(x.n).k.slice(4)===k.slice(4))).length;
 document.querySelectorAll('.pouces').forEach(m=>{m.innerHTML=`<span aria-label="${haut} pouce${haut>1?'s':''} vers le haut">${OUI}<b>${haut}</b></span><span aria-label="${bas} pouce${bas>1?'s':''} vers le bas">${NON}<b>${bas}</b></span>`;m.hidden=false})};
-const nonsync=()=>{const L=nons(),s=L.map(x=>x[0]).join();pouces();
-document.querySelectorAll('.nonn').forEach(m=>{m.textContent=L.length;m.hidden=!L.length});document.querySelectorAll('.nonlink').forEach(b=>b.hidden=!L.length);
-const box=document.getElementById('nonlist');if(box)box.innerHTML=L.length?L.map(([k,x])=>{const fe=/ 20\d\d$/.test(x.n),st=fe?'festival':window.STYLEDE?STYLEDE(x.n):'';return `<div class="nonrow"><div class="nonnom"><b>${e(x.n)}</b>${st?`<small>${e(st)}</small>`:''}</div>${fe||typeof icb!=='function'?'':icb('https://www.youtube.com/results?search_query='+encodeURIComponent(x.n+' live'),x.n)}<button type="button" class="nonback" data-k="${e(k)}">Rétablir</button></div>`}).join(''):'<p class="nonew">Personne n’est masqué. Le pouce vers le bas, à côté de l’étoile, masque un groupe, ou un festival pour son édition en cours.</p>';
+// Fenêtre « Masqués » (28/12) : festivals seuls depuis la page Festivals, groupes seuls depuis les autres pages.
+let nonfe=false,dernierfe=false;
+const estfe=x=>/ 20\d\d$/.test(x[1].n);
+const nonsync=()=>{const T=nons(),s=T.map(x=>x[0]).join(),L=T.filter(x=>estfe(x)===nonfe),nf=T.filter(estfe).length,compte=el=>el.closest('#festivals')?nf:T.length-nf;pouces();
+document.querySelectorAll('.nonn').forEach(m=>{const c=compte(m);m.textContent=c;m.hidden=!c});document.querySelectorAll('.nonlink').forEach(b=>b.hidden=!compte(b));
+const box=document.getElementById('nonlist');if(box)box.innerHTML=L.length?L.map(([k,x])=>{const fe=/ 20\d\d$/.test(x.n),st=fe?'festival':window.STYLEDE?STYLEDE(x.n):'';return `<div class="nonrow"><div class="nonnom"><b>${e(x.n)}</b>${st?`<small>${e(st)}</small>`:''}</div>${fe||typeof icb!=='function'?'':icb('https://www.youtube.com/results?search_query='+encodeURIComponent(x.n+' live'),x.n)}<button type="button" class="nonback" data-k="${e(k)}">Rétablir</button></div>`}).join(''):`<p class="nonew">${nonfe?'Aucun festival masqué. Le pouce vers le bas, à côté de l’étoile, masque un festival pour son édition en cours.':'Aucun groupe masqué. Le pouce vers le bas, à côté de l’étoile, masque un groupe.'}</p>`;
 if(s!==sig){sig=s;if(window.NONR)NONR()}};
 const list=()=>{const n0=new Date();n0.setHours(0,0,0,0);
 const L=Object.entries(F).filter(([k,x])=>ok(x)&&new Date(x.d+'T00:00:00')>=n0&&!(window.hasT&&hasT(x.d,x.n))).sort((a,b)=>a[1].d<b[1].d?-1:1);
@@ -746,7 +749,7 @@ if(old)delete F[k];else F[k]={d,n:n.slice(0,160),v:v.slice(0,160),u:u.slice(0,50
 const autre=old?'':k.startsWith('non_')?'oui_'+k.slice(4):k.startsWith('oui_')?'non_'+k.slice(4):'',avant=F[autre];if(avant)delete F[autre];
 seq++;pending++;
 const a=!old&&k.startsWith('non_')?sortie(k):null;if(a)a.partie.then(()=>{a.libre();show();a.rendre()});else show();
-if(!old&&k.startsWith('non_'))toast('«\u00a0'+n+'\u00a0» masqué. Touchez ici pour le revoir.',true);
+if(!old&&k.startsWith('non_'))dernierfe=/ 20\d\d$/.test(n),toast('«\u00a0'+n+'\u00a0» masqué. Touchez ici pour le revoir.',true);
 try{const r=await fetch(FAVDB+'/favoris/'+encodeURIComponent(k)+'.json',old?{method:'DELETE'}:{method:'PUT',body:JSON.stringify(F[k])});if(!r.ok)throw 0;if(avant){const r2=await fetch(FAVDB+'/favoris/'+encodeURIComponent(autre)+'.json',{method:'DELETE'});if(!r2.ok)throw 0}keep()}
 catch(x){if(old)F[k]=old;else delete F[k];if(avant)F[autre]=avant;show();toast('Non enregistré, réessayez dans un instant.')}
 finally{pending--}},true);
@@ -759,7 +762,8 @@ else{await fin(c.animate([{transform:'none',opacity:1,background:'transparent'},
 const y=getComputedStyle(c);await fin(c.animate([{height:c.offsetHeight+'px',minHeight:0,boxSizing:'border-box',paddingTop:y.paddingTop,paddingBottom:y.paddingBottom,borderTopWidth:y.borderTopWidth},{height:0,minHeight:0,boxSizing:'border-box',paddingTop:0,paddingBottom:0,borderTopWidth:0}],{...f,duration:240,easing:'ease-in-out'}))}
 if(!--partants){show();const v=document.querySelector('#nonlist .nonew');if(v&&v.animate)v.animate([{opacity:0},{opacity:1}],{duration:300})}};
 document.addEventListener('click',async ev=>{const d=document.getElementById('nondlg');
-if(ev.target.closest('.nonopen')){nonsync();d.showModal();return}
+const o=ev.target.closest('.nonopen');
+if(o){nonfe=o.id==='favtoast'?dernierfe:!!o.closest('#festivals');const t=nonfe?'Festivals masqués':'Concerts masqués';d.querySelector('h3').textContent=t;d.setAttribute('aria-label',t);nonsync();d.showModal();return}
 if(ev.target===d||ev.target.closest('#nondlg .gx')){d.close();return}
 const b=ev.target.closest('.nonback');if(!b)return;const k=b.dataset.k,old=F[k];if(!old)return;delete F[k];seq++;pending++;retour(b.closest('.nonrow'));
 try{const r=await fetch(FAVDB+'/favoris/'+encodeURIComponent(k)+'.json',{method:'DELETE'});if(!r.ok)throw 0;keep()}
@@ -1699,7 +1703,7 @@ paint();fromHash();
 #nonlist{overflow-x:hidden}
 .nonrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
 .nonrow .nonnom{flex:1;min-width:0}.nonrow .nonnom small{display:block;font-size:12.5px;opacity:.7}.nonrow a.ic svg{height:26px}.nonback{flex:none;padding:8px 14px;border:1px solid var(--acc);border-radius:20px;background:none;color:var(--acc);font:700 14px var(--bf);cursor:pointer}
-#nonbtn svg{fill:currentColor;stroke:none}
+#nonbtn svg,#fnonbtn svg{fill:currentColor;stroke:none}
 .nonlink[hidden]{display:none!important}
 .nonlink{display:block;margin:14px auto 0;background:none;border:0;color:var(--mut,var(--ink));text-decoration:underline;font:600 14px var(--bf);cursor:pointer}
 #fqbox{margin:0 0 12px}#fqbox input{margin:0;width:100%;box-sizing:border-box}
