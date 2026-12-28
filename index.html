@@ -1125,7 +1125,7 @@ const hlx=s=>{let h=esc(s);names(s).filter(isF).forEach(n=>{h=h.replace(esc(n),'
 const CI={salle:'<path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.500 15.200 12 21 12 21z"/><circle cx="12" cy="9.800" r="2.300"/>',billet:'<path d="M3.500 7h17v3.200a1.800 1.800 0 0 0 0 3.600V17h-17v-3.200a1.800 1.800 0 0 0 0-3.600z"/><path d="M14.500 7.500v1.500m0 2.200v1.600m0 2.200v1.500"/>',infos:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.600v.1"/>',affiche:'<rect x="4.500" y="2.500" width="15" height="19" rx="1"/><path d="M7.500 6h9v3h-9z" fill="currentColor"/><path d="M7.500 12h9M9 15h6M10 18h4"/>'};
 // Boutons carrés des cartes Concerts et Festivals (28/12) : un pictogramme, même taille que l'étoile et les pouces.
 const cbt=(i,l,u,c)=>`<a target="_blank" rel="noopener" class="cbt${c?' '+c:''}" aria-label="${l}" title="${l}" href="${u}"><svg viewBox="0 0 24 24" aria-hidden="true">${CI[i]}</svg></a>`;window.CBT=cbt;
-const card=g=>{const x=dt(g.d);return `<div class="row${hasT(g.d,g.a)?' tk':''}"><span class="n">${x.getDate()}<i>${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][x.getMonth()]}</i></span><div><b>${hlx(g.a)}</b><small>${hasN(g.d,g.a)?NWB:''}${hasT(g.d,g.a)?TKB:''}${DAY[x.getDay()]} · ${esc(g.v)}${g.t?' · '+g.t:''}${g.p?' · '+esc(g.p):''}</small></div><span class="yb">${icb(yt(g.q),spa(g.a),g.a)}${cbt('infos','Infos',g.u)}${fvb(g.d,g.a,g.v,g.u)}</span></div>`};
+const card=g=>{const x=dt(g.d);return `<div class="row${hasT(g.d,g.a)?' tk':''}"><span class="n">${x.getDate()}<i>${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][x.getMonth()]}</i></span><div><b>${hlx(g.a)}</b><small>${hasT(g.d,g.a)?TKB:''}${DAY[x.getDay()]} · ${esc(g.v)}${g.t?' · '+g.t:''}${g.p?' · '+esc(g.p):''}</small></div><span class="yb">${icb(yt(g.q),spa(g.a),g.a)}${cbt('infos','Infos',g.u)}${fvb(g.d,g.a,g.v,g.u)}</span></div>`};
 const WE=(()=>{const n=new Date();n.setHours(12,0,0,0);const d=n.getDay();const f=new Date(n);f.setDate(n.getDate()+(d===6?-1:d===0?-2:(5-d)));return [0,1,2].map(i=>{const x=new Date(f);x.setDate(f.getDate()+i);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')})})();
 const tests={big:()=>true,all:()=>true,we:g=>WE.includes(g.d),top:g=>g.s>=4,nw:g=>hasN(g.d,g.a),free:g=>g.p==='Gratuit'};
 let cur='all',curN=false,bvn=false;
@@ -1675,6 +1675,8 @@ body:not([data-pg="edito"]) .pied{display:none}
 .vnon svg{width:24px;height:24px;fill:currentColor}
 .vnon input{width:19px;height:19px;margin:0;accent-color:var(--acc);cursor:pointer}
 .voirnon :is(article,.row):has(.nob[aria-pressed=true]){opacity:.55}
+/* Bars : ni bandeau NEW ni filtre « Nouveau » (Seb 29/12) */
+main section#s10.band #filters.filters .fnw{display:none!important}
 .cnote{margin:0 0 10px;font-size:13px;color:var(--mute)}
 #s12 .vh{grid-column:1/-1;margin:14px 0 2px;font-size:17px;display:flex;align-items:baseline;gap:8px}
 #s12 .vh:first-child{margin-top:0}
