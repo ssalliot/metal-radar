@@ -666,7 +666,7 @@ section.band#sfav{--bb:#050404}
 <button class="more" data-t="fest">Voir tous les festivals</button>
 <button type="button" class="nonlink nonopen" hidden>Masqués : <span class="nonn"></span>, les revoir</button>
 </section>
-<dialog class="gdlg" id="nondlg" aria-label="Masqués"><div class="gdh"><div><span class="gk">Pas intéressés</span><h3>Masqués</h3><p>Absents des listes. « Rétablir » les fait revenir.</p></div><button type="button" class="gx" aria-label="Fermer">×</button></div><div id="nonlist"></div></dialog>
+<dialog class="gdlg" id="nondlg" aria-label="Masqués"><div class="gdh"><div><span class="gk">Pas intéressés</span><h3>Masqués</h3><p>Absents des listes. « Rétablir » les fait revenir.</p></div><button type="button" class="gx" aria-label="Fermer">×</button></div><div class="seg" id="nontri" role="group" aria-label="Trier les masqués"><button type="button" data-t="nom" aria-pressed="true">Par nom</button><button type="button" data-t="date" aria-pressed="false">Par date de masquage</button></div><div id="nonlist"></div></dialog>
 <dialog class="gdlg" id="gdlg" aria-label="Vos groupes suivis"><div class="gdh"><div><span class="gk">Vos groupes suivis</span><h3 id="gdt"></h3><p id="gds"></p></div><button type="button" class="gx" aria-label="Fermer">×</button></div><div class="sbox" id="gdqbox"><input type="search" id="gdq" placeholder="Chercher ou ajouter un groupe…" maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gdc"></div></dialog>
 <section class="band" id="sia" style="--c:#e8c547">
 <div class="bh"><span class="kick">Pour finir</span><h2>L’anecdote et l’objet du jour</h2></div>
@@ -713,11 +713,15 @@ let sig='';
 const pouces=window.POUCES=()=>{const fe=x=>/ 20\d\d$/.test(x[1].n),B=nons(),H=Object.entries(F).filter(([k,x])=>k.startsWith('oui_')&&x&&typeof x.n==='string'&&(!/ 20\d\d$/.test(x.n)||nonk(x.n).k.slice(4)===k.slice(4)));
 document.querySelectorAll('.pouces').forEach(m=>{const f=!!m.closest('#festivals'),haut=(f?H.filter(fe):H).length,bas=(f?B.filter(fe):B).length;m.innerHTML=`<span aria-label="${haut} pouce${haut>1?'s':''} vers le haut">${OUI}<b>${haut}</b></span><span aria-label="${bas} pouce${bas>1?'s':''} vers le bas">${NON}<b>${bas}</b></span>`;m.hidden=false})};
 // Fenêtre « Masqués » (28/12) : festivals seuls depuis la page Festivals, groupes seuls depuis les autres pages.
-let nonfe=false,dernierfe=false;
+let nonfe=false,dernierfe=false,nontri='nom';
+// Tri par date de masquage (28/12), du plus récent au plus ancien. La date est rangée dans « v » (les règles de la base refusent un nouveau champ).
+const quand=x=>/^\d{4}-\d\d-\d\dT/.test(x[1].v)?x[1].v:'';
+const jour=x=>quand(x)?'masqué le '+new Date(quand(x)).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'';
 const estfe=x=>/ 20\d\d$/.test(x[1].n);
-const nonsync=()=>{const T=nons(),s=T.map(x=>x[0]).join(),L=T.filter(x=>estfe(x)===nonfe),nf=T.filter(estfe).length,compte=el=>el.closest('#festivals')?nf:T.length-nf;pouces();
+const nonsync=()=>{const T=nons(),s=T.map(x=>x[0]).join(),L=T.filter(x=>estfe(x)===nonfe).sort((a,b)=>nontri==='date'?quand(b).localeCompare(quand(a)):0),nf=T.filter(estfe).length,compte=el=>el.closest('#festivals')?nf:T.length-nf;pouces();
 document.querySelectorAll('.nonn').forEach(m=>{const c=compte(m);m.textContent=c;m.hidden=!c});document.querySelectorAll('.nonlink').forEach(b=>b.hidden=!compte(b));
-const box=document.getElementById('nonlist');if(box)box.innerHTML=L.length?L.map(([k,x])=>{const fe=/ 20\d\d$/.test(x.n),st=fe?'festival':window.STYLEDE?STYLEDE(x.n):'';return `<div class="nonrow"><div class="nonnom"><b>${e(x.n)}</b>${st?`<small>${e(st)}</small>`:''}</div>${fe||typeof icb!=='function'?'':icb('https://www.youtube.com/results?search_query='+encodeURIComponent(x.n+' live'),x.n)}<button type="button" class="nonback" data-k="${e(k)}">Rétablir</button></div>`}).join(''):`<p class="nonew">${nonfe?'Aucun festival masqué. Le pouce vers le bas, à côté de l’étoile, masque un festival pour son édition en cours.':'Aucun groupe masqué. Le pouce vers le bas, à côté de l’étoile, masque un groupe.'}</p>`;
+const tri=document.getElementById('nontri');if(tri){tri.hidden=L.length<1;tri.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===nontri))}
+const box=document.getElementById('nonlist');if(box)box.innerHTML=L.length?L.map(([k,x])=>{const fe=/ 20\d\d$/.test(x.n),st=fe?'festival':window.STYLEDE?STYLEDE(x.n):'';return `<div class="nonrow"><div class="nonnom"><b>${e(x.n)}</b><small>${e([st,jour([k,x])].filter(Boolean).join(' · '))}</small></div>${fe||typeof icb!=='function'?'':icb('https://www.youtube.com/results?search_query='+encodeURIComponent(x.n+' live'),x.n)}<button type="button" class="nonback" data-k="${e(k)}">Rétablir</button></div>`}).join(''):`<p class="nonew">${nonfe?'Aucun festival masqué. Le pouce vers le bas, à côté de l’étoile, masque un festival pour son édition en cours.':'Aucun groupe masqué. Le pouce vers le bas, à côté de l’étoile, masque un groupe.'}</p>`;
 if(s!==sig){sig=s;if(window.NONR)NONR()}};
 const list=()=>{const n0=new Date();n0.setHours(0,0,0,0);
 const L=Object.entries(F).filter(([k,x])=>ok(x)&&new Date(x.d+'T00:00:00')>=n0&&!(window.hasT&&hasT(x.d,x.n))).sort((a,b)=>a[1].d<b[1].d?-1:1);
@@ -730,7 +734,7 @@ const msg=s=>document.querySelectorAll('#favmsg').forEach(m=>m.textContent=s);
 const keep=()=>{try{localStorage.setItem('mr-favoris',JSON.stringify(F))}catch(x){}};
 let pending=0,seq=0;
 const load=async()=>{const s=seq;try{const r=await fetch(FAVDB+'/favoris.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json()||{};if(s!==seq||pending)return;F=j;ready=true;keep();msg('');show()}catch(x){msg('La liste partagée ne répond pas pour le moment.')}};
-const toast=window.bulle=(s,revoir)=>{let t=document.getElementById('favtoast');if(!t){t=document.createElement('div');t.id='favtoast';t.setAttribute('role','alert')}(document.querySelector('dialog[open]')||document.body).appendChild(t);t.textContent=s;t.classList.toggle('nonopen',!!revoir);t.setAttribute('role',revoir?'button':'alert');revoir?t.tabIndex=0:t.removeAttribute('tabindex');t.onclick=revoir?()=>{clearTimeout(t.h);t.remove()}:null;t.onkeydown=revoir?ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t.click()}}:null;void t.offsetWidth;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>{t.classList.remove('on');t.h=setTimeout(()=>t.remove(),600)},revoir?6000:4000)};
+const toast=window.bulle=(s,revoir,annuler)=>{let t=document.getElementById('favtoast');if(!t){t=document.createElement('div');t.id='favtoast';t.setAttribute('role','alert')}(document.querySelector('dialog[open]')||document.body).appendChild(t);t.textContent=s;t.classList.toggle('nonopen',!!revoir);t.setAttribute('role',revoir?'button':'alert');revoir?t.tabIndex=0:t.removeAttribute('tabindex');t.onclick=revoir?()=>{clearTimeout(t.h);t.remove()}:null;t.onkeydown=revoir?ev=>{if(ev.target===t&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();t.click()}}:null;if(annuler){const a=document.createElement('button');a.type='button';a.className='annul';a.textContent='Annuler';a.onclick=ev=>{ev.stopPropagation();clearTimeout(t.h);t.remove();annuler()};t.appendChild(a)}void t.offsetWidth;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>{t.classList.remove('on');t.h=setTimeout(()=>t.remove(),600)},revoir?6000:4000)};
 // Pouce en bas (26/12) : la carte bascule et s’efface, puis se replie, avant d’être masquée. Toutes les cartes affichées du même nom partent ensemble.
 const sortie=k=>{const C=[...new Set([...document.querySelectorAll('.fvb.nob')].filter(x=>x.dataset.k===k&&!x.closest('#favs')).map(x=>x.closest('article,.row')))].filter(c=>c&&c.getClientRects().length);
 const doux=matchMedia('(prefers-reduced-motion:reduce)').matches,A=[],fin=ms=>new Promise(r=>setTimeout(r,ms));
@@ -745,14 +749,20 @@ jouer(c=>{const y=getComputedStyle(c);c.style.overflow='hidden';return [{height:
 return {partie,libre,rendre}};
 document.addEventListener('click',async ev=>{const b=ev.target.closest('.fvb');if(!b)return;ev.preventDefault();ev.stopPropagation();
 const {k,d,n,v,u}=b.dataset,old=F[k];
-if(old)delete F[k];else F[k]={d,n:n.slice(0,160),v:v.slice(0,160),u:u.slice(0,500)};
+if(old)delete F[k];else F[k]={d,n:n.slice(0,160),v:k.startsWith('non_')?new Date().toISOString():v.slice(0,160),u:u.slice(0,500)};
+const neuf=F[k];let fini;const sauve=new Promise(r=>fini=r);
 const autre=old?'':k.startsWith('non_')?'oui_'+k.slice(4):k.startsWith('oui_')?'non_'+k.slice(4):'',avant=F[autre];if(avant)delete F[autre];
 seq++;pending++;
 const a=!old&&k.startsWith('non_')?sortie(k):null;if(a)a.partie.then(()=>{a.libre();show();a.rendre()});else show();
-if(!old&&k.startsWith('non_'))dernierfe=/ 20\d\d$/.test(n),toast('«\u00a0'+n+'\u00a0» masqué. Touchez ici pour le revoir.',true);
+if(!old&&k.startsWith('non_'))dernierfe=/ 20\d\d$/.test(n),toast('«\u00a0'+n+'\u00a0» masqué. Touchez ici pour le revoir.',true,async()=>{
+if(!F[k])return;delete F[k];if(avant)F[autre]=avant;seq++;pending++;show();
+const url=c=>FAVDB+'/favoris/'+encodeURIComponent(c)+'.json';
+try{await sauve;const r=await fetch(url(k),{method:'DELETE'});if(!r.ok)throw 0;if(avant){const r2=await fetch(url(autre),{method:'PUT',body:JSON.stringify(avant)});if(!r2.ok)throw 0}keep()}
+catch(x){F[k]=neuf;if(avant)delete F[autre];show();toast('Non enregistré, réessayez dans un instant.')}
+finally{pending--}});
 try{const r=await fetch(FAVDB+'/favoris/'+encodeURIComponent(k)+'.json',old?{method:'DELETE'}:{method:'PUT',body:JSON.stringify(F[k])});if(!r.ok)throw 0;if(avant){const r2=await fetch(FAVDB+'/favoris/'+encodeURIComponent(autre)+'.json',{method:'DELETE'});if(!r2.ok)throw 0}keep()}
 catch(x){if(old)F[k]=old;else delete F[k];if(avant)F[autre]=avant;show();toast('Non enregistré, réessayez dans un instant.')}
-finally{pending--}},true);
+finally{pending--;fini()}},true);
 // Rétablir (26/12) : la ligne s’allume, file vers la droite puis se replie. La liste n’est redessinée qu’après la dernière ligne partie.
 let partants=0;
 const retour=async c=>{if(!c||!c.animate)return show();partants++;c.style.pointerEvents='none';c.style.overflow='hidden';
@@ -765,6 +775,7 @@ document.addEventListener('click',async ev=>{const d=document.getElementById('no
 const o=ev.target.closest('.nonopen');
 if(o){nonfe=o.id==='favtoast'?dernierfe:!!o.closest('#festivals');const t=nonfe?'Festivals masqués':'Concerts masqués';d.querySelector('h3').textContent=t;d.setAttribute('aria-label',t);nonsync();d.showModal();return}
 if(ev.target===d||ev.target.closest('#nondlg .gx')){d.close();return}
+const tb=ev.target.closest('#nontri button');if(tb){nontri=tb.dataset.t;nonsync();return}
 const b=ev.target.closest('.nonback');if(!b)return;const k=b.dataset.k,old=F[k];if(!old)return;delete F[k];seq++;pending++;retour(b.closest('.nonrow'));
 try{const r=await fetch(FAVDB+'/favoris/'+encodeURIComponent(k)+'.json',{method:'DELETE'});if(!r.ok)throw 0;keep()}
 catch(x){F[k]=old;show();d.close();toast('Non enregistré, réessayez dans un instant.')}
@@ -1708,6 +1719,17 @@ paint();fromHash();
 .nonrow .nonnom{flex:1;min-width:0}.nonrow .nonnom small{display:block;font-size:12.5px;opacity:.7}.nonrow a.ic svg{height:26px}.nonback{flex:none;padding:8px 14px;border:1px solid var(--acc);border-radius:20px;background:none;color:var(--acc);font:700 14px var(--bf);cursor:pointer}
 #nonbtn svg,#fnonbtn svg{fill:currentColor;stroke:none}
 .nonlink[hidden]{display:none!important}
+/* Concerts et festivals (28/12) : étoile et pouces plus gros, à droite de la carte */
+#year .row .yb{grid-column:1/-1!important;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:flex-start!important;width:100%}
+#year .row .yb .fvg,#fest .gig .act .fvg{margin-left:auto;gap:6px}
+#year .row .yb .fvb{width:46px;height:46px;min-height:46px;border-radius:12px}
+#year .row .yb .fvb svg{width:24px;height:24px}
+#fest .gig .act .fvg{gap:8px}
+#fest .gig .act .fvb{width:58px;height:50px;min-height:50px;border-radius:14px}
+#fest .gig .act .fvb svg{width:27px;height:27px}
+@media(max-width:360px){#fest .gig .act .fvg{gap:4px}#fest .gig .act .fvb{width:48px}}
+#nontri{margin:0 16px 10px;flex:none}#nontri[hidden]{display:none}
+#favtoast .annul{display:block;margin:10px auto 0;min-height:40px;padding:0 22px;border:0;border-radius:20px;background:#111;color:#ffd23f;font:800 15px var(--bf);cursor:pointer}
 .nonlink{display:block;margin:14px auto 0;background:none;border:0;color:var(--mut,var(--ink));text-decoration:underline;font:600 14px var(--bf);cursor:pointer}
 #fqbox{margin:0 0 12px}#fqbox input{margin:0;width:100%;box-sizing:border-box}
 #fqbox[hidden]{display:none}
