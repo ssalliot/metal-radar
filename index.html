@@ -611,7 +611,6 @@ section.band#sfav{--bb:#050404}
 <a href="#festivals" style="--c:#a78bfa"><b>Festivals</b><strong id="nfe">–</strong><span>en Europe</span></a>
 <a href="#s10" id="jnew" style="--c:#f1e8d6" aria-pressed="false"><b>Nouveautés</b><strong id="nnew">–</strong><span>à voir</span></a>
 </nav>
-<button type="button" id="chercher" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5"/></svg><span>Par dates</span></button>
 <dialog id="caldlg" aria-label="Choisir les dates" tabindex="-1">
 <div class="cnav"><button type="button" data-m="-1" aria-label="Mois précédent">&lsaquo;</button><h3 id="calmois" aria-live="polite"></h3><button type="button" data-m="1" aria-label="Mois suivant">&rsaquo;</button></div>
 <div class="cgrid cjs" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Me</span><span>Je</span><span>Ve</span><span>Sa</span><span>Di</span></div>
@@ -621,7 +620,7 @@ section.band#sfav{--bb:#050404}
 </dialog>
 <section class="band" id="recherche" style="--c:#ff8a1f" hidden>
 <div class="rtop"><button type="button" class="rback" aria-label="Retour à l’accueil" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><label class="vnon" title="Afficher les pouces en bas"><input type="checkbox" id="rvnon" role="switch" autocomplete="off" aria-label="Afficher les pouces en bas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5h-9.3c-1 0-1.8.6-2.1 1.6l-1.9 6.7c-.4 1.4.6 2.7 2.1 2.7h5.4l-.9 4.1c-.3 1.3.6 2.4 1.9 2.1L17 13.5zM17 3.5h3.5v10H17z"/></svg></label></div>
-<div class="bh"><span class="kick">Résultats de la recherche</span><h2 id="rtitre"></h2><span id="rcnt" role="status"></span></div>
+<div class="bh"><span class="kick" id="rkick">Résultats de la recherche</span><h2 id="rtitre"></h2><span id="rcnt" role="status"></span></div>
 <div class="filters" id="rsort">
 <button type="button" data-s="paris" aria-pressed="true">Paris</button>
 <button type="button" data-s="fr" aria-pressed="false">France</button>
@@ -652,7 +651,7 @@ section.band#sfav{--bb:#050404}
 </section>
 
 <section class="band alt" id="s12" style="--c:#4aa3df">
-<div class="bh"><span class="kick">Grandes salles et groupes suivis</span><h2>Les concerts</h2><div class="cbar"><span class="cnt" id="c12"></span><button type="button" class="cib" id="sbtn" aria-label="Rechercher un groupe, une salle ou un style" title="Rechercher" aria-expanded="false" aria-controls="wqbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="cib" id="glbtn" aria-label="Liste des groupes suivis" title="Liste des groupes suivis"></button><button type="button" class="cib nonopen" id="nonbtn" aria-label="Concerts masqués" title="Masqués"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5h-9.3c-1 0-1.8.6-2.1 1.6l-1.9 6.7c-.4 1.4.6 2.7 2.1 2.7h5.4l-.9 4.1c-.3 1.3.6 2.4 1.9 2.1L17 13.5zM17 3.5h3.5v10H17z"/></svg><em class="nonn" hidden></em></button></div></div>
+<div class="bh"><span class="kick">Grandes salles et groupes suivis</span><h2>Les concerts</h2><div class="cbar"><span class="cnt" id="c12"></span><button type="button" class="cib" id="sbtn" aria-label="Rechercher un groupe, une salle ou un style" title="Rechercher" aria-expanded="false" aria-controls="wqbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="cib calb" data-mode="c" aria-label="Chercher des concerts par dates" title="Par dates" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5"/></svg></button><button type="button" class="cib" id="glbtn" aria-label="Liste des groupes suivis" title="Liste des groupes suivis"></button><button type="button" class="cib nonopen" id="nonbtn" aria-label="Concerts masqués" title="Masqués"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5h-9.3c-1 0-1.8.6-2.1 1.6l-1.9 6.7c-.4 1.4.6 2.7 2.1 2.7h5.4l-.9 4.1c-.3 1.3.6 2.4 1.9 2.1L17 13.5zM17 3.5h3.5v10H17z"/></svg><em class="nonn" hidden></em></button></div></div>
 <div class="sbox" id="wqbox" hidden><input type="search" id="wq" placeholder="Groupe, salle ou style…" aria-label="Chercher un groupe ou une salle" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="filters" id="ysort">
 <button data-s="paris" aria-pressed="true">Paris</button>
@@ -667,7 +666,7 @@ section.band#sfav{--bb:#050404}
 </section>
 
 <section class="band alt" id="festivals" style="--c:#a78bfa">
-<div class="bh"><span class="kick">Road trip</span><h2>Les festivals métal en Europe, 2027</h2><div class="cbar"><span class="cnt" id="cfe"></span><button type="button" class="cib" id="fbtn" aria-label="Rechercher un artiste ou un festival" title="Rechercher" aria-expanded="false" aria-controls="fqbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="cib nonopen" id="fnonbtn" aria-label="Festivals masqués" title="Festivals masqués"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5h-9.3c-1 0-1.8.6-2.1 1.6l-1.9 6.7c-.4 1.4.6 2.7 2.1 2.7h5.4l-.9 4.1c-.3 1.3.6 2.4 1.9 2.1L17 13.5zM17 3.5h3.5v10H17z"/></svg><em class="nonn" hidden></em></button></div></div>
+<div class="bh"><span class="kick">Road trip</span><h2>Les festivals métal en Europe, 2027</h2><div class="cbar"><span class="cnt" id="cfe"></span><button type="button" class="cib" id="fbtn" aria-label="Rechercher un artiste ou un festival" title="Rechercher" aria-expanded="false" aria-controls="fqbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="cib calb" data-mode="f" aria-label="Chercher des festivals par dates" title="Par dates" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5"/></svg></button><button type="button" class="cib nonopen" id="fnonbtn" aria-label="Festivals masqués" title="Festivals masqués"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5h-9.3c-1 0-1.8.6-2.1 1.6l-1.9 6.7c-.4 1.4.6 2.7 2.1 2.7h5.4l-.9 4.1c-.3 1.3.6 2.4 1.9 2.1L17 13.5zM17 3.5h3.5v10H17z"/></svg><em class="nonn" hidden></em></button></div></div>
 <div class="sbox" id="fqbox" hidden><input type="search" id="fq" placeholder="Chercher un artiste ou un festival…" aria-label="Chercher un artiste ou un festival" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="filters" id="fsort">
 <button data-s="paris">Paris</button>
@@ -1296,7 +1295,7 @@ document.getElementById('year').addEventListener('click',e=>{if(e.target.closest
 yrender();
 /* Recherche entre deux dates, bornes comprises : grandes salles, petits bars, tournées des groupes suivis et festivals */
 (()=>{
-const F=document.getElementById('chercher'),D=document.getElementById('caldlg'),S=document.getElementById('recherche');
+const D=document.getElementById('caldlg'),S=document.getElementById('recherche');
 const M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const auj=iso(new Date());
@@ -1310,20 +1309,21 @@ const L=CL.filter(c=>!c.fe);
 W.forEach(g=>{if(!names(g.a).some(cf)&&!L.some(c=>c.d===g.d&&tete(c.n)===tete(g.a)))L.push({d:g.d,n:g.a,v:g.v,paris:1,bar:1,mine:[],u:g.u,fu:g.u,t:hasT(g.d,g.a),nw:hasN(g.d,g.a)})});
 FE.forEach(f=>L.push({d:f[1],d0:debut(f),d1:fin(f),n:f[0],dl:f[2],v:f[3]+', '+f[4],c:f[4],k:f.k,kr:f.kr,fe:1,mine:names(f[7]).map(cf).filter(Boolean),u:f[8],fu:f[8],t:hasT(f[1],f[0]),nw:hasN(f[1],f[0])}));
 return L};
-let a='',b='',ou='paris',voir=false;
+let a='',b='',ou='paris',voir=false,genre='c',F=null;
 /* mêmes lieux que sur la page Concerts (Seb 28/12) ; un festival compte pour Paris à moins de 100 km */
 const ici=c=>ou==='paris'?(c.fe?c.kr<100:!!c.paris):ou==='fr'?(c.fe?c.c==='France':!!(c.paris||c.fr)):true;
 const jl=(d,an)=>{const x=dt(d);return (x.getDate()===1?'1er':x.getDate())+' '+M[x.getMonth()]+(an?' '+x.getFullYear():'')};
 const rendu=()=>{if(!a)return;
-const l=tous().filter(c=>(c.d1||c.d)>=(a>auj?a:auj)&&(c.d0||c.d)<=b&&ici(c)&&(voir||!(window.isNon&&isNon(c.n)))).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.n.localeCompare(y.n));
+const fe=genre==='f',nom=fe?'festival':'concert';
+const l=tous().filter(c=>!!c.fe===fe&&(c.d1||c.d)>=(a>auj?a:auj)&&(c.d0||c.d)<=b&&ici(c)&&(voir||!(window.isNon&&isNon(c.n)))).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.n.localeCompare(y.n));
 const an=a.slice(0,4)!==b.slice(0,4);
 document.getElementById('rtitre').textContent=a===b?'Le '+jl(a,1):'Du '+(a.slice(0,7)===b.slice(0,7)?(+a.slice(8)===1?'1er':+a.slice(8)):jl(a,an))+' au '+jl(b,1);
-const nf=l.filter(c=>c.fe).length,nc=l.length-nf;
-document.getElementById('rcnt').innerHTML=`<b>${nc}</b> concert${nc>1?'s':''} · <b>${nf}</b> festival${nf>1?'s':''}`;
+document.getElementById('rkick').textContent=fe?'Festivals par dates':'Concerts par dates';
+document.getElementById('rcnt').innerHTML=`<b>${l.length}</b> ${nom}${l.length>1?'s':''}`;
 let h='',mois='';l.forEach(c=>{const m=c.d.slice(0,7);if(m!==mois){mois=m;h+=`<h3 class="vh">${M[+m.slice(5)-1]} ${m.slice(0,4)}</h3>`}h+=crow(c)});
-document.getElementById('ryear').innerHTML=l.length?`<div class="rows">${h}</div>`:`<p class="nonew">Aucun concert ni festival ${ou==='paris'?'à Paris ':ou==='fr'?'en France ':''}entre ces dates.</p>`;
+document.getElementById('ryear').innerHTML=l.length?`<div class="rows">${h}</div>`:`<p class="nonew">Aucun ${nom} ${ou==='paris'?'à Paris ':ou==='fr'?'en France ':''}entre ces dates.</p>`;
 document.querySelectorAll('#rsort button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===ou))};
-const garde=()=>{try{sessionStorage.setItem('mr-recherche',a+' '+b)}catch(x){}};
+const garde=()=>{try{sessionStorage.setItem('mr-recherche',a+' '+b+' '+genre)}catch(x){}};
 /* calendrier : un toucher pour le début, un deuxième pour la fin, puis OK (Seb 28/12) */
 let d0='',d1='',vu=auj.slice(0,7);
 const mois=d=>(+d.slice(0,4))*12+(+d.slice(5,7))-1;
@@ -1336,13 +1336,13 @@ h+=`<button type="button" data-d="${d}" class="${c}" aria-label="${i} ${M[m]} ${
 document.getElementById('caljours').innerHTML=h;
 document.getElementById('calinfo').textContent=!d0?'Touchez la date de début':!d1?'Début le '+jl(d0,1)+' : touchez la date de fin':d0===d1?'Le '+jl(d0,1):'Du '+jl(d0,d0.slice(0,4)!==d1.slice(0,4))+' au '+jl(d1,1);
 D.querySelector('.cok').disabled=!d1};
-F.addEventListener('click',()=>{[d0,d1]=a&&b>=auj?[a<auj?auj:a,b]:['',''];vu=(d0||auj).slice(0,7);cal();D.showModal();D.focus()});
+document.querySelectorAll('.calb').forEach(x=>x.addEventListener('click',()=>{F=x;[d0,d1]=a&&b>=auj?[a<auj?auj:a,b]:['',''];vu=(d0||auj).slice(0,7);cal();D.showModal();D.focus()}));
 D.addEventListener('click',e=>{if(e.target===D){const r=D.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)D.close();return}
 const t=e.target.closest('button');if(!t||t.disabled)return;
 if(t.dataset.d){const d=t.dataset.d;if(!d0||d1||d<d0){d0=d;d1=''}else d1=d;cal();const n=D.querySelector(`[data-d="${d}"]`);if(n&&e.detail===0)n.focus()}
 else if(t.dataset.m){const x=new Date(+vu.slice(0,4),+vu.slice(5,7)-1+ +t.dataset.m,1);vu=iso(x).slice(0,7);cal();if(t.disabled)D.focus()}
 else if(t.classList.contains('cann'))D.close();
-else if(t.classList.contains('cok')){a=d0;b=d1;ou='paris';voir=false;document.getElementById('rvnon').checked=false;document.getElementById('ryear').classList.remove('voirnon');S.hidden=false;rendu();garde();D.close();history.pushState({rech:1},'','#recherche');dispatchEvent(new PopStateEvent('popstate'))}});
+else if(t.classList.contains('cok')){a=d0;b=d1;genre=F.dataset.mode;S.dataset.mode=genre;ou=genre==='f'?'all':'paris';voir=false;document.getElementById('rvnon').checked=false;document.getElementById('ryear').classList.remove('voirnon');S.hidden=false;rendu();garde();D.close();history.pushState({rech:1},'','#recherche');dispatchEvent(new PopStateEvent('popstate'))}});
 D.addEventListener('close',()=>setTimeout(()=>{const f=document.activeElement;if(f===F)f.blur()}));
 /* glisser à gauche ou à droite change de mois (Seb 28/12) */
 {let T=null;D.addEventListener('touchstart',e=>{T=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
@@ -1352,10 +1352,10 @@ e.preventDefault();const sens=dx<0?1:-1,fl=D.querySelector(`[data-m="${sens}"]`)
 const g=document.getElementById('caljours');if(g.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)g.animate([{transform:`translateX(${sens*40}%)`,opacity:0},{transform:'none',opacity:1}],{duration:200,easing:'ease-out'})},{passive:false})}
 document.getElementById('rvnon').addEventListener('change',e=>{voir=e.target.checked;document.getElementById('ryear').classList.toggle('voirnon',voir);rendu()});
 document.getElementById('rsort').addEventListener('click',e=>{const x=e.target.closest('button');if(x){ou=x.dataset.s;rendu()}});
-S.querySelector('.rback').addEventListener('click',()=>{if(history.state&&history.state.rech)history.back();else document.getElementById('edito').scrollIntoView()});
+S.querySelector('.rback').addEventListener('click',()=>{if(history.state&&history.state.rech)history.back();else document.getElementById(genre==='f'?'festivals':'s12').scrollIntoView()});
 const avant=window.NONR;window.NONR=()=>{avant&&avant();rendu()};
 /* page rechargée : on retrouve la dernière recherche de la visite */
-try{const [x,y]=(sessionStorage.getItem('mr-recherche')||'').split(' ');if(x&&y&&y>=auj){a=x;b=y;S.hidden=false;rendu()}}catch(x){}
+try{const [x,y,g]=(sessionStorage.getItem('mr-recherche')||'').split(' ');if(x&&y&&g&&y>=auj){a=x;b=y;genre=g;S.dataset.mode=g;ou=g==='f'?'all':'paris';S.hidden=false;rendu()}}catch(x){}
 })();
 const rest=FAV.filter(b=>!AP[b]).sort((a,b)=>a.localeCompare(b));
 
@@ -1751,20 +1751,9 @@ main>nav.jump.jump{display:none!important}
 #recherche .row small.cwith{display:block}
 </style>
 <style id="duocss">
-/* Accueil (Seb 28/12) : plus de carte « À écouter » (celle du prochain concert des Bibiches reste) ; Nouveautés et Par dates côte à côte */
+/* Accueil (Seb 28/12) : plus de carte « À écouter » (celle du prochain concert des Bibiches reste) ; plus de boutons sous l'édito (la recherche par dates est dans Concerts et Festivals) */
 body .top:not(:has(.hnext)){display:none!important}
 @media(min-width:900px){body[data-pg="edito"] main:not(:has(.top .hnext))>.edito{grid-column:1/-1}}
-#duo{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin:14px 0 6px}
-body:not([data-pg="edito"]) #duo{display:none}
-body main #duo>#jnew,body main #duo>#chercher{box-sizing:border-box;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;width:100%;min-width:0;height:104px;margin:0;padding:10px 8px;border:0;border-radius:24px;color:#fff;font-family:var(--bf);font-weight:800;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-body main #duo>#jnew{background:linear-gradient(135deg,#8b5cf6,#db2777);box-shadow:0 8px 22px rgba(192,50,180,.35)}
-body main #duo>#chercher{background:linear-gradient(135deg,#0d9488,#2563eb);box-shadow:0 8px 22px rgba(30,110,220,.35)}
-body main #duo>.pg-off{display:none}
-body main #duo>#jnew[aria-pressed="true"]{outline:3px solid #fff}
-body main #duo>#jnew>strong{order:-1;align-self:center!important;display:flex;align-items:center;height:34px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.22);color:#fff;font-size:21px!important;line-height:1}
-body main #duo>#jnew>b,body main #duo>#chercher>span{align-self:center!important;color:#fff;font-size:20px!important;font-weight:800;line-height:1.1;white-space:nowrap}
-body main #duo>#jnew>span{display:none}
-body main #duo>#chercher svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 /* mêmes teintes que le bouton touché (Seb 28/12) : rose-violet pour les Nouveautés, bleu pour la recherche par dates */
 body #nwbar{background:linear-gradient(135deg,#8b5cf6,#db2777);color:#fff}
 body #nwbar button{background:#fff;color:#a21caf}
@@ -1806,13 +1795,12 @@ body .bh #cfe.cnt .ch:first-child::after{content:"·";margin:0 6px}
 <script id="pager">(()=>{
 /* navigation par onglets en bas (22/12, look Braise) : Accueil, Salles, Groupes, Festivals, Bibiches */
 const main=document.querySelector('main'),q=s=>document.querySelector(s);
-const ALL=[['edito',['#cd','#edito','.top','#jnew','.jump','#chercher','#sia']],['recherche',['#recherche']],['s10',['#s10'],'Les bars','n10'],['s12',['#s12']],['festivals',['#festivals']],['sperso',['#sperso'],'Programme'],['sfav',['#sfav'],'Wishlist','nfav']]
+const ALL=[['edito',['#cd','#edito','.top','#jnew','.jump','#sia']],['recherche',['#recherche']],['s10',['#s10'],'Les bars','n10'],['s12',['#s12']],['festivals',['#festivals']],['sperso',['#sperso'],'Programme'],['sfav',['#sfav'],'Wishlist','nfav']]
 .map(([id,s,t,n])=>{const els=s.map(q).filter(Boolean);return{id,t,n,els}}).filter(p=>p.els.length);
-const TABS=[['Accueil',['edito','recherche'],'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['Bars',['s10'],'<path d="M5 9h10v11H5zM15 11h2a2 2 0 012 2v2a2 2 0 01-2 2h-2M8.5 12v5M11.5 12v5M5 9a3 3 0 012-4.6 3.3 3.3 0 015.4 0A3 3 0 0115 9"/>'],['Concerts',['s12'],'<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['Festivals',['festivals'],'<path d="M5 21V4M5 4h14l-3.5 4.5L19 13H5"/>'],['Bibiches',['sperso','sfav'],'<path d="M4 8h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4zM14 8v10"/>']];
+const TABS=[['Accueil',['edito'],'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['Bars',['s10'],'<path d="M5 9h10v11H5zM15 11h2a2 2 0 012 2v2a2 2 0 01-2 2h-2M8.5 12v5M11.5 12v5M5 9a3 3 0 012-4.6 3.3 3.3 0 015.4 0A3 3 0 0115 9"/>'],['Concerts',['s12'],'<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['Festivals',['festivals'],'<path d="M5 21V4M5 4h14l-3.5 4.5L19 13H5"/>'],['Bibiches',['sperso','sfav'],'<path d="M4 8h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4zM14 8v10"/>']];
 /* accueil : compteurs, édito, coup de cœur, tuiles, anecdote et objet */
 const ed=q('#edito'),top=q('.top'),cd=q('#cd');if(cd&&top){main.prepend(cd,ed,top)}
 /* Nouveautés : grand bouton jaune juste au-dessus des cartes (Seb 25/12) */
-const jn=q('#jnew'),ch=q('#chercher');if(jn&&ch){const duo=document.createElement('div');duo.id='duo';ch.before(duo);duo.append(jn,ch)}
 const sub=document.createElement('div');sub.id='sub';
 const nwbar=document.createElement('div');nwbar.id='nwbar';nwbar.hidden=true;nwbar.innerHTML='<span>Nouveautés seulement</span><button type="button">Tout revoir</button>';
 main.prepend(sub,nwbar);
@@ -1824,8 +1812,9 @@ let cur=ALL[0];const last={};
 const nw=()=>document.body.classList.contains('nwmode');
 const pages=()=>ALL.filter(p=>!p.els[0].hidden&&!(p.id==='sperso'&&nw()));
 const byId=id=>ALL.find(p=>p.id===id);
-const tabOf=p=>TABS.findIndex(t=>t[1].includes(p.id));
-const paint=()=>{const L=pages(),ti=tabOf(cur);last[ti]=cur.id;
+const origine=()=>q('#recherche').dataset.mode==='f'?'festivals':'s12';
+const tabOf=p=>{const id=p.id==='recherche'?origine():p.id;return TABS.findIndex(t=>t[1].includes(id))};
+const paint=()=>{const L=pages(),ti=tabOf(cur);if(cur.id!=='recherche')last[ti]=cur.id;
 ALL.forEach(p=>p.els.forEach(e=>e.classList.toggle('pg-off',p!==cur)));
 document.body.dataset.pg=cur.id;
 [...bar.children].forEach((b,i)=>{b.hidden=!TABS[i][1].some(id=>L.some(p=>p.id===id));if(i===ti)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
@@ -1844,7 +1833,7 @@ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 if(tabOf(cur)===i&&cur.id!=='recherche'){scrollTo({top:0,behavior:'smooth'});return}
 show([i?last[i]:'edito',...TABS[i][1]].map(byId).find(p=>p&&L.includes(p)),true)});
 /* les résultats de la recherche ne sont pas dans la suite des pages (Seb 28/12) : on n'y va que par « OK » ; en glissant, on en revient à l'Accueil */
-const step=d=>{if(cur.id==='recherche')return d<0?ALL[0]:undefined;const L=pages().filter(p=>p.id!=='recherche');return L[L.indexOf(cur)+d]};
+const step=d=>{if(cur.id==='recherche')return d<0?byId(origine()):undefined;const L=pages().filter(p=>p.id!=='recherche');return L[L.indexOf(cur)+d]};
 const anim=(els,from,to,ms)=>Promise.all(els.map(e=>e.animate?e.animate([{transform:`translateX(${from}px)`},{transform:`translateX(${to}px)`}],{duration:ms,easing:'ease-out'}).finished.catch(()=>{}):0));
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 let busy=false;
