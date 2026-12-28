@@ -615,7 +615,7 @@ section.band#sfav{--bb:#050404}
 <a href="#festivals" style="--c:#a78bfa"><b>Festivals</b><strong id="nfe">–</strong><span>en Europe</span></a>
 <a href="#s10" id="jnew" style="--c:#f1e8d6" aria-pressed="false"><b>Nouveautés</b><strong id="nnew">–</strong><span>à voir</span></a>
 </nav>
-<button type="button" id="chercher" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5"/></svg>Rechercher par dates</button>
+<button type="button" id="chercher" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5"/></svg><span>Par dates</span></button>
 <dialog id="caldlg" aria-label="Choisir les dates" tabindex="-1">
 <div class="cnav"><button type="button" data-m="-1" aria-label="Mois précédent">&lsaquo;</button><h3 id="calmois" aria-live="polite"></h3><button type="button" data-m="1" aria-label="Mois suivant">&rsaquo;</button></div>
 <div class="cgrid cjs" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Me</span><span>Je</span><span>Ve</span><span>Sa</span><span>Di</span></div>
@@ -1539,13 +1539,13 @@ body:not([data-pg="edito"])>header{display:none}
 #jnew{grid-column:1/-1!important;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:8px}
 #jnew>*{align-self:baseline!important}
 #jnew>strong{order:0;font-size:20px!important}#jnew>b{font-size:15px!important}
-main>#jnew{display:flex;align-items:center;gap:10px;margin:12px 0;padding:16px 18px;border-radius:18px;background:#ffd23f;color:#17101a;text-decoration:none;box-shadow:0 6px 22px rgba(255,210,63,.28)}
-main>#jnew.pg-off{display:none}
-main>#jnew>b{font-size:21px!important;font-weight:800;color:inherit}
-main>#jnew>strong{font-size:17px!important;line-height:1;padding:5px 11px;border-radius:99px;background:#17101a;color:#ffd23f}
-main>#jnew>span{margin-left:auto;font-size:14px;font-weight:700}
-main>#jnew>span::after{content:' \2192'}
-main>#jnew[aria-pressed="true"]{outline:3px solid #fff}
+main #jnew{display:flex;align-items:center;gap:10px;margin:12px 0;padding:16px 18px;border-radius:18px;background:#ffd23f;color:#17101a;text-decoration:none;box-shadow:0 6px 22px rgba(255,210,63,.28)}
+main #jnew.pg-off{display:none}
+main #jnew>b{font-size:21px!important;font-weight:800;color:inherit}
+main #jnew>strong{font-size:17px!important;line-height:1;padding:5px 11px;border-radius:99px;background:#17101a;color:#ffd23f}
+main #jnew>span{margin-left:auto;font-size:14px;font-weight:700}
+main #jnew>span::after{content:' \2192'}
+main #jnew[aria-pressed="true"]{outline:3px solid #fff}
 /* sections */
 section{border-top:0}
 section.band{border-top:0!important;padding:14px 0 20px;min-height:0!important}
@@ -1710,6 +1710,22 @@ main>nav.jump.jump{display:none!important}
 #recherche .row small .flag{width:15px;height:10px;margin-right:5px;vertical-align:baseline}
 #recherche .row small.cwith{display:block}
 </style>
+<style id="duocss">
+/* Accueil (Seb 28/12) : plus de carte « À écouter » (celle du prochain concert des Bibiches reste) ; Nouveautés et Par dates côte à côte */
+body .top:not(:has(.hnext)){display:none!important}
+@media(min-width:900px){body[data-pg="edito"] main:not(:has(.top .hnext))>.edito{grid-column:1/-1}}
+#duo{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;margin:14px 0 6px}
+body:not([data-pg="edito"]) #duo{display:none}
+body main #duo>#jnew,body main #duo>#chercher{box-sizing:border-box;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;width:100%;min-width:0;height:104px;margin:0;padding:10px 8px;border:0;border-radius:24px;color:#fff;font-family:var(--bf);font-weight:800;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body main #duo>#jnew{background:linear-gradient(135deg,#8b5cf6,#db2777);box-shadow:0 8px 22px rgba(192,50,180,.35)}
+body main #duo>#chercher{background:linear-gradient(135deg,#0d9488,#2563eb);box-shadow:0 8px 22px rgba(30,110,220,.35)}
+body main #duo>.pg-off{display:none}
+body main #duo>#jnew[aria-pressed="true"]{outline:3px solid #fff}
+body main #duo>#jnew>strong{order:-1;align-self:center!important;display:flex;align-items:center;height:34px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.22);color:#fff;font-size:21px!important;line-height:1}
+body main #duo>#jnew>b,body main #duo>#chercher>span{align-self:center!important;color:#fff;font-size:20px!important;font-weight:800;line-height:1.1;white-space:nowrap}
+body main #duo>#jnew>span{display:none}
+body main #duo>#chercher svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+</style>
 <style id="statstxt">
 /* statistiques Bars / Concerts / Festivals : texte simple, sans bulles (Seb 26/12) */
 body .bh #c10.cnt,body .bh #c12.cnt,body .bh #cfe.cnt{display:block!important;line-height:1.6;color:var(--mute)}
@@ -1735,7 +1751,7 @@ const TABS=[['Accueil',['edito','recherche'],'<path d="M4 11l8-7 8 7v9h-5v-6H9v6
 /* accueil : compteurs, édito, coup de cœur, tuiles, anecdote et objet */
 const ed=q('#edito'),top=q('.top'),cd=q('#cd');if(cd&&top){main.prepend(cd,ed,top)}
 /* Nouveautés : grand bouton jaune juste au-dessus des cartes (Seb 25/12) */
-const jn=q('#jnew'),jp=q('.jump');if(jn&&jp)jp.before(jn);
+const jn=q('#jnew'),ch=q('#chercher');if(jn&&ch){const duo=document.createElement('div');duo.id='duo';ch.before(duo);duo.append(jn,ch)}
 const sub=document.createElement('div');sub.id='sub';
 const nwbar=document.createElement('div');nwbar.id='nwbar';nwbar.hidden=true;nwbar.innerHTML='<span>Nouveautés seulement</span><button type="button">Tout revoir</button>';
 main.prepend(sub,nwbar);
