@@ -664,7 +664,7 @@ section.band#sfav{--bb:#050404}
 <button data-s="all">Europe</button>
 <button data-s="nw" class="fnw" hidden>Nouveau</button>
 </div>
-<div class="copt"><div class="seg" id="cwho"><button type="button" data-w="all" aria-pressed="true">Tous</button><button type="button" data-w="mine">Mes groupes</button></div><div class="seg" id="ctri"><button type="button" data-t="date" aria-pressed="true">Par date</button><button type="button" data-t="salle">Par salle</button></div></div>
+<div class="copt"><div class="seg" id="cwho"><button type="button" data-w="all" aria-pressed="true">Tous</button><button type="button" data-w="mine">Mes groupes</button></div><label class="vnon"><input type="checkbox" id="cvnon" autocomplete="off">Pouces en bas</label></div>
 <p class="cnote" id="cnote" hidden>Hors de Paris, seuls vos groupes suivis sont relevés.</p>
 <div class="year clip open" id="year"></div>
 <button class="more" data-t="year">Voir toutes les dates</button>
@@ -679,7 +679,7 @@ section.band#sfav{--bb:#050404}
 <button data-s="date" aria-pressed="true">Europe</button>
 <button data-s="nw" class="fnw" hidden>Nouveau</button>
 </div>
-<div class="copt" id="ftop"><div class="seg"><button type="button" data-s="big" aria-pressed="true">Top 10</button><button type="button" data-s="date">Tous les festivals</button></div></div>
+<div class="copt" id="ftop"><div class="seg"><button type="button" data-s="big" aria-pressed="true">Top 10</button><button type="button" data-s="date">Tous les festivals</button></div><label class="vnon"><input type="checkbox" id="fvnon" autocomplete="off">Pouces en bas</label></div>
 <div class="fest clip open" id="fest"></div>
 <button class="more" data-t="fest">Voir tous les festivals</button>
 <button type="button" class="nonlink nonopen" hidden>Masqués : <span class="nonn"></span>, les revoir</button>
@@ -724,7 +724,7 @@ if(!on)return;
 try{F=JSON.parse(localStorage.getItem('mr-favoris'))||{}}catch(x){}
 const ok=x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&typeof x.n==='string';
 window.isNon=n=>!!F[nonk(n).k];
-const paint=()=>document.querySelectorAll('.fvb').forEach(b=>{b.setAttribute('aria-pressed',!!F[b.dataset.k]);if(b.classList.contains('nob')&&!b.closest('#favs')){const c=b.closest('article,.row');if(c&&!c.dataset.part)c.classList.toggle('nonh',!!F[b.dataset.k])}});
+const paint=()=>document.querySelectorAll('.fvb').forEach(b=>{b.setAttribute('aria-pressed',!!F[b.dataset.k]);if(b.classList.contains('nob')&&!b.closest('#favs')){const c=b.closest('article,.row');if(c&&!c.dataset.part)c.classList.toggle('nonh',!!F[b.dataset.k]&&!c.closest('.voirnon'))}});
 const nons=()=>Object.entries(F).filter(([k,x])=>k.startsWith('non_')&&x&&typeof x.n==='string'&&(!/ 20\d\d$/.test(x.n)||nonk(x.n).k===k)).sort((a,b)=>a[1].n.localeCompare(b[1].n,'fr'));
 let sig='';
 // Statistiques des Concerts (28/12) : nombre de pouces en haut et en bas, groupes et festivals.
@@ -754,7 +754,7 @@ let pending=0,seq=0;
 const load=async()=>{const s=seq;try{const r=await fetch(FAVDB+'/favoris.json',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json()||{};if(s!==seq||pending)return;F=j;ready=true;keep();msg('');show()}catch(x){msg('La liste partagée ne répond pas pour le moment.')}};
 const toast=window.bulle=(s,revoir,annuler)=>{let t=document.getElementById('favtoast');if(!t){t=document.createElement('div');t.id='favtoast';t.setAttribute('role','alert')}(document.querySelector('dialog[open]')||document.body).appendChild(t);t.textContent=s;t.classList.toggle('nonopen',!!revoir);t.setAttribute('role',revoir?'button':'alert');revoir?t.tabIndex=0:t.removeAttribute('tabindex');t.onclick=revoir?()=>{clearTimeout(t.h);t.remove()}:null;t.onkeydown=revoir?ev=>{if(ev.target===t&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();t.click()}}:null;if(annuler){const a=document.createElement('button');a.type='button';a.className='annul';a.textContent='Annuler';a.onclick=ev=>{ev.stopPropagation();clearTimeout(t.h);t.remove();annuler()};t.appendChild(a)}void t.offsetWidth;t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>{t.classList.remove('on');t.h=setTimeout(()=>t.remove(),600)},revoir?6000:4000)};
 // Pouce en bas (26/12) : la carte bascule et s’efface, avant d’être masquée. Toutes les cartes affichées du même nom partent ensemble.
-const sortie=k=>{const C=[...new Set([...document.querySelectorAll('.fvb.nob')].filter(x=>x.dataset.k===k&&!x.closest('#favs')).map(x=>x.closest('article,.row')))].filter(c=>c&&c.getClientRects().length);
+const sortie=k=>{const C=[...new Set([...document.querySelectorAll('.fvb.nob')].filter(x=>x.dataset.k===k&&!x.closest('#favs')).map(x=>x.closest('article,.row')))].filter(c=>c&&c.getClientRects().length&&!c.closest('.voirnon'));
 const doux=matchMedia('(prefers-reduced-motion:reduce)').matches,A=[],fin=ms=>new Promise(r=>setTimeout(r,ms));
 C.forEach(c=>{c.dataset.part=1;c.style.pointerEvents='none';c.querySelectorAll('.nob').forEach(x=>x.setAttribute('aria-pressed','true'))});
 const jouer=(f,o)=>C.forEach(c=>{if(c.animate)A.push(c.animate(f(c),{fill:'forwards',...o}))});
@@ -1219,11 +1219,12 @@ const CI={salle:'<path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.500 15.
 const cbt=(i,l,u,c)=>`<a target="_blank" rel="noopener" class="cbt${c?' '+c:''}" aria-label="${l}" title="${l}" href="${u}"><svg viewBox="0 0 24 24" aria-hidden="true">${CI[i]}</svg></a>`;window.CBT=cbt;
 const fcard=f=>{const x=dt(f[1]);const tbc=/confirmer/.test(f[2]);const MN=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];return `<article class="gig fgig${hasT(f[1],f[0])?' tk':''}" id="fe${f.n}"><div class="day"><b>${tbc?'–':x.getDate()}</b><span>${MN[x.getMonth()]}</span></div><div class="gh">${hasN(f[1],f[0])?NWB:''}${hasT(f[1],f[0])?TKB:''}<h3>${flag(f[4])}${esc(f[0])}</h3><div class="where">${/\d{4}/.test(f[2])?esc(f[2]):esc(f[2])} · ${esc(f[3])}, ${esc(f[4])} · ${f.k?f.k.toLocaleString('fr-FR')+' km':'< 100 km'}</div></div><p>${lu(f[7])}</p><div class="act">${f[9]?cbt('affiche','Affiche',f[9],'aff'):''}${cbt('infos','Infos',f[8])}${cbt('salle','Plan',maps(f))}${fvb(f[1],f[0],f[3]+', '+f[4],f[8])}</div></article>`};
 window.FEL=FE;
-let fs='big',fsN=false;
+let fs='big',fsN=false,fvn=false;
 const fnorm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ').trim();
-const frender=()=>{const q=fnorm((document.getElementById('fq')||{}).value||'');let l=FE.slice();if(q)l=l.filter(f=>fnorm(f[0]+' | '+f[7]).includes(q)).sort((a,b)=>a[1]<b[1]?-1:1);else if(fs==='km')l.sort((a,b)=>a.k-b.k);else{l.sort((a,b)=>a[1]<b[1]?-1:1);if(fs==='fav')l=l.filter(f=>f.fv);if(fs==='big')l=l.filter(f=>BIG.has(f[0]));if(fs==='small')l=l.filter(f=>!BIG.has(f[0]));if(fs==='fr')l=l.filter(f=>f[4]==='France');if(fs==='paris')l=l.filter(f=>f.kr<100)}if(fsN)l=l.filter(f=>hasN(f[1],f[0]));l=l.filter(f=>!(window.isNon&&isNon(f[0])));window.SLF=l;if(window.STFE)STFE();document.getElementById('fest').innerHTML=l.map(fcard).join('')||(q?'<p class="nonew">Aucun festival trouvé.</p>':fsN?NONE:'');document.querySelectorAll('#fsort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==='nw'?fsN:b.dataset.s===(fs==='big'?'date':fs)));document.querySelectorAll('#ftop button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.s==='big')===(fs==='big')));const ids=new Set(l.map(f=>String(f.n)));document.querySelectorAll('#dots .dot').forEach(g=>g.classList.toggle('dim',!ids.has(g.dataset.n)))};
+const frender=()=>{const q=fnorm((document.getElementById('fq')||{}).value||'');let l=FE.slice();if(q)l=l.filter(f=>fnorm(f[0]+' | '+f[7]).includes(q)).sort((a,b)=>a[1]<b[1]?-1:1);else if(fs==='km')l.sort((a,b)=>a.k-b.k);else{l.sort((a,b)=>a[1]<b[1]?-1:1);if(fs==='fav')l=l.filter(f=>f.fv);if(fs==='big')l=l.filter(f=>BIG.has(f[0]));if(fs==='small')l=l.filter(f=>!BIG.has(f[0]));if(fs==='fr')l=l.filter(f=>f[4]==='France');if(fs==='paris')l=l.filter(f=>f.kr<100)}if(fsN)l=l.filter(f=>hasN(f[1],f[0]));if(!fvn)l=l.filter(f=>!(window.isNon&&isNon(f[0])));window.SLF=l;if(window.STFE)STFE();document.getElementById('fest').innerHTML=l.map(fcard).join('')||(q?'<p class="nonew">Aucun festival trouvé.</p>':fsN?NONE:'');document.querySelectorAll('#fsort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==='nw'?fsN:b.dataset.s===(fs==='big'?'date':fs)));document.querySelectorAll('#ftop button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.s==='big')===(fs==='big')));const ids=new Set(l.map(f=>String(f.n)));document.querySelectorAll('#dots .dot').forEach(g=>g.classList.toggle('dim',!ids.has(g.dataset.n)))};
 document.getElementById('fsort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s==='nw')fsN=!fsN;else fs=b.dataset.s;frender()});
 document.getElementById('ftop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fs=b.dataset.s;frender()});
+document.getElementById('fvnon').addEventListener('change',e=>{fvn=e.target.checked;document.getElementById('fest').classList.toggle('voirnon',fvn);frender()});
 frender();
 window.NONR=()=>{render();frender();yrender()};
 {const b=document.getElementById('fbtn'),box=document.getElementById('fqbox'),i=document.getElementById('fq'),x=box.querySelector('.sclr');
@@ -1242,7 +1243,7 @@ const ANN={'Children of Bodom':'Concerts hommage à Alexi Laiho, par les membres
 const NOTE={};
 const seen=Object.keys(AP);seen.forEach(b=>AP[b].sort((x,y)=>x.d<y.d?-1:1));
 const first=b=>AP[b][0].d,near=b=>Math.min(...AP[b].map(a=>a.k));
-let cw='paris',cwho='all',ctri='date',cn=false,cq='',cband='';
+let cw='paris',cwho='all',cvn=false,cn=false,cq='',cband='';
 const wnorm=s=>String(s).normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
 /* styles des groupes, pour la recherche quand la ligne n'en donne pas (bars, tournées, festivals) */
 const STY={"Metallica":"metal, thrash metal","Pantera":"metal, groove metal","Korn":"metal, nu metal","Slipknot":"metal, nu metal","System of a Down":"metal, nu metal","Mastodon":"metal, métal progressif","Down":"metal","Evanescence":"metal","Apocalyptica":"metal, métal symphonique","Megadeth":"thrash metal, heavy metal","Anthrax":"thrash metal","Sepultura":"thrash metal, groove metal","Cavalera":"thrash metal","Machine Head":"groove metal","Limp Bizkit":"nu metal","Enhancer":"nu metal","Pleymo":"nu metal","Mass Hysteria":"nu metal","Iron Maiden":"heavy metal","Judas Priest":"heavy metal","Bruce Dickinson":"heavy metal","Battle Beast":"heavy metal, power metal","Volbeat":"heavy metal","Guns N' Roses":"hard rock","Airbourne":"hard rock","Slash":"hard rock","Alice Cooper":"hard rock","Scorpions":"hard rock","Europe":"hard rock","Mötley Crüe":"hard rock","The Pretty Reckless":"hard rock","The Warning":"hard rock","Sabaton":"power metal","Helloween":"power metal","Epica":"métal symphonique","Within Temptation":"métal symphonique","Children of Bodom":"métal symphonique, death mélodique","Amon Amarth":"death mélodique","Cannibal Corpse":"death metal","Deicide":"death metal","Gojira":"death metal, métal progressif","Cradle of Filth":"black métal","Meshuggah":"métal progressif","Ministry":"métal indus","Marilyn Manson":"métal indus","Igorrr":"métal indus","Bullet For My Valentine":"metalcore","Electric Callboy":"metalcore","Landmvrks":"metalcore","Body Count":"hardcore","Biohazard":"hardcore","Suicidal Tendencies":"hardcore","Turnstile":"hardcore","Rise of the Northstar":"hardcore","The Exploited":"hardcore, punk rock","Napalm Death":"grindcore","Clutch":"stoner","Fu Manchu":"stoner","Queens of the Stone Age":"stoner","Lost in Kiev":"post-rock","The Offspring":"punk rock","Blink-182":"punk rock, pop punk","Simple Plan":"punk rock, pop punk","Fall Out Boy":"punk rock, pop punk","Sex Pistols":"punk rock","Tagada Jones":"punk rock","Les Wampas":"punk rock","Ultra Vomit":"punk rock, métal parodique","Foo Fighters":"rock alternatif","Biffy Clyro":"rock alternatif","Twenty One Pilots":"rock alternatif","The Smashing Pumpkins":"rock alternatif, grunge","Weezer":"rock alternatif","Primus":"rock alternatif, rock fusion","The Killers":"rock alternatif, rock indé","Faith No More":"rock alternatif, rock fusion","Last Train":"rock alternatif","Eiffel":"rock alternatif, rock","No One Is Innocent":"rock alternatif","Lofofora":"rock alternatif","Mademoiselle K":"rock alternatif","Indochine":"rock alternatif, rock","Shaka Ponk":"rock alternatif, rock fusion","Royal Blood":"rock","The Molotovs":"rock","Lynyrd Skynyrd":"rock, southern rock","Yarol Poupaud":"rock","FFF":"rock, rock fusion","Magma":"rock progressif","Slift":"rock psychédélique","Babymetal":"métal japonais","Hanabie":"métal japonais, metalcore japonais"};
@@ -1266,7 +1267,7 @@ L.forEach(c=>{c.t=hasT(c.d,c.n);c.nw=c.eu?c.mine.some(b=>hasN(c.d,b)):hasN(c.d,c
 return L.filter(c=>c.d>=T0).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.n.localeCompare(b.n))})();
 const cwhere=(c,w)=>w==='paris'?!!c.paris&&!c.fe:w==='fr'?!!c.fr:true;
 const cfind=c=>cband?c.mine.includes(cband):!cq||c.h.includes(cq);
-const cok=(c,w,who)=>cwhere(c,w)&&(who==='mine'?c.mine.length>0:!c.bar)&&!(window.isNon&&isNon(c.n))&&(!cn||c.nw)&&cfind(c);
+const cok=(c,w,who)=>cwhere(c,w)&&(who==='mine'?c.mine.length>0:!c.bar)&&(cvn||!(window.isNon&&isNon(c.n)))&&(!cn||c.nw)&&cfind(c);
 /* mode Nouveautés : toute l'Europe, tous les concerts, nouveaux seulement ; la fonction rendue remet vos réglages */
 window.CNW=()=>{const o={cw,cwho,cn,cq,cband,v:wqi.value};const set=x=>{({cw,cwho,cn,cq,cband}=x);wqi.value=x.v;document.querySelector('#wqbox .sclr').hidden=!x.v;yrender()};
 if(CL.some(c=>c.nw))set({cw:'all',cwho:'all',cn:true,cq:'',cband:'',v:''});return()=>set(o)};
@@ -1276,19 +1277,17 @@ const dist=(c.eu||c.fe)&&!c.paris?' · '+(c.k?c.k.toLocaleString('fr-FR')+' km':
 const link=c.u||('https://www.google.com/search?q='+encodeURIComponent(first+' '+c.v+' billets '+c.d.slice(0,4)));
 return `<div class="row${c.t?' tk':''}"><span class="n">${x.getDate()}<i>${MO3[x.getMonth()]}${an}</i></span><div><b>${hlx(c.n)}</b><small>${c.nw?NWB:''}${c.t?TKB:''}${c.fe?'Festival · ':''}${place}${dist}</small>${c.fe?`<small class="cwith">Avec ${c.mine.map(b=>'<em class="fn">'+esc(b)+'</em>').join(', ')}</small>`:''}</div><span class="yb">${c.fe?'':icb(yt(first+' live'),first,c.n)}${!c.eu&&!c.fe?CBT('salle','Salle',vurl(c.v)):''}${c.fe||c.eu?CBT('infos','Infos',link):CBT('billet','Billets',link)}${fvb(c.d,c.n,c.v,c.fu)}</span></div>`};
 const yrender=()=>{const l=CL.filter(c=>cok(c,cw,cwho));const el=document.getElementById('year');let h='';if(window.SBOX&&document.getElementById('wq').value)SBOX(true);
-if(ctri==='salle'){const g={};l.forEach(c=>{const k=c.fe?c.n:c.v;(g[k]=g[k]||[]).push(c)});
-h=Object.keys(g).sort((a,b)=>a.localeCompare(b,'fr')).map(k=>`<h3 class="vh">${esc(k)}<span>${g[k].length}</span></h3>`+g[k].map(crow).join('')).join('')}
-else h=l.map(crow).join('');
+h=l.map(crow).join('');
 el.innerHTML=l.length?`<div class="rows">${h}</div>`:'';
-if(!l.length){const more=CL.filter(c=>!(window.isNon&&isNon(c.n))&&cfind(c)&&(!cn||c.nw)&&!c.bar).length;
+if(!l.length){const more=CL.filter(c=>(cvn||!(window.isNon&&isNon(c.n)))&&cfind(c)&&(!cn||c.nw)&&!c.bar).length;
 el.innerHTML=`<p class="nonew">${cn?'Aucune nouveauté avec ces filtres.':'Aucun concert avec ces filtres.'}</p>`+(more?`<button type="button" class="glbtn" id="wall">Voir ${more>1?'les '+more+' dates':'la date'} en Europe</button>`:'')}
 const nm=l.filter(c=>c.mine.length).length;document.getElementById('c12').innerHTML=`<span class="ch"><b>${l.length}</b> date${l.length>1?'s':''}</span>`+(cwho==='all'?`<span class="ch"><b>${nm}</b> avec vos groupes</span>`:'')+'<span class="ch pouces" hidden></span>';window.POUCES&&POUCES();
 document.getElementById('cnote').hidden=!(cwho==='all'&&cw!=='paris');
 document.querySelectorAll('#ysort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==='nw'?cn:b.dataset.s===cw));
-document.querySelectorAll('#cwho button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===cwho));
-document.querySelectorAll('#ctri button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===ctri))};
+document.querySelectorAll('#cwho button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===cwho));};
 document.getElementById('ysort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s==='nw')cn=!cn;else cw=b.dataset.s;yrender()});
-document.querySelector('#s12 .copt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w)cwho=b.dataset.w;else ctri=b.dataset.t;yrender()});
+document.querySelector('#s12 .copt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cwho=b.dataset.w;yrender()});
+document.getElementById('cvnon').addEventListener('change',e=>{cvn=e.target.checked;document.getElementById('year').classList.toggle('voirnon',cvn);yrender()});
 const wqi=document.getElementById('wq');
 document.querySelectorAll('.sbox').forEach(b=>{const i=b.querySelector('input'),x=b.querySelector('.sclr');i.addEventListener('input',()=>x.hidden=!i.value);x.addEventListener('click',()=>{i.value='';i.dispatchEvent(new Event('input'));i.focus()})});
 wqi.addEventListener('input',()=>{cq=wnorm(wqi.value);cband='';yrender()});
@@ -1672,6 +1671,9 @@ body:not([data-pg="edito"]) .pied{display:none}
 .seg{display:flex;flex:1 1 auto;padding:3px;gap:3px;border:1px solid var(--line);border-radius:30px}
 .seg button{flex:1 1 auto;min-height:36px;padding:0 9px;border:0;border-radius:30px;background:none;color:var(--mute);font:700 12.5px var(--bf);white-space:nowrap;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.vnon{display:flex;flex:0 0 auto;align-items:center;gap:7px;min-height:44px;padding:0 4px;color:var(--mute);font:700 12.5px var(--bf);white-space:nowrap;cursor:pointer}
+.vnon input{width:19px;height:19px;margin:0;accent-color:var(--acc);cursor:pointer}
+.voirnon :is(article,.row):has(.nob[aria-pressed=true]){opacity:.55}
 .cnote{margin:0 0 10px;font-size:13px;color:var(--mute)}
 #s12 .vh{grid-column:1/-1;margin:14px 0 2px;font-size:17px;display:flex;align-items:baseline;gap:8px}
 #s12 .vh:first-child{margin-top:0}
