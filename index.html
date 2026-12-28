@@ -626,6 +626,11 @@ section.band#sfav{--bb:#050404}
 <section class="band" id="recherche" style="--c:#ff8a1f" hidden>
 <button type="button" class="rback">&larr; Accueil</button>
 <div class="bh"><span class="kick">Résultats de la recherche</span><h2 id="rtitre"></h2><span id="rcnt" role="status"></span></div>
+<div class="filters" id="rsort">
+<button type="button" data-s="paris" aria-pressed="false">Paris</button>
+<button type="button" data-s="fr" aria-pressed="false">France</button>
+<button type="button" data-s="all" aria-pressed="true">Europe</button>
+</div>
 <div id="ryear"></div>
 </section>
 <section class="band" id="sperso" style="--c:#34d399" hidden>
@@ -1294,18 +1299,21 @@ const tete=a=>wnorm(names(a)[0]);
 const tous=()=>{
 const L=CL.filter(c=>!c.fe);
 W.forEach(g=>{if(!names(g.a).some(cf)&&!L.some(c=>c.d===g.d&&tete(c.n)===tete(g.a)))L.push({d:g.d,n:g.a,v:g.v,paris:1,bar:1,mine:[],u:g.u,fu:g.u,t:hasT(g.d,g.a),nw:hasN(g.d,g.a)})});
-FE.forEach(f=>L.push({d:f[1],d0:debut(f),d1:fin(f),n:f[0],dl:f[2],v:f[3]+', '+f[4],c:f[4],k:f.k,fe:1,mine:names(f[7]).map(cf).filter(Boolean),u:f[8],fu:f[8],t:hasT(f[1],f[0]),nw:hasN(f[1],f[0])}));
+FE.forEach(f=>L.push({d:f[1],d0:debut(f),d1:fin(f),n:f[0],dl:f[2],v:f[3]+', '+f[4],c:f[4],k:f.k,kr:f.kr,fe:1,mine:names(f[7]).map(cf).filter(Boolean),u:f[8],fu:f[8],t:hasT(f[1],f[0]),nw:hasN(f[1],f[0])}));
 return L};
-let a='',b='';
+let a='',b='',ou='all';
+/* mêmes lieux que sur la page Concerts (Seb 28/12) ; un festival compte pour Paris à moins de 100 km */
+const ici=c=>ou==='paris'?(c.fe?c.kr<100:!!c.paris):ou==='fr'?(c.fe?c.c==='France':!!(c.paris||c.fr)):true;
 const jl=(d,an)=>{const x=dt(d);return (x.getDate()===1?'1er':x.getDate())+' '+M[x.getMonth()]+(an?' '+x.getFullYear():'')};
 const rendu=()=>{if(!a)return;
-const l=tous().filter(c=>(c.d1||c.d)>=(a>auj?a:auj)&&(c.d0||c.d)<=b&&!(window.isNon&&isNon(c.n))).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.n.localeCompare(y.n));
+const l=tous().filter(c=>(c.d1||c.d)>=(a>auj?a:auj)&&(c.d0||c.d)<=b&&ici(c)&&!(window.isNon&&isNon(c.n))).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.n.localeCompare(y.n));
 const an=a.slice(0,4)!==b.slice(0,4);
 document.getElementById('rtitre').textContent=a===b?'Le '+jl(a,1):'Du '+(a.slice(0,7)===b.slice(0,7)?(+a.slice(8)===1?'1er':+a.slice(8)):jl(a,an))+' au '+jl(b,1);
 const nf=l.filter(c=>c.fe).length,nc=l.length-nf;
 document.getElementById('rcnt').innerHTML=`<b>${nc}</b> concert${nc>1?'s':''} · <b>${nf}</b> festival${nf>1?'s':''}`;
 let h='',mois='';l.forEach(c=>{const m=c.d.slice(0,7);if(m!==mois){mois=m;h+=`<h3 class="vh">${M[+m.slice(5)-1]} ${m.slice(0,4)}</h3>`}h+=crow(c)});
-document.getElementById('ryear').innerHTML=l.length?`<div class="rows">${h}</div>`:'<p class="nonew">Aucun concert ni festival entre ces dates.</p>'};
+document.getElementById('ryear').innerHTML=l.length?`<div class="rows">${h}</div>`:`<p class="nonew">Aucun concert ni festival ${ou==='paris'?'à Paris ':ou==='fr'?'en France ':''}entre ces dates.</p>`;
+document.querySelectorAll('#rsort button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===ou))};
 const garde=()=>{try{sessionStorage.setItem('mr-recherche',a+' '+b)}catch(x){}};
 /* calendrier : un toucher pour le début, un deuxième pour la fin, puis OK (Seb 28/12) */
 let d0='',d1='',vu=auj.slice(0,7);
@@ -1327,6 +1335,7 @@ else if(t.dataset.m){const x=new Date(+vu.slice(0,4),+vu.slice(5,7)-1+ +t.datase
 else if(t.classList.contains('cann'))D.close();
 else if(t.classList.contains('cok')){a=d0;b=d1;S.hidden=false;rendu();garde();D.close();history.pushState({rech:1},'','#recherche');dispatchEvent(new PopStateEvent('popstate'))}});
 D.addEventListener('close',()=>setTimeout(()=>{const f=document.activeElement;if(f===F)f.blur()}));
+document.getElementById('rsort').addEventListener('click',e=>{const x=e.target.closest('button');if(x){ou=x.dataset.s;rendu()}});
 S.querySelector('.rback').addEventListener('click',()=>{if(history.state&&history.state.rech)history.back();else document.getElementById('edito').scrollIntoView()});
 const avant=window.NONR;window.NONR=()=>{avant&&avant();rendu()};
 /* page rechargée : on retrouve la dernière recherche de la visite */
@@ -1652,11 +1661,11 @@ body:not([data-pg="edito"]) .pied{display:none}
 :is(#s12,#recherche) .row small.cwith{display:block}
 #s12 #wall{margin:0 0 8px}
 /* Paris / France / Europe : grand sélecteur (Seb 25/12) */
-main section#s12.band #ysort.filters,main section#festivals.band #fsort.filters,main section#s10.band #filters.filters{gap:4px;margin:0 0 10px;padding:5px;background:#24161b!important;border:1px solid var(--line);border-radius:30px;overflow:visible;top:calc(var(--sat) + 6px);box-shadow:0 8px 18px rgba(0,0,0,.45)!important}
-main section#s12.band #ysort.filters button[data-s]:not(.fnw),main section#festivals.band #fsort.filters button[data-s]:not(.fnw),main section#s10.band #filters.filters button[data-f]:not(.fnw){flex:1 1 0;min-width:0;min-height:48px;padding:0 4px;margin:0;border:0!important;border-radius:26px!important;background:transparent!important;color:var(--ink)!important;font-size:17px!important;font-weight:800!important;text-transform:none;letter-spacing:0;box-shadow:none!important}
-main section#s12.band #ysort.filters button[data-s]:not(.fnw)::after,main section#festivals.band #fsort.filters button[data-s]:not(.fnw)::after,main section#s10.band #filters.filters button[data-f]:not(.fnw)::after{display:none}
-main section#s12.band #ysort.filters button[data-s][aria-pressed=true]:not(.fnw),main section#festivals.band #fsort.filters button[data-s][aria-pressed=true]:not(.fnw),main section#s10.band #filters.filters button[data-f][aria-pressed=true]:not(.fnw){background:var(--acc)!important;color:var(--on)!important}
-main section#s12.band #ysort.filters .fnw:not([hidden]),main section#festivals.band #fsort.filters .fnw:not([hidden]),main section#s10.band #filters.filters .fnw:not([hidden]){flex:none;margin:0 2px 0 4px;min-height:36px}
+:is(main section#s12.band #ysort,main section#recherche.band #rsort).filters,main section#festivals.band #fsort.filters,main section#s10.band #filters.filters{gap:4px;margin:0 0 10px;padding:5px;background:#24161b!important;border:1px solid var(--line);border-radius:30px;overflow:visible;top:calc(var(--sat) + 6px);box-shadow:0 8px 18px rgba(0,0,0,.45)!important}
+:is(main section#s12.band #ysort,main section#recherche.band #rsort).filters button[data-s]:not(.fnw),main section#festivals.band #fsort.filters button[data-s]:not(.fnw),main section#s10.band #filters.filters button[data-f]:not(.fnw){flex:1 1 0;min-width:0;min-height:48px;padding:0 4px;margin:0;border:0!important;border-radius:26px!important;background:transparent!important;color:var(--ink)!important;font-size:17px!important;font-weight:800!important;text-transform:none;letter-spacing:0;box-shadow:none!important}
+:is(main section#s12.band #ysort,main section#recherche.band #rsort).filters button[data-s]:not(.fnw)::after,main section#festivals.band #fsort.filters button[data-s]:not(.fnw)::after,main section#s10.band #filters.filters button[data-f]:not(.fnw)::after{display:none}
+:is(main section#s12.band #ysort,main section#recherche.band #rsort).filters button[data-s][aria-pressed=true]:not(.fnw),main section#festivals.band #fsort.filters button[data-s][aria-pressed=true]:not(.fnw),main section#s10.band #filters.filters button[data-f][aria-pressed=true]:not(.fnw){background:var(--acc)!important;color:var(--on)!important}
+:is(main section#s12.band #ysort,main section#recherche.band #rsort).filters .fnw:not([hidden]),main section#festivals.band #fsort.filters .fnw:not([hidden]),main section#s10.band #filters.filters .fnw:not([hidden]){flex:none;margin:0 2px 0 4px;min-height:36px}
 #s12 .seg button[aria-pressed=true],#festivals .seg button[aria-pressed=true]{background:rgba(255,255,255,.16);color:var(--ink)}
 </style>
 <style id="cibstyle">
@@ -1736,6 +1745,7 @@ body #recherche .row .n{background:rgba(78,168,255,.2)}
 body #recherche .rback{border-color:rgba(120,185,255,.4);background:rgba(78,168,255,.14)}
 body.nwmode main section.band .filters .fnw[aria-pressed=true]{background:rgba(219,39,119,.22);border-color:#f062b0;color:#ff8cc8}
 body.nwmode main section.band .filters .fnw[aria-pressed=true]::before{background:#f062b0}
+body main section#recherche.band #rsort.filters{background:#14203a!important;border-color:rgba(120,185,255,.3)}
 body #caldlg{background:#14203a;border-color:rgba(120,185,255,.3)}
 body #caldlg .cjs{color:#9db8dd}
 body #caldlg #calinfo{color:#b7cdec}
