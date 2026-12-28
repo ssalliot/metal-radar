@@ -1725,6 +1725,23 @@ body main #duo>#jnew>strong{order:-1;align-self:center!important;display:flex;al
 body main #duo>#jnew>b,body main #duo>#chercher>span{align-self:center!important;color:#fff;font-size:20px!important;font-weight:800;line-height:1.1;white-space:nowrap}
 body main #duo>#jnew>span{display:none}
 body main #duo>#chercher svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* mêmes teintes que le bouton touché (Seb 28/12) : rose-violet pour les Nouveautés, bleu pour la recherche par dates */
+body #nwbar{background:linear-gradient(135deg,#8b5cf6,#db2777);color:#fff}
+body #nwbar button{background:#fff;color:#a21caf}
+body #caldlg,body #recherche,body[data-pg="recherche"] #tabs{--acc:#4ea8ff;--c:#4ea8ff!important;--on:#06142b}
+body[data-pg="recherche"]::before{background:radial-gradient(120% 60% at 80% 0%,#12408a 0%,#0d1a33 45%,#0b0f1a 100%)}
+html:has(body[data-pg="recherche"]),body[data-pg="recherche"]{background:#0b0f1a}
+body #recherche .row{background:rgba(78,168,255,.1)!important;border-color:rgba(120,185,255,.24)!important}
+body #recherche .row .n{background:rgba(78,168,255,.2)}
+body #recherche .rback{border-color:rgba(120,185,255,.4);background:rgba(78,168,255,.14)}
+body.nwmode main section.band .filters .fnw[aria-pressed=true]{background:rgba(219,39,119,.22);border-color:#f062b0;color:#ff8cc8}
+body.nwmode main section.band .filters .fnw[aria-pressed=true]::before{background:#f062b0}
+body #caldlg{background:#14203a;border-color:rgba(120,185,255,.3)}
+body #caldlg .cjs{color:#9db8dd}
+body #caldlg #calinfo{color:#b7cdec}
+body #caldlg #caljours button.in{background:rgba(78,168,255,.28)}
+body #caldlg #caljours button.de,body #caldlg #caljours button.a{background:#2563eb;color:#fff}
+body #caldlg .cact .cok{border:0;background:linear-gradient(135deg,#0d9488,#2563eb);color:#fff}
 </style>
 <style id="statstxt">
 /* statistiques Bars / Concerts / Festivals : texte simple, sans bulles (Seb 26/12) */
