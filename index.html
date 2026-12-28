@@ -646,6 +646,7 @@ section.band#sfav{--bb:#050404}
 <button data-f="we">Ce week-end</button>
 <button data-f="nw" class="fnw" hidden>Nouveau</button>
 </div>
+<div class="copt" style="justify-content:flex-end"><label class="vnon" title="Afficher les pouces en bas"><input type="checkbox" id="bvnon" autocomplete="off" aria-label="Afficher les pouces en bas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5h-9.3c-1 0-1.8.6-2.1 1.6l-1.9 6.7c-.4 1.4.6 2.7 2.1 2.7h5.4l-.9 4.1c-.3 1.3.6 2.4 1.9 2.1L17 13.5zM17 3.5h3.5v10H17z"/></svg></label></div>
 <div class="rows clip open" id="week"></div>
 <button class="more" data-t="week">Voir tous les concerts</button>
 <button type="button" class="nonlink nonopen" hidden>Masqués : <span class="nonn"></span>, les revoir</button>
@@ -1127,10 +1128,11 @@ const cbt=(i,l,u,c)=>`<a target="_blank" rel="noopener" class="cbt${c?' '+c:''}"
 const card=g=>{const x=dt(g.d);return `<div class="row${hasT(g.d,g.a)?' tk':''}"><span class="n">${x.getDate()}<i>${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][x.getMonth()]}</i></span><div><b>${hlx(g.a)}</b><small>${hasN(g.d,g.a)?NWB:''}${hasT(g.d,g.a)?TKB:''}${DAY[x.getDay()]} · ${esc(g.v)}${g.t?' · '+g.t:''}${g.p?' · '+esc(g.p):''}</small></div><span class="yb">${icb(yt(g.q),spa(g.a),g.a)}${cbt('infos','Infos',g.u)}${fvb(g.d,g.a,g.v,g.u)}</span></div>`};
 const WE=(()=>{const n=new Date();n.setHours(12,0,0,0);const d=n.getDay();const f=new Date(n);f.setDate(n.getDate()+(d===6?-1:d===0?-2:(5-d)));return [0,1,2].map(i=>{const x=new Date(f);x.setDate(f.getDate()+i);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')})})();
 const tests={big:()=>true,all:()=>true,we:g=>WE.includes(g.d),top:g=>g.s>=4,nw:g=>hasN(g.d,g.a),free:g=>g.p==='Gratuit'};
-let cur='all',curN=false;
+let cur='all',curN=false,bvn=false;
 const NONE='<p class="nonew">Aucune nouveauté avec ce filtre.</p>';
-const render=()=>{const wl=(cur==='big'?W.slice().sort((a,b)=>(b.fb?1:0)-(a.fb?1:0)||b.s-a.s||(a.d<b.d?-1:1)):W).filter(tests[cur]).filter(g=>!curN||tests.nw(g)).filter(g=>!(window.isNon&&isNon(g.a))).slice(0,cur==='big'?4:99);window.SLW=wl;if(window.ST10)ST10();document.getElementById('week').innerHTML=wl.map(card).join('')||(curN?NONE:'');document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==='nw'?curN:b.dataset.f===cur))};
+const render=()=>{const wl=(cur==='big'?W.slice().sort((a,b)=>(b.fb?1:0)-(a.fb?1:0)||b.s-a.s||(a.d<b.d?-1:1)):W).filter(tests[cur]).filter(g=>!curN||tests.nw(g)).filter(g=>bvn||!(window.isNon&&isNon(g.a))).slice(0,cur==='big'?4:99);window.SLW=wl;if(window.ST10)ST10();document.getElementById('week').innerHTML=wl.map(card).join('')||(curN?NONE:'');document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==='nw'?curN:b.dataset.f===cur))};
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f==='nw')curN=!curN;else cur=b.dataset.f;render()});
+document.getElementById('bvnon').addEventListener('change',e=>{bvn=e.target.checked;document.getElementById('week').classList.toggle('voirnon',bvn);render()});
 render();
 const hl=s=>names(s).map(n=>isF(n)?'<em class="fn">'+esc(n)+'</em>':esc(n)).join(' + ');
 const FE=[
