@@ -1907,6 +1907,11 @@ paint();fromHash();
 #nonlist .nonrow a.ic.pl svg{width:28px;height:28px}
 #nonlist .nonrow .nonback svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 #perso .cbt{position:relative}#perso .cbt em{position:absolute;top:2px;right:5px;font:800 11px var(--bf);color:var(--acc)}
+/* Nouveau (28/12) : bandeau « NEW » en biais dans le coin haut droit, aux couleurs du bouton Nouveautés de l'accueil */
+:is(#week,#year,#ryear) .row,#fest .gig{position:relative}
+:is(#week,#year,#ryear) .row .nwb,#fest .gig .gh .nwb{position:absolute;top:0;right:0;width:66px;height:66px;margin:0;padding:0;overflow:hidden;background:none;border-radius:0 21px 0 0;font-size:0;line-height:0;pointer-events:none}
+:is(#week,#year,#ryear) .row .nwb::after,#fest .gig .gh .nwb::after{content:"NEW";position:absolute;top:12px;right:-25px;width:96px;transform:rotate(45deg);background:linear-gradient(135deg,#8b5cf6,#db2777);color:#fff;font:800 11px/20px var(--bf);letter-spacing:.08em;text-align:center;box-shadow:0 2px 8px rgba(192,50,180,.45)}
+:is(#week,#year,#ryear) .row:has(.nwb) b,#fest .gig:has(.nwb) .gh h3{padding-right:34px}
 #nontri{margin:0 16px 10px;flex:none}#nontri[hidden]{display:none}
 #favtoast .annul{display:block;margin:10px auto 0;min-height:40px;padding:0 22px;border:0;border-radius:20px;background:#111;color:#ffd23f;font:800 15px var(--bf);cursor:pointer}
 .nonlink{display:block;margin:14px auto 0;background:none;border:0;color:var(--mut,var(--ink));text-decoration:underline;font:600 14px var(--bf);cursor:pointer}
