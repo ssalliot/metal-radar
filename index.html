@@ -709,7 +709,10 @@ window.isNon=n=>!!F[nonk(n).k];
 const paint=()=>document.querySelectorAll('.fvb').forEach(b=>{b.setAttribute('aria-pressed',!!F[b.dataset.k]);if(b.classList.contains('nob')&&!b.closest('#favs')){const c=b.closest('article,.row');if(c&&!c.dataset.part)c.classList.toggle('nonh',!!F[b.dataset.k])}});
 const nons=()=>Object.entries(F).filter(([k,x])=>k.startsWith('non_')&&x&&typeof x.n==='string'&&(!/ 20\d\d$/.test(x.n)||nonk(x.n).k===k)).sort((a,b)=>a[1].n.localeCompare(b[1].n,'fr'));
 let sig='';
-const nonsync=()=>{const L=nons(),s=L.map(x=>x[0]).join();
+// Statistiques des Concerts (28/12) : nombre de pouces en haut et en bas, groupes et festivals.
+const pouces=window.POUCES=()=>{const bas=nons().length,haut=Object.entries(F).filter(([k,x])=>k.startsWith('oui_')&&x&&typeof x.n==='string'&&(!/ 20\d\d$/.test(x.n)||nonk(x.n).k.slice(4)===k.slice(4))).length;
+document.querySelectorAll('.pouces').forEach(m=>{m.innerHTML=`<span aria-label="${haut} pouce${haut>1?'s':''} vers le haut">${OUI}<b>${haut}</b></span><span aria-label="${bas} pouce${bas>1?'s':''} vers le bas">${NON}<b>${bas}</b></span>`;m.hidden=false})};
+const nonsync=()=>{const L=nons(),s=L.map(x=>x[0]).join();pouces();
 document.querySelectorAll('.nonn').forEach(m=>{m.textContent=L.length;m.hidden=!L.length});document.querySelectorAll('.nonlink').forEach(b=>b.hidden=!L.length);
 const box=document.getElementById('nonlist');if(box)box.innerHTML=L.length?L.map(([k,x])=>{const fe=/ 20\d\d$/.test(x.n),st=fe?'festival':window.STYLEDE?STYLEDE(x.n):'';return `<div class="nonrow"><div class="nonnom"><b>${e(x.n)}</b>${st?`<small>${e(st)}</small>`:''}</div>${fe||typeof icb!=='function'?'':icb('https://www.youtube.com/results?search_query='+encodeURIComponent(x.n+' live'),x.n)}<button type="button" class="nonback" data-k="${e(k)}">Rétablir</button></div>`}).join(''):'<p class="nonew">Personne n’est masqué. Le pouce vers le bas, à côté de l’étoile, masque un groupe, ou un festival pour son édition en cours.</p>';
 if(s!==sig){sig=s;if(window.NONR)NONR()}};
@@ -1227,7 +1230,7 @@ else h=l.map(crow).join('');
 el.innerHTML=l.length?`<div class="rows">${h}</div>`:'';
 if(!l.length){const more=CL.filter(c=>!(window.isNon&&isNon(c.n))&&cfind(c)&&(!cn||c.nw)&&!c.bar).length;
 el.innerHTML=`<p class="nonew">${cn?'Aucune nouveauté avec ces filtres.':'Aucun concert avec ces filtres.'}</p>`+(more?`<button type="button" class="glbtn" id="wall">Voir ${more>1?'les '+more+' dates':'la date'} en Europe</button>`:'')}
-const nm=l.filter(c=>c.mine.length).length;document.getElementById('c12').innerHTML=`<span class="ch"><b>${l.length}</b> date${l.length>1?'s':''}</span>`+(cwho==='all'?`<span class="ch"><b>${nm}</b> avec vos groupes</span>`:'');
+const nm=l.filter(c=>c.mine.length).length;document.getElementById('c12').innerHTML=`<span class="ch"><b>${l.length}</b> date${l.length>1?'s':''}</span>`+(cwho==='all'?`<span class="ch"><b>${nm}</b> avec vos groupes</span>`:'')+'<span class="ch pouces" hidden></span>';window.POUCES&&POUCES();
 document.getElementById('cnote').hidden=!(cwho==='all'&&cw!=='paris');
 document.querySelectorAll('#ysort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==='nw'?cn:b.dataset.s===cw));
 document.querySelectorAll('#cwho button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===cwho));
@@ -1595,6 +1598,10 @@ body .bh #c10.cnt .ch b,body .bh #c12.cnt .ch b,body .bh #cfe.cnt .ch b{font-siz
 body .bh #c10 .ch:not(:last-child)::after{content:"·";margin:0 7px}
 /* à côté des boutons : une statistique par ligne */
 body .bh #c12.cnt .ch,body .bh #cfe.cnt .ch{display:block!important;white-space:normal!important;font-size:14px!important;line-height:1.45!important}
+body .bh #c12.cnt .ch.pouces:not([hidden]){display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:16px}
+body .bh #c12 .pouces[hidden]{display:none!important}
+body .bh #c12 .pouces>span{display:inline-flex;align-items:center;gap:5px}
+body .bh #c12 .pouces svg{width:15px;height:15px;fill:currentColor;stroke:none}
 </style>
 <script id="pager">(()=>{
 /* navigation par onglets en bas (22/12, look Braise) : Accueil, Salles, Groupes, Festivals, Bibiches */
