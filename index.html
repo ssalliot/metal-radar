@@ -785,7 +785,7 @@ const neuf=F[k];let fini;const sauve=new Promise(r=>fini=r);
 const autre=old?'':k.startsWith('non_')?'oui_'+k.slice(4):k.startsWith('oui_')?'non_'+k.slice(4):'',avant=F[autre];if(avant)delete F[autre];
 seq++;pending++;
 const a=!old&&k.startsWith('non_')?sortie(k):null;if(a)a.partie.then(()=>a.glisser(()=>{a.libre();show();a.rendre()}));else show();
-if(!old&&k.startsWith('non_'))dernierfe=/ 20\d\d$/.test(n),toast('«\u00a0'+n+'\u00a0» masqué. Touchez ici pour le revoir.',true,async()=>{
+if(!old&&k.startsWith('non_'))dernierfe=/ 20\d\d$/.test(n),toast('«\u00a0'+n+'\u00a0» masqué.',true,async()=>{
 if(!F[k])return;delete F[k];if(avant)F[autre]=avant;seq++;pending++;show();
 const url=c=>FAVDB+'/favoris/'+encodeURIComponent(c)+'.json';
 try{await sauve;const r=await fetch(url(k),{method:'DELETE'});if(!r.ok)throw 0;if(avant){const r2=await fetch(url(autre),{method:'PUT',body:JSON.stringify(avant)});if(!r2.ok)throw 0}keep()}
