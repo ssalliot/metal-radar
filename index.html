@@ -132,7 +132,7 @@ section.band.alt .row,section.band.alt .mapw{background:#2a2622}
 .cnt{order:3;font-size:14px;color:var(--mute)}
 .band .filters button[aria-pressed=true]{background:var(--c);color:#111;border-color:var(--c)}
 .band .month h3{color:var(--c)}
-:is(#s12,#recherche) .row .yb a.yt{background:var(--red)}
+:is(#s12,#recherche,#s10) .row .yb a.yt{background:var(--red)}
 .hid{display:none!important}
 .band .gig,.band .row,.watch>div{border-left:3px solid var(--c)}
 
@@ -364,14 +364,14 @@ footer p{max-width:80ch}
 .maptog{display:block;margin:4px auto 20px;min-height:44px;padding:0 22px;background:transparent;color:var(--ink);border:2px solid var(--c);font:700 15px Inter,sans-serif;cursor:pointer}.maptog:hover{background:var(--c);color:#111}#festivals .mapw[hidden]{display:none}
 #fest .fc{position:relative}#fest .fc .flogo{position:absolute;top:12px;right:12px;width:84px;height:56px;object-fit:contain;object-position:right top;filter:drop-shadow(0 0 1px rgba(255,255,255,.75)) drop-shadow(0 0 1px rgba(255,255,255,.75))}#fest .fc.lgo h3,#fest .fc.lgo .fd,#fest .fc.lgo .pl{padding-right:94px}
 .bmenu.pm{border-color:#f3efe6;min-width:180px}.bmenu.pm a.mi{display:flex;align-items:center;gap:12px;color:#fff}.bmenu.pm a svg{height:24px;width:auto;flex:0 0 auto}.bmenu.pm .br{display:flex;align-items:center;gap:6px;padding:4px 8px 4px 14px}.bmenu.pm .br span{flex:1;color:#fff;font-weight:700;font-size:15px;margin-right:8px}.bmenu.pm .br a.mx{padding:6px;display:inline-flex}.bmenu.pm a:hover{background:#2a2523}
-:is(#s12,#recherche) .rows{grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:4px}
-:is(#s12,#recherche) .row{grid-template-columns:30px minmax(0,1fr) auto;gap:10px;padding:5px 10px}
-:is(#s12,#recherche) .row .n{font-size:18px}
-:is(#s12,#recherche) .row b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-:is(#s12,#recherche) .row small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-:is(#s12,#recherche) .row .yb{display:flex;align-items:center;gap:4px;grid-column:3}
-:is(#s12,#recherche) .row .yb a{min-height:26px;padding:3px 8px;font-size:12px}
-:is(#s12,#recherche) .row .yb a.ic svg{height:22px}
+:is(#s12,#recherche,#s10) .rows{grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:4px}
+:is(#s12,#recherche,#s10) .row{grid-template-columns:30px minmax(0,1fr) auto;gap:10px;padding:5px 10px}
+:is(#s12,#recherche,#s10) .row .n{font-size:18px}
+:is(#s12,#recherche,#s10) .row b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+:is(#s12,#recherche,#s10) .row small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#s12,#recherche,#s10) .row .yb{display:flex;align-items:center;gap:4px;grid-column:3}
+:is(#s12,#recherche,#s10) .row .yb a{min-height:26px;padding:3px 8px;font-size:12px}
+:is(#s12,#recherche,#s10) .row .yb a.ic svg{height:22px}
 #s12 .month h3{margin:14px 0 6px}
 #sgr .watch{display:block;columns:2 480px;column-gap:6px}#sgr .watch>div{break-inside:avoid;margin:0 0 4px}
 #sgr .watch>div{padding:6px 10px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px;align-items:center}
@@ -381,11 +381,11 @@ footer p{max-width:80ch}
 #sgr .wc{font-size:12px;line-height:1.3;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:3px 7px;background:rgba(0,0,0,.25)}
 #sgr .wc i{font-style:normal;color:var(--c);font-weight:700}
 #sgr .wc:hover{border-color:var(--c)}
-@media(max-width:600px){#sgr .watch>div{grid-template-columns:1fr}#sgr .wcs,#sgr .watch>div>span:not(.wcs){grid-column:1}:is(#s12,#recherche) .row{grid-template-columns:26px minmax(0,1fr)}:is(#s12,#recherche) .row .yb{grid-column:2}}
-:is(#s12,#recherche) .row .n{display:flex;flex-direction:column;align-items:center;line-height:1}
-:is(#s12,#recherche) .row .n i{font:600 10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--c);margin-top:2px;font-style:normal}
-:is(#s12,#recherche) .row{grid-template-columns:38px minmax(0,1fr) auto}
-:is(#s12,#recherche) .rows{margin-top:6px}
+@media(max-width:600px){#sgr .watch>div{grid-template-columns:1fr}#sgr .wcs,#sgr .watch>div>span:not(.wcs){grid-column:1}:is(#s12,#recherche,#s10) .row{grid-template-columns:26px minmax(0,1fr)}:is(#s12,#recherche,#s10) .row .yb{grid-column:2}}
+:is(#s12,#recherche,#s10) .row .n{display:flex;flex-direction:column;align-items:center;line-height:1}
+:is(#s12,#recherche,#s10) .row .n i{font:600 10px Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--c);margin-top:2px;font-style:normal}
+:is(#s12,#recherche,#s10) .row{grid-template-columns:38px minmax(0,1fr) auto}
+:is(#s12,#recherche,#s10) .rows{margin-top:6px}
 .side li{grid-template-columns:52px minmax(0,1fr) auto;align-items:center;padding:8px 10px;gap:10px}
 .side li .tl{margin-top:0;gap:4px;align-items:center}
 .side li .tl a{min-height:30px;padding:0 10px}
@@ -448,7 +448,7 @@ footer p{max-width:80ch}
 @media(max-width:600px){.gact .glbtn{margin-left:0}}
 .nwb{display:inline-block;background:#f5e6c8;color:#111;font:800 12px/1 Inter,sans-serif;letter-spacing:.01em;padding:4px 7px;border-radius:3px;margin-right:6px;vertical-align:middle;white-space:nowrap}
 .tkb{display:inline-block;background:#2ecc71;color:#06130b;font:800 12px/1 Inter,sans-serif;letter-spacing:.01em;padding:4px 7px;border-radius:3px;margin-right:6px;vertical-align:middle;white-space:nowrap}
-:is(#s12,#recherche) .row.tk{box-shadow:inset 0 0 0 2px #2ecc71}
+:is(#s12,#recherche,#s10) .row.tk{box-shadow:inset 0 0 0 2px #2ecc71}
 .fc.tk{box-shadow:inset 0 0 0 2px #2ecc71}
 #sgr .wc.tk{border-color:#2ecc71}#sgr .wc .nwb{font-size:9px;padding:2px 4px;margin:0 0 0 6px}#sgr .wc .tkb{color:#06130b!important;opacity:1;font-size:9px;padding:2px 4px;margin-right:3px}
 .pc .tkb{align-self:flex-start;margin:2px 0}
@@ -650,7 +650,7 @@ section.band#sfav{--bb:#050404}
 <button data-f="we">Ce week-end</button>
 <button data-f="nw" class="fnw" hidden>Nouveau</button>
 </div>
-<div class="list clip open" id="week"></div>
+<div class="rows clip open" id="week"></div>
 <button class="more" data-t="week">Voir tous les concerts</button>
 <button type="button" class="nonlink nonopen" hidden>Masqués : <span class="nonn"></span>, les revoir</button>
 </section>
@@ -1128,7 +1128,7 @@ const hlx=s=>{let h=esc(s);names(s).filter(isF).forEach(n=>{h=h.replace(esc(n),'
 const CI={salle:'<path d="M12 21s-6.5-5.8-6.5-11.2a6.5 6.5 0 0 1 13 0C18.500 15.200 12 21 12 21z"/><circle cx="12" cy="9.800" r="2.300"/>',billet:'<path d="M3.500 7h17v3.200a1.800 1.800 0 0 0 0 3.600V17h-17v-3.200a1.800 1.800 0 0 0 0-3.600z"/><path d="M14.500 7.500v1.500m0 2.200v1.600m0 2.200v1.500"/>',infos:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.600v.1"/>',affiche:'<rect x="4.500" y="2.500" width="15" height="19" rx="1"/><path d="M7.500 6h9v3h-9z" fill="currentColor"/><path d="M7.500 12h9M9 15h6M10 18h4"/>'};
 // Boutons carrés des cartes Concerts et Festivals (28/12) : un pictogramme, même taille que l'étoile et les pouces.
 const cbt=(i,l,u,c)=>`<a target="_blank" rel="noopener" class="cbt${c?' '+c:''}" aria-label="${l}" title="${l}" href="${u}"><svg viewBox="0 0 24 24" aria-hidden="true">${CI[i]}</svg></a>`;window.CBT=cbt;
-const card=g=>{const x=dt(g.d);return `<article class="gig"><div class="day"><b>${x.getDate()}</b><span>${DAY[x.getDay()]} ${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][x.getMonth()]}</span>${vic(g.v)}</div><div class="gh"><span class="score${g.s>=4?' hi':''}">${g.s}/5 · ${lbl(g.s)}</span>${hasN(g.d,g.a)?NWB:''}${hasT(g.d,g.a)?TKB:''}<h3>${hlx(g.a)}</h3><div class="where">${esc(g.v)}${g.t?' · '+g.t:''}${g.p?' · '+esc(g.p):''}</div></div><p>${esc(g.x)}</p><div class="act">${icb(yt(g.q),spa(g.a),g.a)}${cbt('infos','Infos',g.u)}${fvb(g.d,g.a,g.v,g.u)}</div></article>`};
+const card=g=>{const x=dt(g.d);return `<div class="row${hasT(g.d,g.a)?' tk':''}"><span class="n">${x.getDate()}<i>${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][x.getMonth()]}</i></span><div><b>${hlx(g.a)}</b><small>${hasN(g.d,g.a)?NWB:''}${hasT(g.d,g.a)?TKB:''}${DAY[x.getDay()]} · ${esc(g.v)}${g.t?' · '+g.t:''}${g.p?' · '+esc(g.p):''}</small></div><span class="yb">${icb(yt(g.q),spa(g.a),g.a)}${cbt('infos','Infos',g.u)}${fvb(g.d,g.a,g.v,g.u)}</span></div>`};
 const WE=(()=>{const n=new Date();n.setHours(12,0,0,0);const d=n.getDay();const f=new Date(n);f.setDate(n.getDate()+(d===6?-1:d===0?-2:(5-d)));return [0,1,2].map(i=>{const x=new Date(f);x.setDate(f.getDate()+i);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')})})();
 const tests={big:()=>true,all:()=>true,we:g=>WE.includes(g.d),top:g=>g.s>=4,nw:g=>hasN(g.d,g.a),free:g=>g.p==='Gratuit'};
 let cur='all',curN=false;
@@ -1606,13 +1606,13 @@ section.band .gig,section.band .row,section.band .watch>div,section.band .fc,sec
 
 #perso,#favs{background:none}
 #perso .pc{border-radius:22px}
-.day,:is(#s12,#recherche) .row .n,#perso .row .n,#favs .row .n{font-family:var(--bf);font-weight:800;background:rgba(255,138,31,.14);border-radius:14px;padding:7px 2px;text-align:center;align-self:start}
+.day,:is(#s12,#recherche,#s10) .row .n,#perso .row .n,#favs .row .n{font-family:var(--bf);font-weight:800;background:rgba(255,138,31,.14);border-radius:14px;padding:7px 2px;text-align:center;align-self:start}
 .day b,.row .n{font-family:var(--bf);font-weight:800}
 .day span,.row .n i{color:var(--acc)!important}
-:is(#s12,#recherche) .row{grid-template-columns:44px minmax(0,1fr)!important;padding:11px 12px!important;align-items:start}
-:is(#s12,#recherche) .row .yb{grid-column:2!important}
-:is(#s12,#recherche) .row b{white-space:normal;font-size:15px}:is(#s12,#recherche) .row small{white-space:normal;font-size:12.5px}
-:is(#s12,#recherche) .rows{gap:8px}
+:is(#s12,#recherche,#s10) .row{grid-template-columns:44px minmax(0,1fr)!important;padding:11px 12px!important;align-items:start}
+:is(#s12,#recherche,#s10) .row .yb{grid-column:2!important}
+:is(#s12,#recherche,#s10) .row b{white-space:normal;font-size:15px}:is(#s12,#recherche,#s10) .row small{white-space:normal;font-size:12.5px}
+:is(#s12,#recherche,#s10) .rows{gap:8px}
 .month h3{color:var(--acc)!important;font-size:19px!important}
 .rows{gap:8px}
 .act a,.row a,.yb a,.tl a,.gsl{border-radius:30px}
@@ -1623,7 +1623,7 @@ section.band .gig,section.band .row,section.band .watch>div,section.band .fc,sec
 a.aff,#fest .gig .act a.aff,.pc .act a.det{background:rgba(255,255,255,.1)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
 .tkb,.row small .tkb{background:var(--acc)!important;color:var(--on)!important;border-radius:6px}
 .nwb{background:#f3ead2;border-radius:6px}
-:is(#s12,#recherche) .row.tk,.fc.tk,#fest .gig.tk{box-shadow:inset 0 0 0 2px var(--acc)}
+:is(#s12,#recherche,#s10) .row.tk,.fc.tk,#fest .gig.tk{box-shadow:inset 0 0 0 2px var(--acc)}
 #sgr .wc{border-radius:30px;padding:5px 10px}
 #sgr .wc.tk{border-color:var(--acc)}
 #sgr .watch>div{padding:10px 14px;margin-bottom:8px}
@@ -1679,8 +1679,8 @@ body:not([data-pg="edito"]) .pied{display:none}
 #s12 .vh{grid-column:1/-1;margin:14px 0 2px;font-size:17px;display:flex;align-items:baseline;gap:8px}
 #s12 .vh:first-child{margin-top:0}
 #s12 .vh span{font-size:12px;color:var(--mute);font-weight:600}
-:is(#s12,#recherche) .row small .flag{width:15px;height:10px;margin-right:5px;vertical-align:baseline}
-:is(#s12,#recherche) .row small.cwith{display:block}
+:is(#s12,#recherche,#s10) .row small .flag{width:15px;height:10px;margin-right:5px;vertical-align:baseline}
+:is(#s12,#recherche,#s10) .row small.cwith{display:block}
 #s12 #wall{margin:0 0 8px}
 /* Paris / France / Europe : grand sélecteur (Seb 25/12) */
 :is(main section#s12.band #ysort,main section#recherche.band #rsort).filters,main section#festivals.band #fsort.filters,main section#s10.band #filters.filters{gap:4px;margin:0 0 10px;padding:5px;background:#24161b!important;border:1px solid var(--line);border-radius:30px;overflow:visible;top:calc(var(--sat) + 6px);box-shadow:0 8px 18px rgba(0,0,0,.45)!important}
@@ -1894,16 +1894,16 @@ paint();fromHash();
 #nonbtn svg,#fnonbtn svg{fill:currentColor;stroke:none}
 .nonlink[hidden]{display:none!important}
 /* Concerts et festivals (28/12) : six boutons carrés identiques ; liens à gauche, étoile et pouces à droite */
-:is(#year,#ryear) .row .yb,#fest .gig .act,#week .gig .act{grid-column:1/-1!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:100%;min-width:0}
-:is(#year,#ryear) .row .yb .fvg,#fest .gig .act .fvg,#week .gig .act .fvg{display:contents}
-:is(#year,#ryear) .row .yb .fvg>.fvb:first-child,#fest .gig .act .fvg>.fvb:first-child,#week .gig .act .fvg>.fvb:first-child{margin-left:auto}
-:is(#year,#ryear) .row .yb a.cbt,:is(#year,#ryear) .row .yb a.ic.pl,#week .gig .act a.ic.pl,:is(#year,#ryear) .row .yb .fvb,#fest .gig .act a.cbt,#week .gig .act a.cbt,#fest .gig .act .fvb,#week .gig .act .fvb{box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;flex:0 1 46px!important;width:46px;min-width:0!important;height:46px;min-height:46px!important;margin-top:0;margin-bottom:0;padding:0!important;border:1px solid var(--line)!important;border-radius:12px!important;background:transparent!important}
-:is(#year,#ryear) .row .yb a.cbt,:is(#year,#ryear) .row .yb a.ic.pl,#week .gig .act a.ic.pl,#fest .gig .act a.cbt,#week .gig .act a.cbt{color:var(--ink)!important}
-:is(#year,#ryear) .row .yb .fvb[aria-pressed=true],#fest .gig .act .fvb[aria-pressed=true],#week .gig .act .fvb[aria-pressed=true]{border-color:currentColor!important}
-:is(#year,#ryear) .row .yb a.cbt svg,#fest .gig .act a.cbt svg,#week .gig .act a.cbt svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-:is(#year,#ryear) .row .yb a.ic.pl svg,#week .gig .act a.ic.pl svg{height:28px;width:28px}
-:is(#year,#ryear) .row .yb .fvb svg,#fest .gig .act .fvb svg,#week .gig .act .fvb svg{width:24px;height:24px}
-@media(max-width:360px){:is(#year,#ryear) .row .yb a.cbt,:is(#year,#ryear) .row .yb a.ic.pl,#week .gig .act a.ic.pl,:is(#year,#ryear) .row .yb .fvb,#fest .gig .act a.cbt,#week .gig .act a.cbt,#fest .gig .act .fvb,#week .gig .act .fvb{flex-basis:36px!important;width:36px}}
+:is(#year,#ryear,#week) .row .yb,#fest .gig .act,#week .gig .act{grid-column:1/-1!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:100%;min-width:0}
+:is(#year,#ryear,#week) .row .yb .fvg,#fest .gig .act .fvg,#week .gig .act .fvg{display:contents}
+:is(#year,#ryear,#week) .row .yb .fvg>.fvb:first-child,#fest .gig .act .fvg>.fvb:first-child,#week .gig .act .fvg>.fvb:first-child{margin-left:auto}
+:is(#year,#ryear,#week) .row .yb a.cbt,:is(#year,#ryear,#week) .row .yb a.ic.pl,#week .gig .act a.ic.pl,:is(#year,#ryear,#week) .row .yb .fvb,#fest .gig .act a.cbt,#week .gig .act a.cbt,#fest .gig .act .fvb,#week .gig .act .fvb{box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;flex:0 1 46px!important;width:46px;min-width:0!important;height:46px;min-height:46px!important;margin-top:0;margin-bottom:0;padding:0!important;border:1px solid var(--line)!important;border-radius:12px!important;background:transparent!important}
+:is(#year,#ryear,#week) .row .yb a.cbt,:is(#year,#ryear,#week) .row .yb a.ic.pl,#week .gig .act a.ic.pl,#fest .gig .act a.cbt,#week .gig .act a.cbt{color:var(--ink)!important}
+:is(#year,#ryear,#week) .row .yb .fvb[aria-pressed=true],#fest .gig .act .fvb[aria-pressed=true],#week .gig .act .fvb[aria-pressed=true]{border-color:currentColor!important}
+:is(#year,#ryear,#week) .row .yb a.cbt svg,#fest .gig .act a.cbt svg,#week .gig .act a.cbt svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:is(#year,#ryear,#week) .row .yb a.ic.pl svg,#week .gig .act a.ic.pl svg{height:28px;width:28px}
+:is(#year,#ryear,#week) .row .yb .fvb svg,#fest .gig .act .fvb svg,#week .gig .act .fvb svg{width:24px;height:24px}
+@media(max-width:360px){:is(#year,#ryear,#week) .row .yb a.cbt,:is(#year,#ryear,#week) .row .yb a.ic.pl,#week .gig .act a.ic.pl,:is(#year,#ryear,#week) .row .yb .fvb,#fest .gig .act a.cbt,#week .gig .act a.cbt,#fest .gig .act .fvb,#week .gig .act .fvb{flex-basis:36px!important;width:36px}}
 /* Liste des masqués (28/12) : play et « Rétablir » en boutons carrés identiques */
 #nonlist .nonrow a.ic.pl,#nonlist .nonrow .nonback{box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;flex:none!important;width:46px;height:46px;min-height:46px!important;margin:0;padding:0!important;border:1px solid var(--line)!important;border-radius:12px!important;background:transparent!important;color:var(--ink)!important;cursor:pointer}
 #nonlist .nonrow a.ic.pl svg{width:28px;height:28px}
