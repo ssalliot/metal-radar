@@ -615,11 +615,14 @@ section.band#sfav{--bb:#050404}
 <a href="#festivals" style="--c:#a78bfa"><b>Festivals</b><strong id="nfe">–</strong><span>en Europe</span></a>
 <a href="#s10" id="jnew" style="--c:#f1e8d6" aria-pressed="false"><b>Nouveautés</b><strong id="nnew">–</strong><span>à voir</span></a>
 </nav>
-<form id="chercher">
-<h2>Concerts et festivals entre deux dates</h2>
-<div class="rd"><label>Début<input type="date" id="rd0" required></label><label>Fin<input type="date" id="rd1" required></label></div>
-<button type="submit">Rechercher</button>
-</form>
+<button type="button" id="chercher" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5"/></svg>Rechercher par dates</button>
+<dialog id="caldlg" aria-label="Choisir les dates" tabindex="-1">
+<div class="cnav"><button type="button" data-m="-1" aria-label="Mois précédent">&lsaquo;</button><h3 id="calmois" aria-live="polite"></h3><button type="button" data-m="1" aria-label="Mois suivant">&rsaquo;</button></div>
+<div class="cgrid cjs" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Me</span><span>Je</span><span>Ve</span><span>Sa</span><span>Di</span></div>
+<div class="cgrid" id="caljours"></div>
+<p id="calinfo" role="status"></p>
+<div class="cact"><button type="button" class="cann">Annuler</button><button type="button" class="cok">OK</button></div>
+</dialog>
 <section class="band" id="recherche" style="--c:#ff8a1f" hidden>
 <button type="button" class="rback">&larr; Accueil</button>
 <div class="bh"><span class="kick">Résultats de la recherche</span><h2 id="rtitre"></h2><span id="rcnt" role="status"></span></div>
@@ -1279,7 +1282,7 @@ document.getElementById('year').addEventListener('click',e=>{if(e.target.closest
 yrender();
 /* Recherche entre deux dates, bornes comprises : grandes salles, petits bars, tournées des groupes suivis et festivals */
 (()=>{
-const F=document.getElementById('chercher'),I=document.getElementById('rd0'),J=document.getElementById('rd1'),S=document.getElementById('recherche');
+const F=document.getElementById('chercher'),D=document.getElementById('caldlg'),S=document.getElementById('recherche');
 const M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const auj=iso(new Date());
@@ -1304,13 +1307,30 @@ document.getElementById('rcnt').innerHTML=`<b>${nc}</b> concert${nc>1?'s':''} ·
 let h='',mois='';l.forEach(c=>{const m=c.d.slice(0,7);if(m!==mois){mois=m;h+=`<h3 class="vh">${M[+m.slice(5)-1]} ${m.slice(0,4)}</h3>`}h+=crow(c)});
 document.getElementById('ryear').innerHTML=l.length?`<div class="rows">${h}</div>`:'<p class="nonew">Aucun concert ni festival entre ces dates.</p>'};
 const garde=()=>{try{sessionStorage.setItem('mr-recherche',a+' '+b)}catch(x){}};
-const cherche=()=>{a=I.value;b=J.value;if(a>b){[a,b]=[b,a];I.value=a;J.value=b}S.hidden=false;rendu();garde()};
-F.addEventListener('submit',e=>{e.preventDefault();if(!I.value||!J.value)return;cherche();document.activeElement.blur();history.pushState({rech:1},'','#recherche');dispatchEvent(new PopStateEvent('popstate'))});
+/* calendrier : un toucher pour le début, un deuxième pour la fin, puis OK (Seb 28/12) */
+let d0='',d1='',vu=auj.slice(0,7);
+const mois=d=>(+d.slice(0,4))*12+(+d.slice(5,7))-1;
+const cal=()=>{const y=+vu.slice(0,4),m=+vu.slice(5,7)-1,vide=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+const der=[...Y.map(r=>r[0]),...FE.map(fin),...EU.map(e=>e[1])].sort().pop();
+document.getElementById('calmois').textContent=M[m]+' '+y;
+D.querySelector('[data-m="-1"]').disabled=mois(vu)<=mois(auj);D.querySelector('[data-m="1"]').disabled=mois(vu)>=mois(der);
+let h='<span></span>'.repeat(vide);for(let i=1;i<=n;i++){const d=vu+'-'+String(i).padStart(2,'0'),c=[d===d0?'de':'',d===d1?'a':'',d===d0&&!d1?'seul':'',d1&&d>d0&&d<d1?'in':''].join(' ').trim();
+h+=`<button type="button" data-d="${d}" class="${c}" aria-label="${i} ${M[m]} ${y}" aria-pressed="${d===d0||d===d1}"${d<auj?' disabled':''}>${i}</button>`}
+document.getElementById('caljours').innerHTML=h;
+document.getElementById('calinfo').textContent=!d0?'Touchez la date de début':!d1?'Début le '+jl(d0,1)+' : touchez la date de fin':d0===d1?'Le '+jl(d0,1):'Du '+jl(d0,d0.slice(0,4)!==d1.slice(0,4))+' au '+jl(d1,1);
+D.querySelector('.cok').disabled=!d1};
+F.addEventListener('click',()=>{[d0,d1]=a&&b>=auj?[a<auj?auj:a,b]:['',''];vu=(d0||auj).slice(0,7);cal();D.showModal();D.focus()});
+D.addEventListener('click',e=>{if(e.target===D){const r=D.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)D.close();return}
+const t=e.target.closest('button');if(!t||t.disabled)return;
+if(t.dataset.d){const d=t.dataset.d;if(!d0||d1||d<d0){d0=d;d1=''}else d1=d;cal();const n=D.querySelector(`[data-d="${d}"]`);if(n&&e.detail===0)n.focus()}
+else if(t.dataset.m){const x=new Date(+vu.slice(0,4),+vu.slice(5,7)-1+ +t.dataset.m,1);vu=iso(x).slice(0,7);cal();if(t.disabled)D.focus()}
+else if(t.classList.contains('cann'))D.close();
+else if(t.classList.contains('cok')){a=d0;b=d1;S.hidden=false;rendu();garde();D.close();history.pushState({rech:1},'','#recherche');dispatchEvent(new PopStateEvent('popstate'))}});
+D.addEventListener('close',()=>setTimeout(()=>{const f=document.activeElement;if(f===F)f.blur()}));
 S.querySelector('.rback').addEventListener('click',()=>{if(history.state&&history.state.rech)history.back();else document.getElementById('edito').scrollIntoView()});
 const avant=window.NONR;window.NONR=()=>{avant&&avant();rendu()};
-I.min=J.min=auj;I.value=auj;J.value=iso(new Date(Date.now()+30*864e5));
 /* page rechargée : on retrouve la dernière recherche de la visite */
-try{const [x,y]=(sessionStorage.getItem('mr-recherche')||'').split(' ');if(x&&y&&y>=auj){I.value=x;J.value=y;cherche()}}catch(x){}
+try{const [x,y]=(sessionStorage.getItem('mr-recherche')||'').split(' ');if(x&&y&&y>=auj){a=x;b=y;S.hidden=false;rendu()}}catch(x){}
 })();
 const rest=FAV.filter(b=>!AP[b]).sort((a,b)=>a.localeCompare(b));
 
@@ -1659,13 +1679,29 @@ main section#s12.band #ysort.filters .fnw:not([hidden]),main section#festivals.b
 <style id="rechcss">
 /* recherche entre deux dates (Seb 28/12) : remplace les cartes de statistiques de l'accueil */
 main>nav.jump.jump{display:none!important}
-#chercher{margin:0 0 4px;padding:16px;background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:24px}
-#chercher h2{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--acc);margin:0 0 10px}
-#chercher .rd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-#chercher label{display:block;font-size:12px;font-weight:700;color:var(--mute)}
-#chercher input{display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:14px;background:#1a0f13;color:var(--ink);font-family:var(--bf);font-weight:700;color-scheme:dark;-webkit-appearance:none;appearance:none}
-#chercher input::-webkit-date-and-time-value{text-align:left;margin:0}
-#chercher>button{width:100%;margin-top:10px;min-height:48px;border:0;border-radius:30px;background:var(--acc);color:var(--on);font-weight:800;font-size:16px;cursor:pointer}
+#chercher{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 4px;min-height:58px;padding:0 18px;border:0;border-radius:18px;background:var(--acc);color:var(--on);font-family:var(--bf);font-weight:800;font-size:18px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#chercher svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#caldlg{width:min(380px,calc(100% - 24px));box-sizing:border-box;padding:16px;border:1px solid var(--line);border-radius:24px;background:#221c22;color:var(--ink);font-family:var(--bf)}
+#caldlg::backdrop{background:rgba(0,0,0,.7)}
+#caldlg,#caldlg:focus{outline:none}
+#caldlg button{font-family:var(--bf);cursor:pointer;-webkit-tap-highlight-color:transparent;color:var(--ink)}
+#caldlg button:disabled{opacity:.28;cursor:default}
+#caldlg .cnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#caldlg h3{margin:0;font-size:19px;text-transform:capitalize}
+#caldlg .cnav button{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:none;font-size:26px;line-height:1}
+#caldlg .cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;text-align:center}
+#caldlg .cjs{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:4px}
+#caldlg #caljours{min-height:274px;align-content:start}
+#caldlg #caljours button{height:42px;padding:0;border:0;border-radius:0;background:none;font-size:16px;font-weight:700}
+#caldlg #caljours button.in{background:rgba(255,138,31,.24)}
+#caldlg #caljours button.de,#caldlg #caljours button.a{background:var(--acc);color:var(--on)}
+#caldlg #caljours button.de{border-radius:14px 0 0 14px}
+#caldlg #caljours button.a{border-radius:0 14px 14px 0}
+#caldlg #caljours button.de.a,#caldlg #caljours button.de.seul{border-radius:14px}
+#caldlg #calinfo{margin:8px 0 12px;text-align:center;font-size:14px;color:var(--mute);min-height:22px}
+#caldlg .cact{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#caldlg .cact button{min-height:48px;border:1px solid var(--line);border-radius:30px;background:none;font-weight:800;font-size:16px}
+#caldlg .cact .cok{border-color:var(--acc);background:var(--acc);color:var(--on)}
 #recherche .rback{min-height:40px;margin:0 0 10px;padding:0 16px;border:1px solid var(--line);border-radius:30px;background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
 #recherche #rcnt{display:block;color:var(--mute);font-size:15px;margin-top:4px}
 #recherche #rcnt b{color:var(--acc)}
