@@ -6,6 +6,7 @@
 name: Nouveautés Metal Radar (WhatsApp)
 on:
   push:
+    branches: [main] # jamais sur une branche de travail : un envoi « test » partait dans le groupe
     paths: ['mail/envoi.json']
   workflow_dispatch:
     inputs:
