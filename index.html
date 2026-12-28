@@ -1809,7 +1809,8 @@ sub.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(by
 bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,L=pages();
 if(tabOf(cur)===i&&cur.id!=='recherche'){scrollTo({top:0,behavior:'smooth'});return}
 show([i?last[i]:'edito',...TABS[i][1]].map(byId).find(p=>p&&L.includes(p)),true)});
-const step=d=>{const L=pages();return L[L.indexOf(cur)+d]};
+/* les résultats de la recherche ne sont pas dans la suite des pages (Seb 28/12) : on n'y va que par « OK » ; en glissant, on en revient à l'Accueil */
+const step=d=>{if(cur.id==='recherche')return d<0?ALL[0]:undefined;const L=pages().filter(p=>p.id!=='recherche');return L[L.indexOf(cur)+d]};
 const anim=(els,from,to,ms)=>Promise.all(els.map(e=>e.animate?e.animate([{transform:`translateX(${from}px)`},{transform:`translateX(${to}px)`}],{duration:ms,easing:'ease-out'}).finished.catch(()=>{}):0));
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 let busy=false;
