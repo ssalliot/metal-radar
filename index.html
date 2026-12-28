@@ -620,7 +620,7 @@ section.band#sfav{--bb:#050404}
 <div class="cact"><button type="button" class="cann">Annuler</button><button type="button" class="cok">OK</button></div>
 </dialog>
 <section class="band" id="recherche" style="--c:#ff8a1f" hidden>
-<button type="button" class="rback" aria-label="Retour à l’accueil" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button>
+<div class="rtop"><button type="button" class="rback" aria-label="Retour à l’accueil" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><label class="vnon" title="Afficher les pouces en bas"><input type="checkbox" id="rvnon" role="switch" autocomplete="off" aria-label="Afficher les pouces en bas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5h-9.3c-1 0-1.8.6-2.1 1.6l-1.9 6.7c-.4 1.4.6 2.7 2.1 2.7h5.4l-.9 4.1c-.3 1.3.6 2.4 1.9 2.1L17 13.5zM17 3.5h3.5v10H17z"/></svg></label></div>
 <div class="bh"><span class="kick">Résultats de la recherche</span><h2 id="rtitre"></h2><span id="rcnt" role="status"></span></div>
 <div class="filters" id="rsort">
 <button type="button" data-s="paris" aria-pressed="true">Paris</button>
@@ -1310,12 +1310,12 @@ const L=CL.filter(c=>!c.fe);
 W.forEach(g=>{if(!names(g.a).some(cf)&&!L.some(c=>c.d===g.d&&tete(c.n)===tete(g.a)))L.push({d:g.d,n:g.a,v:g.v,paris:1,bar:1,mine:[],u:g.u,fu:g.u,t:hasT(g.d,g.a),nw:hasN(g.d,g.a)})});
 FE.forEach(f=>L.push({d:f[1],d0:debut(f),d1:fin(f),n:f[0],dl:f[2],v:f[3]+', '+f[4],c:f[4],k:f.k,kr:f.kr,fe:1,mine:names(f[7]).map(cf).filter(Boolean),u:f[8],fu:f[8],t:hasT(f[1],f[0]),nw:hasN(f[1],f[0])}));
 return L};
-let a='',b='',ou='paris';
+let a='',b='',ou='paris',voir=false;
 /* mêmes lieux que sur la page Concerts (Seb 28/12) ; un festival compte pour Paris à moins de 100 km */
 const ici=c=>ou==='paris'?(c.fe?c.kr<100:!!c.paris):ou==='fr'?(c.fe?c.c==='France':!!(c.paris||c.fr)):true;
 const jl=(d,an)=>{const x=dt(d);return (x.getDate()===1?'1er':x.getDate())+' '+M[x.getMonth()]+(an?' '+x.getFullYear():'')};
 const rendu=()=>{if(!a)return;
-const l=tous().filter(c=>(c.d1||c.d)>=(a>auj?a:auj)&&(c.d0||c.d)<=b&&ici(c)&&!(window.isNon&&isNon(c.n))).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.n.localeCompare(y.n));
+const l=tous().filter(c=>(c.d1||c.d)>=(a>auj?a:auj)&&(c.d0||c.d)<=b&&ici(c)&&(voir||!(window.isNon&&isNon(c.n)))).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.n.localeCompare(y.n));
 const an=a.slice(0,4)!==b.slice(0,4);
 document.getElementById('rtitre').textContent=a===b?'Le '+jl(a,1):'Du '+(a.slice(0,7)===b.slice(0,7)?(+a.slice(8)===1?'1er':+a.slice(8)):jl(a,an))+' au '+jl(b,1);
 const nf=l.filter(c=>c.fe).length,nc=l.length-nf;
@@ -1342,7 +1342,7 @@ const t=e.target.closest('button');if(!t||t.disabled)return;
 if(t.dataset.d){const d=t.dataset.d;if(!d0||d1||d<d0){d0=d;d1=''}else d1=d;cal();const n=D.querySelector(`[data-d="${d}"]`);if(n&&e.detail===0)n.focus()}
 else if(t.dataset.m){const x=new Date(+vu.slice(0,4),+vu.slice(5,7)-1+ +t.dataset.m,1);vu=iso(x).slice(0,7);cal();if(t.disabled)D.focus()}
 else if(t.classList.contains('cann'))D.close();
-else if(t.classList.contains('cok')){a=d0;b=d1;ou='paris';S.hidden=false;rendu();garde();D.close();history.pushState({rech:1},'','#recherche');dispatchEvent(new PopStateEvent('popstate'))}});
+else if(t.classList.contains('cok')){a=d0;b=d1;ou='paris';voir=false;document.getElementById('rvnon').checked=false;document.getElementById('ryear').classList.remove('voirnon');S.hidden=false;rendu();garde();D.close();history.pushState({rech:1},'','#recherche');dispatchEvent(new PopStateEvent('popstate'))}});
 D.addEventListener('close',()=>setTimeout(()=>{const f=document.activeElement;if(f===F)f.blur()}));
 /* glisser à gauche ou à droite change de mois (Seb 28/12) */
 {let T=null;D.addEventListener('touchstart',e=>{T=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
@@ -1350,6 +1350,7 @@ D.addEventListener('touchcancel',()=>T=null);
 D.addEventListener('touchend',e=>{if(!T)return;const t=e.changedTouches[0],dx=t.clientX-T.x,dy=t.clientY-T.y;T=null;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.3)return;
 e.preventDefault();const sens=dx<0?1:-1,fl=D.querySelector(`[data-m="${sens}"]`);if(fl.disabled)return;fl.click();
 const g=document.getElementById('caljours');if(g.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)g.animate([{transform:`translateX(${sens*40}%)`,opacity:0},{transform:'none',opacity:1}],{duration:200,easing:'ease-out'})},{passive:false})}
+document.getElementById('rvnon').addEventListener('change',e=>{voir=e.target.checked;document.getElementById('ryear').classList.toggle('voirnon',voir);rendu()});
 document.getElementById('rsort').addEventListener('click',e=>{const x=e.target.closest('button');if(x){ou=x.dataset.s;rendu()}});
 S.querySelector('.rback').addEventListener('click',()=>{if(history.state&&history.state.rech)history.back();else document.getElementById('edito').scrollIntoView()});
 const avant=window.NONR;window.NONR=()=>{avant&&avant();rendu()};
@@ -1681,6 +1682,8 @@ main section#s10.band #filters.filters{display:none!important}
 .vnon input[role=switch]::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.35);transition:transform .25s}
 .vnon input[role=switch]:checked{background:#34c759}
 .vnon input[role=switch]:checked::after{transform:translateX(20px)}
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+body #recherche .rtop .rback{margin:0}
 .cnote{margin:0 0 10px;font-size:13px;color:var(--mute)}
 #s12 .vh{grid-column:1/-1;margin:14px 0 2px;font-size:17px;display:flex;align-items:baseline;gap:8px}
 #s12 .vh:first-child{margin-top:0}
