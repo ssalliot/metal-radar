@@ -1919,6 +1919,10 @@ body main section#recherche.band[data-mode=b] #rsort :is(button[data-s=fr],butto
 body main section#recherche.band[data-mode=b] #rsort button[data-s=paris]{flex:0 0 76px!important}
 body main section#recherche.band[data-mode=b] #rsort .sws{margin-left:auto}
 #s12 .cbar .cnote{flex:1;min-width:0;margin:0 0 0 16px;line-height:1.45}#s12 .cbar:has(.cnote) #c12{flex:none}
+/* cartes de la même taille sur Bars, Concerts et Festivals (Seb 29/12) : bloc texte de hauteur fixe, deux lignes au plus par élément */
+body main :is(#week,#year,#ryear,#fest) .row>div{height:94px;overflow:hidden}
+body main :is(#week,#year,#ryear,#fest) .row>div>:is(b,small){display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.25}
+body main :is(#week,#year,#ryear) .row>div>small.cwith,body main :is(#year,#ryear) .row>div:has(>.cwith)>b,body main #fest .row>div>b{-webkit-line-clamp:1}
 /* titres et filtres à la même hauteur sur Bars, Concerts et Festivals (Seb 29/12) */
 body main :is(#s10,#s12,#festivals) .bh .cbar{min-height:64px}
 body main :is(#s10,#s12,#festivals) .rows{margin-top:0!important}
