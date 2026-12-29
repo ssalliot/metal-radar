@@ -611,6 +611,7 @@ section.band#sfav{--bb:#050404}
 <a href="#festivals" style="--c:#a78bfa"><b>Festivals</b><strong id="nfe">–</strong><span>en Europe</span></a>
 <a href="#s10" id="jnew" style="--c:#f1e8d6" aria-pressed="false"><b>Nouveautés</b><strong id="nnew">–</strong><span>à voir</span></a>
 </nav>
+<dialog id="salledlg" aria-label="Choisir une salle" tabindex="-1"><h3>Les salles</h3><div id="sallel"></div><button type="button" class="cann">Fermer</button></dialog>
 <dialog id="caldlg" aria-label="Choisir les dates" tabindex="-1">
 <div class="cnav"><button type="button" data-m="-1" aria-label="Mois précédent">&lsaquo;</button><h3 id="calmois" aria-live="polite"></h3><button type="button" data-m="1" aria-label="Mois suivant">&rsaquo;</button></div>
 <div class="cgrid cjs" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Me</span><span>Je</span><span>Ve</span><span>Sa</span><span>Di</span></div>
@@ -640,7 +641,9 @@ section.band#sfav{--bb:#050404}
 <div class="rows" id="favs"></div>
 </section>
 <section class="band" id="s10" style="--c:#e3261b">
-<div class="bh"><span class="kick">À côté de chez vous</span><h2>Les bars de proximité</h2><div class="cbar"><span class="cnt" id="c10"></span></div></div>
+<div class="bh"><span class="kick">À côté de chez vous</span><h2>Les bars de proximité</h2><div class="cbar"><span class="cnt" id="c10"></span><button type="button" class="cib" id="bsbtn" aria-label="Rechercher un groupe, une salle ou un style" title="Rechercher" aria-expanded="false" aria-controls="bqbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="cib calb" data-mode="b" aria-label="Chercher dans les bars par dates" title="Par dates" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5"/></svg></button><button type="button" class="cib" id="bsalle" aria-label="Choisir une salle" title="Par salle" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></button></div></div>
+<div class="sbox" id="bqbox" hidden><input type="search" id="bq" placeholder="Groupe, salle ou style…" aria-label="Chercher un groupe ou une salle" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<button type="button" id="bchoix" hidden></button>
 <div class="filters" id="filters">
 <button data-f="all" aria-pressed="true" aria-label="Paris" title="Paris"><svg class="carte" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4l1 10c1 7 4 12 8 16h-6c-1-7-9-7-10 0H5c4-4 7-9 8-16zM16 1v3M12 15h8M10 22h12"/></g></svg></button>
 <button data-f="nw" class="fnw" hidden>Nouveau</button>
@@ -1126,12 +1129,22 @@ const cbt=(i,l,u,c)=>`<a target="_blank" rel="noopener" class="cbt${c?' '+c:''}"
 const card=g=>{const x=dt(g.d);return `<div class="row${hasT(g.d,g.a)?' tk':''}"><span class="n">${x.getDate()}<i>${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][x.getMonth()]}</i></span><div><b>${hlx(g.a)}</b><small>${hasT(g.d,g.a)?TKB:''}${DAY[x.getDay()]} · ${esc(g.v)}${g.t?' · '+g.t:''}${g.p?' · '+esc(g.p):''}</small></div><span class="yb">${icb(yt(g.q),spa(g.a),g.a)}${cbt('infos','Infos',g.u)}${fvb(g.d,g.a,g.v,g.u)}</span></div>`};
 const WE=(()=>{const n=new Date();n.setHours(12,0,0,0);const d=n.getDay();const f=new Date(n);f.setDate(n.getDate()+(d===6?-1:d===0?-2:(5-d)));return [0,1,2].map(i=>{const x=new Date(f);x.setDate(f.getDate()+i);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')})})();
 const tests={big:()=>true,all:()=>true,we:g=>WE.includes(g.d),top:g=>g.s>=4,nw:g=>hasN(g.d,g.a),free:g=>g.p==='Gratuit'};
-let cur='all',curN=false,bvn=false;
+let cur='all',curN=false,bvn=false,bq='',bs='';
+const bok=g=>(!bs||g.v===bs)&&(!bq||wnorm([g.a,g.v,styles({mine:names(g.a).map(cf).filter(Boolean)})].join(' ')).includes(bq));
 const NONE='<p class="nonew">Aucune nouveauté avec ce filtre.</p>';
-const render=()=>{const wl=(cur==='big'?W.slice().sort((a,b)=>(b.fb?1:0)-(a.fb?1:0)||b.s-a.s||(a.d<b.d?-1:1)):W).filter(tests[cur]).filter(g=>!curN||tests.nw(g)).filter(g=>bvn||!(window.isNon&&isNon(g.a))).slice(0,cur==='big'?4:99);window.SLW=wl;if(window.ST10)ST10();document.getElementById('week').innerHTML=wl.map(card).join('')||(curN?NONE:'');document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==='nw'?curN:b.dataset.f===cur))};
+const render=()=>{const wl=(cur==='big'?W.slice().sort((a,b)=>(b.fb?1:0)-(a.fb?1:0)||b.s-a.s||(a.d<b.d?-1:1)):W).filter(tests[cur]).filter(g=>!curN||tests.nw(g)).filter(g=>bvn||!(window.isNon&&isNon(g.a))).filter(bok).slice(0,cur==='big'?4:99);window.SLW=wl;if(window.ST10)ST10();document.getElementById('week').innerHTML=wl.map(card).join('')||(bq||bs?'<p class="nonew">Aucun concert avec cette recherche.</p>':curN?NONE:'');document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==='nw'?curN:b.dataset.f===cur))};
 document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f==='nw')curN=!curN;else cur=b.dataset.f;render()});
 document.getElementById('bvnon').addEventListener('change',e=>{bvn=e.target.checked;document.getElementById('week').classList.toggle('voirnon',bvn);render()});
 render();
+{const B=document.getElementById('bsbtn'),X=document.getElementById('bqbox'),I=document.getElementById('bq'),S=document.getElementById('bsalle'),C=document.getElementById('bchoix'),D=document.getElementById('salledlg'),L=document.getElementById('sallel');
+const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+I.addEventListener('input',()=>{bq=wnorm(I.value);render()});I.addEventListener('keydown',e=>{if(e.key==='Enter')I.blur()});
+B.addEventListener('click',()=>{const o=X.hidden;X.hidden=!o;B.setAttribute('aria-expanded',o);if(o)I.focus();else{I.value='';I.dispatchEvent(new Event('input'))}});
+const choisir=v=>{bs=v;S.setAttribute('aria-pressed',!!v);C.hidden=!v;C.textContent=v?v+'  ✕':'';C.setAttribute('aria-label',v?'Salle '+v+' : revoir toutes les salles':'');render()};
+S.addEventListener('click',()=>{const n={};W.filter(g=>bvn||!(window.isNon&&isNon(g.a))).forEach(g=>n[g.v]=(n[g.v]||0)+1);
+L.innerHTML=[['',"Toutes les salles",''],...Object.keys(n).sort((a,b)=>a.localeCompare(b)).map(v=>[v,v,n[v]])].map(([v,l,k])=>`<button type="button" data-v="${esc2(v)}" aria-pressed="${v===bs}"><span>${esc2(l)}</span><i>${k}</i></button>`).join('');D.showModal();D.focus()});
+D.addEventListener('click',e=>{const x=e.target.closest('button');if(x){if(x.dataset.v!==undefined)choisir(x.dataset.v);D.close()}else if(e.target===D){const r=D.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)D.close()}});
+C.addEventListener('click',()=>choisir(''))}
 const hl=s=>names(s).map(n=>isF(n)?'<em class="fn">'+esc(n)+'</em>':esc(n)).join(' + ');
 const FE=[
 ["L’Paille à Sonique","2027-02-05","5–6 février","Luisant","France",48.43,1.47,"Tagada Jones, Sidilarsen, Didier Super, Kháos Karma","https://xtremnoise.com/festival/l-paille-a-sonique-5"],
@@ -1273,7 +1286,7 @@ const crow=c=>{const x=dt(c.d),an=c.d.slice(0,4)>T0.slice(0,4)?' '+c.d.slice(2,4
 const place=c.fe?flag(c.c)+esc(c.dl)+' · '+esc(c.v):c.eu?(c.paris?'':flag(c.c))+esc(c.v):esc(c.v)+(c.g?' · '+esc(c.g):'');
 const dist=(c.eu||c.fe)&&!c.paris?' · '+(c.k?c.k.toLocaleString('fr-FR')+' km':'< 100 km'):'';
 const link=c.u||('https://www.google.com/search?q='+encodeURIComponent(first+' '+c.v+' billets '+c.d.slice(0,4)));
-return `<div class="row${c.t?' tk':''}"><span class="n">${x.getDate()}<i>${MO3[x.getMonth()]}${an}</i></span><div><b>${hlx(c.n)}</b><small>${c.nw?NWB:''}${c.t?TKB:''}${c.fe?'Festival · ':''}${place}${dist}</small>${c.fe?`<small class="cwith">Avec ${c.mine.map(b=>'<em class="fn">'+esc(b)+'</em>').join(', ')}</small>`:''}</div><span class="yb">${c.fe?'':icb(yt(first+' live'),first,c.n)}${!c.eu&&!c.fe?CBT('salle','Salle',vurl(c.v)):''}${c.fe||c.eu?CBT('infos','Infos',link):CBT('billet','Billets',link)}${fvb(c.d,c.n,c.v,c.fu)}</span></div>`};
+return `<div class="row${c.t?' tk':''}"><span class="n">${x.getDate()}<i>${MO3[x.getMonth()]}${an}</i></span><div><b>${hlx(c.n)}</b><small>${c.nw?NWB:''}${c.t?TKB:''}${c.fe?'Festival · ':''}${place}${dist}</small>${c.fe?`<small class="cwith">Avec ${c.mine.map(b=>'<em class="fn">'+esc(b)+'</em>').join(', ')}</small>`:''}</div><span class="yb">${c.fe?'':icb(yt(first+' live'),first,c.n)}${!c.eu&&!c.fe?CBT('salle','Salle',vurl(c.v)):''}${c.fe||c.eu||c.inf?CBT('infos','Infos',link):CBT('billet','Billets',link)}${fvb(c.d,c.n,c.v,c.fu)}</span></div>`};
 const yrender=()=>{const l=CL.filter(c=>cok(c,cw,cwho));const el=document.getElementById('year');let h='';if(window.SBOX&&document.getElementById('wq').value)SBOX(true);
 h=l.map(crow).join('');
 el.innerHTML=l.length?`<div class="rows">${h}</div>`:'';
@@ -1315,14 +1328,15 @@ let a='',b='',ou='paris',voir=false,seuls=false,neufs=false,genre='c',F=null;
 /* mêmes lieux que sur la page Concerts (Seb 28/12) ; un festival compte pour Paris à moins de 100 km */
 const ici=c=>ou==='paris'?(c.fe?c.kr<100:!!c.paris):ou==='fr'?(c.fe?c.c==='France':!!(c.paris||c.fr)):true;
 const jl=(d,an)=>{const x=dt(d);return (x.getDate()===1?'1er':x.getDate())+' '+M[x.getMonth()]+(an?' '+x.getFullYear():'')};
+const bars=()=>W.map(g=>({d:g.d,n:g.a,v:g.v,paris:1,inf:1,mine:names(g.a).map(cf).filter(Boolean),u:g.u,fu:g.u,t:hasT(g.d,g.a),nw:hasN(g.d,g.a)}));
 const rendu=()=>{if(!a)return;
 const fe=genre==='f',nom=fe?'festival':'concert';
-const zone=tous().filter(c=>!!c.fe===fe&&(c.d1||c.d)>=(a>auj?a:auj)&&(c.d0||c.d)<=b&&ici(c)&&(voir||!(window.isNon&&isNon(c.n))));
+const zone=(genre==='b'?bars():tous()).filter(c=>!!c.fe===fe&&(c.d1||c.d)>=(a>auj?a:auj)&&(c.d0||c.d)<=b&&ici(c)&&(voir||!(window.isNon&&isNon(c.n))));
 document.getElementById('rnew').closest('label').hidden=!neufs&&!zone.some(c=>c.nw);
 const l=zone.filter(c=>(!seuls||c.mine.length)&&(!neufs||c.nw)).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.n.localeCompare(y.n));
 const an=a.slice(0,4)!==b.slice(0,4);
 document.getElementById('rtitre').textContent=a===b?'Le '+jl(a,1):'Du '+(a.slice(0,7)===b.slice(0,7)?(+a.slice(8)===1?'1er':+a.slice(8)):jl(a,an))+' au '+jl(b,1);
-document.getElementById('rkick').textContent=fe?'Festivals par dates':'Concerts par dates';
+document.getElementById('rkick').textContent=fe?'Festivals par dates':genre==='b'?'Bars par dates':'Concerts par dates';
 document.getElementById('rcnt').innerHTML=`<b>${l.length}</b> ${nom}${l.length>1?'s':''}`;
 let h='',mois='';l.forEach(c=>{const m=c.d.slice(0,7);if(m!==mois){mois=m;h+=`<h3 class="vh">${M[+m.slice(5)-1]} ${m.slice(0,4)}</h3>`}h+=crow(c)});
 document.getElementById('ryear').innerHTML=l.length?`<div class="rows">${h}</div>`:`<p class="nonew">Aucun ${nom} ${ou==='paris'?'à Paris ':ou==='fr'?'en France ':''}entre ces dates${seuls||neufs?' avec ces filtres':''}.</p>`;
@@ -1332,7 +1346,7 @@ const garde=()=>{try{sessionStorage.setItem('mr-recherche',a+' '+b+' '+genre)}ca
 let d0='',d1='',vu=auj.slice(0,7);
 const mois=d=>(+d.slice(0,4))*12+(+d.slice(5,7))-1;
 const cal=()=>{const y=+vu.slice(0,4),m=+vu.slice(5,7)-1,vide=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
-const der=[...Y.map(r=>r[0]),...FE.map(fin),...EU.map(e=>e[1])].sort().pop();
+const der=(F&&F.dataset.mode==='b'?W.map(g=>g.d):[...Y.map(r=>r[0]),...FE.map(fin),...EU.map(e=>e[1])]).sort().pop();
 document.getElementById('calmois').textContent=M[m]+' '+y;
 D.querySelector('[data-m="-1"]').disabled=mois(vu)<=mois(auj);D.querySelector('[data-m="1"]').disabled=mois(vu)>=mois(der);
 let h='<span></span>'.repeat(vide);for(let i=1;i<=n;i++){const d=vu+'-'+String(i).padStart(2,'0'),c=[d===d0?'de':'',d===d1?'a':'',d===d0&&!d1?'seul':'',d1&&d>d0&&d<d1?'in':''].join(' ').trim();
@@ -1358,7 +1372,7 @@ document.getElementById('rvnon').addEventListener('change',e=>{voir=e.target.che
 document.getElementById('rmine').addEventListener('change',e=>{seuls=e.target.checked;rendu()});
 document.getElementById('rnew').addEventListener('change',e=>{neufs=e.target.checked;rendu()});
 document.getElementById('rsort').addEventListener('click',e=>{const x=e.target.closest('button');if(x){ou=x.dataset.s;rendu()}});
-S.querySelector('.rback').addEventListener('click',()=>{if(history.state&&history.state.rech)history.back();else document.getElementById(genre==='f'?'festivals':'s12').scrollIntoView()});
+S.querySelector('.rback').addEventListener('click',()=>{if(history.state&&history.state.rech)history.back();else document.getElementById(genre==='f'?'festivals':genre==='b'?'s10':'s12').scrollIntoView()});
 const avant=window.NONR;window.NONR=()=>{avant&&avant();rendu()};
 /* page rechargée : on retrouve la dernière recherche de la visite */
 try{const [x,y,g]=(sessionStorage.getItem('mr-recherche')||'').split(' ');if(x&&y&&g&&y>=auj){a=x;b=y;genre=g;S.dataset.mode=g;ou=g==='f'?'all':'paris';S.hidden=false;rendu()}}catch(x){}
@@ -1846,7 +1860,7 @@ body .bh #cfe.cnt .ch:first-child::after{content:"·";margin:0 6px}
 <script id="rearr">
 /* Changement de filtre : les cartes se réarrangent en glissant, les nouvelles apparaissent en fondu (Seb 29/12) */
 (()=>{
-const CLIC='#ysort button,#fsort button,#rsort button,#nontri button,#wall',COCHE='#cmine,#ftop10,#cvnon,#fvnon,#bvnon,#rvnon,#rmine,#rnew,#cnew,#fnew,#bnew',SAISIE='#wq,#fq,#gdq';
+const CLIC='#ysort button,#fsort button,#rsort button,#salledlg button,#bchoix,#nontri button,#wall',COCHE='#cmine,#ftop10,#cvnon,#fvnon,#bvnon,#rvnon,#rmine,#rnew,#cnew,#fnew,#bnew',SAISIE='#bq,#wq,#fq,#gdq';
 const CARTES='main .row,main .gig,main .fc,main article,main .nonrow,main .gdw';
 const doux=matchMedia('(prefers-reduced-motion:reduce)');
 const vues=()=>{const n={};return [...document.querySelectorAll(CARTES)].filter(c=>c.getClientRects().length).map(c=>{const t=c.textContent;n[t]=(n[t]||0)+1;return{c,id:t+'#'+n[t],r:c.getBoundingClientRect()}})};
@@ -1872,6 +1886,28 @@ html.glisse main section{clip-path:none!important;box-shadow:none}
 body #caldlg #caljours button[aria-current="date"]{color:#4ade80;font-weight:900}
 body #caldlg #caljours button[aria-current="date"].de,body #caldlg #caljours button[aria-current="date"].a{background:#15803d;color:#fff}
 </style>
+<style id="barcss">
+/* Bars : loupe, dates et salle (Seb 29/12) */
+.cbar #bsbtn{margin-left:auto}
+#bqbox{margin:0 0 12px}#bqbox input{margin:0;width:100%;box-sizing:border-box}
+#bqbox[hidden],#bchoix[hidden]{display:none}
+#bsalle[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+#bsalle svg circle{fill:none}
+#bchoix{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:0 0 12px;padding:0 16px;border:1px solid var(--acc);border-radius:20px;background:none;color:var(--ink);font:700 15px var(--bf);cursor:pointer}
+body .bh #c10.cnt .ch{display:block!important}
+body .bh #c10 .ch::after{content:none!important}
+@media(max-width:600px){#s10 .cbar{gap:6px!important}#s10 .cbar .cib{width:48px!important;height:48px!important}}
+#salledlg{width:min(420px,calc(100vw - 32px));max-height:80dvh;box-sizing:border-box;padding:20px 16px;border:1px solid var(--line);border-radius:24px;background:#1f1519;color:var(--ink)}
+#salledlg::backdrop{background:rgba(0,0,0,.6)}
+#salledlg h3{margin:0 0 12px;text-align:center;font-size:20px}
+#salledlg button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;margin:0 0 8px;padding:0 18px;border:1px solid var(--line);border-radius:25px;background:none;color:var(--ink);font:700 16px var(--bf);cursor:pointer;text-align:left}
+#salledlg button[aria-pressed=true]{background:#ff8a1f;border-color:#ff8a1f;color:#111}
+#salledlg button i{font-style:normal;opacity:.65}
+#salledlg .cann{justify-content:center;margin:8px 0 0}
+body main section#recherche.band[data-mode=b] #rsort :is(button[data-s=fr],button[data-s=all],label:has(#rmine),label:has(#rnew)){display:none!important}
+body main section#recherche.band[data-mode=b] #rsort button[data-s=paris]{flex:0 0 76px!important}
+body main section#recherche.band[data-mode=b] #rsort .sws{margin-left:auto}
+</style>
 <script id="pager">(()=>{
 /* navigation par onglets en bas (22/12, look Braise) : Accueil, Salles, Groupes, Festivals, Bibiches */
 const main=document.querySelector('main'),q=s=>document.querySelector(s);
@@ -1892,7 +1928,7 @@ let cur=ALL[0];const last={};
 const nw=()=>document.body.classList.contains('nwmode');
 const pages=()=>ALL.filter(p=>!p.els[0].hidden&&!(p.id==='sperso'&&nw()));
 const byId=id=>ALL.find(p=>p.id===id);
-const origine=()=>q('#recherche').dataset.mode==='f'?'festivals':'s12';
+const origine=()=>({f:'festivals',b:'s10'})[q('#recherche').dataset.mode]||'s12';
 const tabOf=p=>{const id=p.id==='recherche'?origine():p.id;return TABS.findIndex(t=>t[1].includes(id))};
 const paint=()=>{const L=pages(),ti=tabOf(cur);if(cur.id!=='recherche')last[ti]=cur.id;
 ALL.forEach(p=>p.els.forEach(e=>e.classList.toggle('pg-off',p!==cur)));
