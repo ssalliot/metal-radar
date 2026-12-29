@@ -1954,24 +1954,29 @@ body main :is(#s10,#s12,#festivals) .rows{margin-top:0!important}
 body main section#s10.band #filters.filters button[data-f=all]{flex:0 0 calc((100% - 151px)/3)!important}
 @media(max-width:374px){body main section#s10.band #filters.filters button[data-f=all]{flex-basis:calc((100% - 8px)/3)!important}}
 /* en-tête (Seb 29/12) : plus de statistiques, loupe / dates / lieu à côté du titre ; nombre de résultats près des zones */
-body main :is(#s10,#s12,#festivals,#sperso,#sfav) .bh{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:2px;align-items:center;margin-bottom:12px}
-body main :is(#s10,#s12,#festivals,#sperso,#sfav) .bh>.kick{grid-column:1/-1}
-body main :is(#s10,#s12,#festivals,#sperso,#sfav) .bh>h2{grid-column:1;margin:0;min-width:0}
-body main :is(#s10,#s12,#festivals,#sperso,#sfav) .bh>.cbar{grid-column:2;width:auto!important;min-height:48px!important;margin:0!important;gap:6px!important}
-body main :is(#s10,#s12,#festivals,#sperso,#sfav) .bh .cnt{display:none!important}
-body main :is(#s10,#s12,#festivals,#sperso,#sfav) .bh .cbar .cib{width:48px!important;height:48px!important;margin:0}
-@media(min-width:360px) and (max-width:430px){body main :is(#s10,#s12,#festivals,#sperso,#sfav) .bh>h2:not(#_){font-size:27px!important}body main :is(#s10,#s12,#festivals,#sperso,#sfav) .bh .cbar:not(#_){gap:5px!important}body main :is(#s10,#s12,#festivals,#sperso,#sfav) .bh .cbar .cib:not(#_){width:44px!important;height:48px!important}}
-@media(max-width:359px){body main :is(#s10,#s12,#festivals,#sperso,#sfav) .bh .cbar .cib{width:42px!important;height:42px!important}body main :is(#s10,#s12,#festivals,#sperso,#sfav) .bh>h2{font-size:24px!important}body main :is(#festivals,#sperso,#sfav) .bh>h2:not(#_){font-size:21px!important}body main :is(#festivals,#sperso,#sfav) .bh .cbar:not(#_){gap:3px!important}body main :is(#festivals,#sperso,#sfav) .bh .cbar .cib:not(#_){width:38px!important;height:42px!important}}
-body main :is(#s10,#s12,#festivals,#sperso,#sfav) .filters button:is([data-s],[data-f]):not(.fnw):not([hidden]){display:flex!important;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
-body main :is(#s10,#s12,#festivals,#sperso,#sfav) .filters button .carte{margin:0;flex:none}
-body main :is(#s10,#s12,#festivals,#sperso,#sfav) .filters button .nb{font:800 15px var(--bf);font-style:normal;opacity:.9}
-@media(max-width:359px){body main :is(#s10,#s12,#festivals,#sperso,#sfav) .filters button .carte{width:22px;height:22px}body main :is(#s10,#s12,#festivals,#sperso,#sfav) .filters button .nb{font-size:13px}}
-body main :is(#sperso,#sfav) .bh+#sub{margin:0 0 12px}
-body main :is(#sperso,#sfav) .row.pfiltre{display:none!important}
+body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .bh{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:2px;align-items:center;margin-bottom:12px}
+body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .bh>.kick{grid-column:1/-1}
+body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .bh>h2{grid-column:1;margin:0;min-width:0}
+body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .bh>.cbar{grid-column:2;width:auto!important;min-height:48px!important;margin:0!important;gap:6px!important}
+body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .bh .cnt{display:none!important}
+body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .bh .cbar .cib{width:48px!important;height:48px!important;margin:0}
+@media(min-width:360px) and (max-width:430px){body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .bh>h2:not(#_){font-size:27px!important}body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .bh .cbar:not(#_){gap:5px!important}body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .bh .cbar .cib:not(#_){width:44px!important;height:48px!important}}
+@media(max-width:359px){body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .bh .cbar .cib{width:42px!important;height:42px!important}body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .bh>h2{font-size:24px!important}body main :is(#festivals,#sperso,#sfav,#sgroupes,#smasques) .bh>h2:not(#_){font-size:21px!important}body main :is(#festivals,#sperso,#sfav,#sgroupes,#smasques) .bh .cbar:not(#_){gap:3px!important}body main :is(#festivals,#sperso,#sfav,#sgroupes,#smasques) .bh .cbar .cib:not(#_){width:38px!important;height:42px!important}}
+body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .filters button:is([data-s],[data-f]):not(.fnw):not([hidden]){display:flex!important;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
+body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .filters button .carte{margin:0;flex:none}
+body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .filters button .nb{font:800 15px var(--bf);font-style:normal;opacity:.9}
+@media(max-width:359px){body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .filters button .carte{width:22px;height:22px}body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sgroupes,#smasques) .filters button .nb{font-size:13px}}
+body main :is(#sperso,#sfav,#sgroupes,#smasques) .bh+#sub{margin:0 0 12px}
+body main :is(#sperso,#sfav,#sgroupes,#smasques) .row.pfiltre{display:none!important}
 .ptools .sbox{margin:0 0 12px}.ptools .sbox input{margin:0;width:100%;box-sizing:border-box}.ptools .sbox[hidden],.pchip[hidden],.pvide[hidden]{display:none}
 .pchip{display:inline-flex;align-items:center;min-height:40px;margin:0 8px 12px 0;padding:0 16px;border:1px solid var(--acc);border-radius:20px;background:none;color:var(--ink);font:700 15px var(--bf);cursor:pointer}
 .pbl svg circle{fill:none}
-:is(#sperso,#sfav) .cib[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+:is(#sperso,#sfav,#sgroupes,#smasques) .cib[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+/* Bibiches et Paramètres : titre et sélecteur alignés sur les filtres des autres pages (Seb 29/12) */
+body main :is(#sgroupes,#smasques) .bh>h2{grid-column:1/-1!important;min-height:48px;display:flex;align-items:center}
+body main #sub{box-sizing:border-box;height:60px;margin:0 0 10px!important;padding:5px}
+body main #sub button{min-height:48px}
+body main :is(#sperso,#sfav,#sgroupes,#smasques) .bh+#sub{margin:0 0 10px!important}
 </style>
 <script>/* Bibiches : loupe, dates et lieu, sur le Programme et la Wishlist (Seb 29/12) */
 (()=>{const S=['sperso','sfav'].map(i=>document.getElementById(i)),norm=t=>String(t).normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
