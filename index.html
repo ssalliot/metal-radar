@@ -619,12 +619,13 @@ section.band#sfav{--bb:#050404}
 <div class="cact"><button type="button" class="cann">Annuler</button><button type="button" class="cok">OK</button></div>
 </dialog>
 <section class="band" id="recherche" style="--c:#ff8a1f" hidden>
-<div class="rtop"><button type="button" class="rback" aria-label="Retour à l’accueil" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><label class="vnon" title="Afficher les pouces en bas"><input type="checkbox" id="rvnon" role="switch" autocomplete="off" aria-label="Afficher les pouces en bas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5h-9.3c-1 0-1.8.6-2.1 1.6l-1.9 6.7c-.4 1.4.6 2.7 2.1 2.7h5.4l-.9 4.1c-.3 1.3.6 2.4 1.9 2.1L17 13.5zM17 3.5h3.5v10H17z"/></svg></label></div>
+<div class="rtop"><button type="button" class="rback" aria-label="Retour à l’accueil" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button></div>
 <div class="bh"><span class="kick" id="rkick">Résultats de la recherche</span><h2 id="rtitre"></h2><span id="rcnt" role="status"></span></div>
 <div class="filters" id="rsort">
 <button type="button" data-s="paris" aria-pressed="true" aria-label="Paris" title="Paris"><svg class="carte" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4l1 10c1 7 4 12 8 16h-6c-1-7-9-7-10 0H5c4-4 7-9 8-16zM16 1v3M12 15h8M10 22h12"/></g></svg></button>
 <button type="button" data-s="fr" aria-pressed="false" aria-label="France" title="France"><svg class="carte" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="16" rx="14.500" ry="11"/><path stroke-width="2.600" d="M19 11.500h-6v9M13 16h5"/></g></svg></button>
 <button type="button" data-s="all" aria-pressed="false" aria-label="Europe" title="Europe"><svg class="carte" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="16" rx="14.500" ry="11"/><path stroke-width="2.600" d="M13.500 11.500H8.500v9h5M8.500 16h4M17.500 11.500V18a3 3 0 0 0 6 0v-6.500"/></g></svg></button>
+<span class="sws"><label class="vnon" title="Mes groupes seulement"><input type="checkbox" id="rmine" role="switch" autocomplete="off" aria-label="Mes groupes seulement"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5.5 21v-1.5a6.5 6.5 0 0 1 13 0V21z"/><circle cx="4" cy="10" r="2.6"/><circle cx="20" cy="10" r="2.6"/><path d="M0 19.500v-.5a4 4 0 0 1 5.200-3.800 8.500 8.500 0 0 0-1.500 4.300zM24 19.500v-.5a4 4 0 0 0-5.200-3.800 8.500 8.500 0 0 1 1.500 4.300z"/></svg></label><label class="vnon" title="Afficher les pouces en bas"><input type="checkbox" id="rvnon" role="switch" autocomplete="off" aria-label="Afficher les pouces en bas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3.5h-9.3c-1 0-1.8.6-2.1 1.6l-1.9 6.7c-.4 1.4.6 2.7 2.1 2.7h5.4l-.9 4.1c-.3 1.3.6 2.4 1.9 2.1L17 13.5zM17 3.5h3.5v10H17z"/></svg></label><label class="vnon vnew" title="Nouveautés seulement" hidden><input type="checkbox" id="rnew" role="switch" autocomplete="off" aria-label="Nouveautés seulement"><i class="nwp" aria-hidden="true">NEW</i></label></span>
 </div>
 <div id="ryear"></div>
 </section>
@@ -1310,19 +1311,21 @@ const L=CL.filter(c=>!c.fe);
 W.forEach(g=>{if(!names(g.a).some(cf)&&!L.some(c=>c.d===g.d&&tete(c.n)===tete(g.a)))L.push({d:g.d,n:g.a,v:g.v,paris:1,bar:1,mine:[],u:g.u,fu:g.u,t:hasT(g.d,g.a),nw:hasN(g.d,g.a)})});
 FE.forEach(f=>L.push({d:f[1],d0:debut(f),d1:fin(f),n:f[0],dl:f[2],v:f[3]+', '+f[4],c:f[4],k:f.k,kr:f.kr,fe:1,mine:names(f[7]).map(cf).filter(Boolean),u:f[8],fu:f[8],t:hasT(f[1],f[0]),nw:hasN(f[1],f[0])}));
 return L};
-let a='',b='',ou='paris',voir=false,genre='c',F=null;
+let a='',b='',ou='paris',voir=false,seuls=false,neufs=false,genre='c',F=null;
 /* mêmes lieux que sur la page Concerts (Seb 28/12) ; un festival compte pour Paris à moins de 100 km */
 const ici=c=>ou==='paris'?(c.fe?c.kr<100:!!c.paris):ou==='fr'?(c.fe?c.c==='France':!!(c.paris||c.fr)):true;
 const jl=(d,an)=>{const x=dt(d);return (x.getDate()===1?'1er':x.getDate())+' '+M[x.getMonth()]+(an?' '+x.getFullYear():'')};
 const rendu=()=>{if(!a)return;
 const fe=genre==='f',nom=fe?'festival':'concert';
-const l=tous().filter(c=>!!c.fe===fe&&(c.d1||c.d)>=(a>auj?a:auj)&&(c.d0||c.d)<=b&&ici(c)&&(voir||!(window.isNon&&isNon(c.n)))).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.n.localeCompare(y.n));
+const zone=tous().filter(c=>!!c.fe===fe&&(c.d1||c.d)>=(a>auj?a:auj)&&(c.d0||c.d)<=b&&ici(c)&&(voir||!(window.isNon&&isNon(c.n))));
+document.getElementById('rnew').closest('label').hidden=!neufs&&!zone.some(c=>c.nw);
+const l=zone.filter(c=>(!seuls||c.mine.length)&&(!neufs||c.nw)).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.n.localeCompare(y.n));
 const an=a.slice(0,4)!==b.slice(0,4);
 document.getElementById('rtitre').textContent=a===b?'Le '+jl(a,1):'Du '+(a.slice(0,7)===b.slice(0,7)?(+a.slice(8)===1?'1er':+a.slice(8)):jl(a,an))+' au '+jl(b,1);
 document.getElementById('rkick').textContent=fe?'Festivals par dates':'Concerts par dates';
 document.getElementById('rcnt').innerHTML=`<b>${l.length}</b> ${nom}${l.length>1?'s':''}`;
 let h='',mois='';l.forEach(c=>{const m=c.d.slice(0,7);if(m!==mois){mois=m;h+=`<h3 class="vh">${M[+m.slice(5)-1]} ${m.slice(0,4)}</h3>`}h+=crow(c)});
-document.getElementById('ryear').innerHTML=l.length?`<div class="rows">${h}</div>`:`<p class="nonew">Aucun ${nom} ${ou==='paris'?'à Paris ':ou==='fr'?'en France ':''}entre ces dates.</p>`;
+document.getElementById('ryear').innerHTML=l.length?`<div class="rows">${h}</div>`:`<p class="nonew">Aucun ${nom} ${ou==='paris'?'à Paris ':ou==='fr'?'en France ':''}entre ces dates${seuls||neufs?' avec ces filtres':''}.</p>`;
 document.querySelectorAll('#rsort button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===ou))};
 const garde=()=>{try{sessionStorage.setItem('mr-recherche',a+' '+b+' '+genre)}catch(x){}};
 /* calendrier : un toucher pour le début, un deuxième pour la fin, puis OK (Seb 28/12) */
@@ -1343,7 +1346,7 @@ const t=e.target.closest('button');if(!t||t.disabled)return;
 if(t.dataset.d){const d=t.dataset.d;if(!d0||d1||d<d0){d0=d;d1=''}else d1=d;cal();const n=D.querySelector(`[data-d="${d}"]`);if(n&&e.detail===0)n.focus()}
 else if(t.dataset.m){const x=new Date(+vu.slice(0,4),+vu.slice(5,7)-1+ +t.dataset.m,1);vu=iso(x).slice(0,7);cal();if(t.disabled)D.focus()}
 else if(t.classList.contains('cann'))D.close();
-else if(t.classList.contains('cok')){a=d0;b=d1;genre=F.dataset.mode;S.dataset.mode=genre;ou=genre==='f'?'all':'paris';voir=false;document.getElementById('rvnon').checked=false;document.getElementById('ryear').classList.remove('voirnon');S.hidden=false;rendu();garde();D.close();history.pushState({rech:1},'','#recherche');dispatchEvent(new PopStateEvent('popstate'))}});
+else if(t.classList.contains('cok')){a=d0;b=d1;genre=F.dataset.mode;S.dataset.mode=genre;ou=genre==='f'?'all':'paris';voir=seuls=neufs=false;['rvnon','rmine','rnew'].forEach(i=>document.getElementById(i).checked=false);document.getElementById('ryear').classList.remove('voirnon');S.hidden=false;rendu();garde();D.close();history.pushState({rech:1},'','#recherche');dispatchEvent(new PopStateEvent('popstate'))}});
 D.addEventListener('close',()=>setTimeout(()=>{const f=document.activeElement;if(f===F)f.blur()}));
 /* glisser à gauche ou à droite change de mois (Seb 28/12) */
 {let T=null;D.addEventListener('touchstart',e=>{T=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
@@ -1352,6 +1355,8 @@ D.addEventListener('touchend',e=>{if(!T)return;const t=e.changedTouches[0],dx=t.
 e.preventDefault();const sens=dx<0?1:-1,fl=D.querySelector(`[data-m="${sens}"]`);if(fl.disabled)return;fl.click();
 const g=document.getElementById('caljours');if(g.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)g.animate([{transform:`translateX(${sens*40}%)`,opacity:0},{transform:'none',opacity:1}],{duration:200,easing:'ease-out'})},{passive:false})}
 document.getElementById('rvnon').addEventListener('change',e=>{voir=e.target.checked;document.getElementById('ryear').classList.toggle('voirnon',voir);rendu()});
+document.getElementById('rmine').addEventListener('change',e=>{seuls=e.target.checked;rendu()});
+document.getElementById('rnew').addEventListener('change',e=>{neufs=e.target.checked;rendu()});
 document.getElementById('rsort').addEventListener('click',e=>{const x=e.target.closest('button');if(x){ou=x.dataset.s;rendu()}});
 S.querySelector('.rback').addEventListener('click',()=>{if(history.state&&history.state.rech)history.back();else document.getElementById(genre==='f'?'festivals':'s12').scrollIntoView()});
 const avant=window.NONR;window.NONR=()=>{avant&&avant();rendu()};
@@ -1708,13 +1713,13 @@ main section#s12.band #ysort.filters .fnw,main section#festivals.band #fsort.fil
 .gpl{order:-1;font:800 10px/16px var(--bf);font-style:normal;color:var(--mute)}
 .sws .gpl{height:16px}
 main section#s12.band #ysort.filters,main section#festivals.band #fsort.filters{align-items:center}
-:is(#ysort,#fsort) .sws{flex:none;gap:5px;margin:0 3px 0 2px}
-:is(#ysort,#fsort) .sws .vnon{min-height:44px}
-:is(#ysort,#fsort) .vnon input[role=switch]{width:40px;height:24px}
-:is(#ysort,#fsort) .vnon input[role=switch]::after{width:20px;height:20px}
-:is(#ysort,#fsort) .vnon input[role=switch]:checked::after{transform:translateX(16px)}
+:is(#ysort,#fsort,#rsort) .sws{flex:none;gap:5px;margin:0 3px 0 2px}
+:is(#ysort,#fsort,#rsort) .sws .vnon{min-height:44px}
+:is(#ysort,#fsort,#rsort) .vnon input[role=switch]{width:40px;height:24px}
+:is(#ysort,#fsort,#rsort) .vnon input[role=switch]::after{width:20px;height:20px}
+:is(#ysort,#fsort,#rsort) .vnon input[role=switch]:checked::after{transform:translateX(16px)}
 main section#s12.band #ysort.filters button[data-s]:not(.fnw),main section#festivals.band #fsort.filters button[data-s]:not(.fnw){flex:1 1 auto;padding:0 2px;font-size:14px!important}
-@media(max-width:374px){main section#s12.band #ysort.filters,main section#festivals.band #fsort.filters{flex-wrap:wrap}:is(#ysort,#fsort) .sws{flex:1 0 100%;justify-content:space-around;margin:2px 0}}
+@media(max-width:374px){main section#s12.band #ysort.filters,main section#festivals.band #fsort.filters,main section#recherche.band #rsort.filters{flex-wrap:wrap}:is(#ysort,#fsort,#rsort) .sws{flex:1 0 100%;justify-content:space-around;margin:2px 0}}
 /* noms des groupes et des festivals un peu plus gros (Seb 29/12) */
 :is(#week,#year,#ryear) .row>div>b{font-size:17.5px!important}
 #fest .gig .gh h3{font-size:19px!important}
@@ -1841,7 +1846,7 @@ body .bh #cfe.cnt .ch:first-child::after{content:"·";margin:0 6px}
 <script id="rearr">
 /* Changement de filtre : les cartes se réarrangent en glissant, les nouvelles apparaissent en fondu (Seb 29/12) */
 (()=>{
-const CLIC='#ysort button,#fsort button,#rsort button,#nontri button,#wall',COCHE='#cmine,#ftop10,#cvnon,#fvnon,#bvnon,#rvnon,#cnew,#fnew,#bnew',SAISIE='#wq,#fq,#gdq';
+const CLIC='#ysort button,#fsort button,#rsort button,#nontri button,#wall',COCHE='#cmine,#ftop10,#cvnon,#fvnon,#bvnon,#rvnon,#rmine,#rnew,#cnew,#fnew,#bnew',SAISIE='#wq,#fq,#gdq';
 const CARTES='main .row,main .gig,main .fc,main article,main .nonrow,main .gdw';
 const doux=matchMedia('(prefers-reduced-motion:reduce)');
 const vues=()=>{const n={};return [...document.querySelectorAll(CARTES)].filter(c=>c.getClientRects().length).map(c=>{const t=c.textContent;n[t]=(n[t]||0)+1;return{c,id:t+'#'+n[t],r:c.getBoundingClientRect()}})};
@@ -1863,9 +1868,9 @@ html.glisse main section{clip-path:none!important;box-shadow:none}
 @media(min-width:900px){.fantome[data-pg="edito"] main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;align-items:stretch}.fantome[data-pg="edito"] main>*{grid-column:1/-1}.fantome[data-pg="edito"] main>.edito{grid-column:1}.fantome[data-pg="edito"] main>.top{grid-column:2}.fantome[data-pg="edito"] .heroes{height:100%;align-content:stretch}}
 </style>
 <style id="aujcss">
-/* calendrier : la date du jour en rouge (Seb 29/12) ; choisie, elle garde un fond rouge */
-body #caldlg #caljours button[aria-current="date"]{color:#ff4d4d;font-weight:900}
-body #caldlg #caljours button[aria-current="date"].de,body #caldlg #caljours button[aria-current="date"].a{background:#dc2626;color:#fff}
+/* calendrier : la date du jour en vert (Seb 29/12) ; choisie, elle garde un fond vert */
+body #caldlg #caljours button[aria-current="date"]{color:#4ade80;font-weight:900}
+body #caldlg #caljours button[aria-current="date"].de,body #caldlg #caljours button[aria-current="date"].a{background:#15803d;color:#fff}
 </style>
 <script id="pager">(()=>{
 /* navigation par onglets en bas (22/12, look Braise) : Accueil, Salles, Groupes, Festivals, Bibiches */
