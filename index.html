@@ -1499,7 +1499,7 @@ main section.band .filters{position:sticky;z-index:6}
 /* Look « Braise » (22/12, choisi par Seb) : sombre chaud, orange, cartes arrondies, navigation en bas */
 :root{--bg:#100b12;--panel:rgba(255,255,255,.07);--line:rgba(255,255,255,.15);--ink:#fff4ec;--mute:#c2a8a0;--red:#ff8a1f;--bone:#fff4ec;--fav:#ffb020;--acc:#ff8a1f;--on:#1c0b00;--card:rgba(255,255,255,.075);--bf:'Bricolage Grotesque',Inter,system-ui,sans-serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 html,body{background:#100b12}
-body{font-family:var(--bf);--bar:var(--sat);padding:var(--sat) 0 calc(96px + var(--sab));min-height:100vh}
+body{font-family:var(--bf);--bar:var(--sat);padding:var(--sat) 0 calc(80px + var(--sab));min-height:100vh}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(120% 60% at 80% 0%,#5a1b0c 0%,#1d0d12 45%,#100b12 100%)}
 h1,h2,h3,.pc h3,.gig h3,#sia .anx h3,.gdlg h3,.pdet .ph h3{font-family:var(--bf)!important;font-weight:800!important;letter-spacing:-.01em}
 button,input,.filters button{font-family:var(--bf)!important}
@@ -1649,7 +1649,7 @@ a.aff,#fest .gig .act a.aff,.pc .act a.det{background:rgba(255,255,255,.1)!impor
 .pied{border:0;padding:8px 0 0;font-size:12px}
 body:not([data-pg="edito"]) .pied{display:none}
 /* message en bulle, fondu à l'entrée et à la sortie (Seb 26/12) */
-#favtoast{position:fixed;left:16px;right:16px;bottom:calc(96px + var(--sab));z-index:60;margin:0 auto;width:fit-content;max-width:420px;background:#ffd23f;color:#111;padding:14px 22px;border-radius:24px;font-weight:700;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;opacity:0;transition:opacity .5s ease}
+#favtoast{position:fixed;left:16px;right:16px;bottom:calc(76px + var(--sab));z-index:60;margin:0 auto;width:fit-content;max-width:420px;background:#ffd23f;color:#111;padding:14px 22px;border-radius:24px;font-weight:700;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;opacity:0;transition:opacity .5s ease}
 #favtoast.on{opacity:1}
 #favtoast.on.nonopen{pointer-events:auto;cursor:pointer}
 @media(min-width:700px){.jump,.jump:has(#jper:not([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))!important}}
@@ -1658,7 +1658,7 @@ body:not([data-pg="edito"]) .pied{display:none}
 .jump a{flex:1 1 28%;min-width:0}
 @media(min-width:700px){.jump a{flex-basis:0}}
 /* navigation en bas */
-#tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + var(--sab));z-index:40;max-width:520px;margin:0 auto;height:70px;display:flex;justify-content:space-around;align-items:center;background:rgba(26,15,19,.96);border:1px solid var(--line);border-radius:35px;box-shadow:0 10px 30px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;box-sizing:border-box;height:calc(64px + var(--sab));padding:0 max(0px,calc((100% - 520px)/2)) var(--sab);display:flex;justify-content:space-around;align-items:center;background:#1a0f13;border-top:1px solid var(--line)}
 #tabs button{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:0;padding:0;color:var(--mute);font:600 10.5px var(--bf);cursor:pointer}
 #tabs button[hidden]{display:none}
 #tabs button[aria-current]{color:var(--acc)}
