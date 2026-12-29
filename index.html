@@ -1333,7 +1333,7 @@ const der=[...Y.map(r=>r[0]),...FE.map(fin),...EU.map(e=>e[1])].sort().pop();
 document.getElementById('calmois').textContent=M[m]+' '+y;
 D.querySelector('[data-m="-1"]').disabled=mois(vu)<=mois(auj);D.querySelector('[data-m="1"]').disabled=mois(vu)>=mois(der);
 let h='<span></span>'.repeat(vide);for(let i=1;i<=n;i++){const d=vu+'-'+String(i).padStart(2,'0'),c=[d===d0?'de':'',d===d1?'a':'',d===d0&&!d1?'seul':'',d1&&d>d0&&d<d1?'in':''].join(' ').trim();
-h+=`<button type="button" data-d="${d}" class="${c}" aria-label="${i} ${M[m]} ${y}" aria-pressed="${d===d0||d===d1}"${d<auj?' disabled':''}>${i}</button>`}
+h+=`<button type="button" data-d="${d}" class="${c}" aria-label="${i} ${M[m]} ${y}" aria-pressed="${d===d0||d===d1}"${d===auj?' aria-current="date"':''}${d<auj?' disabled':''}>${i}</button>`}
 document.getElementById('caljours').innerHTML=h;
 document.getElementById('calinfo').textContent=!d0?'Touchez la date de début':!d1?'Début le '+jl(d0,1)+' : touchez la date de fin':d0===d1?'Le '+jl(d0,1):'Du '+jl(d0,d0.slice(0,4)!==d1.slice(0,4))+' au '+jl(d1,1);
 D.querySelector('.cok').disabled=!d1};
@@ -1854,6 +1854,11 @@ html.glisse,html.glisse body{overflow-x:hidden}
 html.glisse main section{clip-path:none!important;box-shadow:none}
 .fantome{position:fixed;inset:0;z-index:30;box-sizing:border-box;overflow:hidden;pointer-events:none;will-change:transform}
 @media(min-width:900px){.fantome[data-pg="edito"] main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px;align-items:stretch}.fantome[data-pg="edito"] main>*{grid-column:1/-1}.fantome[data-pg="edito"] main>.edito{grid-column:1}.fantome[data-pg="edito"] main>.top{grid-column:2}.fantome[data-pg="edito"] .heroes{height:100%;align-content:stretch}}
+</style>
+<style id="aujcss">
+/* calendrier : la date du jour en rouge (Seb 29/12) ; choisie, elle garde un fond rouge */
+body #caldlg #caljours button[aria-current="date"]{color:#ff4d4d;font-weight:900}
+body #caldlg #caljours button[aria-current="date"].de,body #caldlg #caljours button[aria-current="date"].a{background:#dc2626;color:#fff}
 </style>
 <script id="pager">(()=>{
 /* navigation par onglets en bas (22/12, look Braise) : Accueil, Salles, Groupes, Festivals, Bibiches */
