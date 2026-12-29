@@ -655,7 +655,7 @@ section.band#sfav{--bb:#050404}
 </section>
 
 <section class="band alt" id="s12" style="--c:#4aa3df">
-<div class="bh"><span class="kick">Grandes salles et groupes suivis</span><h2>Les concerts</h2><div class="cbar"><span class="cnt" id="c12"></span><button type="button" class="cib" id="sbtn" aria-label="Rechercher un groupe, une salle ou un style" title="Rechercher" aria-expanded="false" aria-controls="wqbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="cib calb" data-mode="c" aria-label="Chercher des concerts par dates" title="Par dates" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5"/></svg></button><button type="button" class="cib" id="csalle" aria-label="Choisir une salle" title="Par salle" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></button></div></div>
+<div class="bh"><span class="kick">Grandes salles et groupes suivis</span><h2>Les concerts</h2><div class="cbar"><span class="cnt" id="c12"></span><button type="button" class="cib" id="sbtn" aria-label="Rechercher un groupe, une salle ou un style" title="Rechercher" aria-expanded="false" aria-controls="wqbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="cib calb" data-mode="c" aria-label="Chercher des concerts par dates" title="Par dates" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5"/></svg></button><button type="button" class="cib" id="csalle" aria-label="Choisir un lieu" title="Par lieu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></button></div></div>
 <div class="sbox" id="wqbox" hidden><input type="search" id="wq" placeholder="Groupe, salle ou style…" aria-label="Chercher un groupe ou une salle" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 
 <div class="filters" id="ysort">
@@ -1145,7 +1145,7 @@ const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 I.addEventListener('input',()=>{bq=wnorm(I.value);render()});I.addEventListener('keydown',e=>{if(e.key==='Enter')I.blur()});
 B.addEventListener('click',()=>{const o=X.hidden;X.hidden=!o;B.setAttribute('aria-expanded',o);if(o)I.focus();else{I.value='';I.dispatchEvent(new Event('input'))}});
 let suite=null;
-window.SALLES=(n,cur,cb)=>{suite=cb;L.innerHTML=[['',"Toutes les salles",''],...Object.keys(n).sort((a,b)=>a.localeCompare(b)).map(v=>[v,v,n[v]])].map(([v,l,k])=>`<button type="button" data-v="${esc2(v)}" aria-pressed="${v===cur}"><span>${esc2(l)}</span><i>${k}</i></button>`).join('');D.showModal();D.scrollTop=0;D.focus()};
+window.SALLES=(n,cur,cb,t)=>{t=t||['Les salles','Toutes les salles'];suite=cb;D.querySelector('h3').textContent=t[0];D.setAttribute('aria-label',t[0]);L.innerHTML=[['',t[1],''],...Object.keys(n).sort((a,b)=>a.localeCompare(b)).map(v=>[v,v,n[v]])].map(([v,l,k])=>`<button type="button" data-v="${esc2(v)}" aria-pressed="${v===cur}"><span>${esc2(l)}</span><i>${k}</i></button>`).join('');D.showModal();D.scrollTop=0;D.focus()};
 const choisir=v=>{bs=v;S.setAttribute('aria-pressed',!!v);C.hidden=!v;C.textContent=v?v+'  ✕':'';C.setAttribute('aria-label',v?'Salle '+v+' : revoir toutes les salles':'');render()};
 S.addEventListener('click',()=>{const n={};W.filter(g=>bvn||!(window.isNon&&isNon(g.a))).forEach(g=>n[g.v]=(n[g.v]||0)+1);
 SALLES(n,bs,choisir)});
@@ -1273,24 +1273,29 @@ const CL=(()=>{const L=[];const mine=a=>names(a).map(cf).filter(Boolean);const s
 Y.forEach(r=>L.push({d:r[0],n:r[1],v:r[2],g:r[5],paris:1,fr:1,mine:mine(r[1]),u:r[6]||'',fu:r[6]||vurl(r[2])}));
 W.forEach(g=>{const m=mine(g.a);if(m.length&&!L.some(c=>c.d===g.d&&same(c.mine,m)))L.push({d:g.d,n:g.a,v:g.v,paris:1,fr:1,bar:1,mine:m,u:g.u,fu:g.u})});
 const F=FE.map(f=>({f,m:names(f[7]).map(cf).filter(Boolean)})).filter(x=>x.m.length);
-F.forEach(({f,m})=>L.push({d:f[1],n:f[0],dl:f[2],v:f[3]+', '+f[4],c:f[4],k:f.k,fr:f[4]==='France',fe:1,mine:m,u:f[8],fu:f[8]}));
+F.forEach(({f,m})=>L.push({d:f[1],n:f[0],dl:f[2],v:f[3]+', '+f[4],c:f[4],k:f.k,fr:f[4]==='France',vi:f[3],fe:1,mine:m,u:f[8],fu:f[8]}));
 const eu={};EU.forEach(([b0,d,ci,co,v,k,u])=>{const b=cf(b0);if(!b||d<T0)return;
 if(F.some(({f,m})=>m.includes(b)&&wnorm(v).includes(wnorm(f[0]))&&Math.abs(Date.parse(d)-Date.parse(f[1]))<=4*864e5))return;
 const key=d+'|'+wnorm(ci)+'|'+wnorm(v);const o=eu[key];
 if(o){if(!o.mine.includes(b)){o.mine.push(b);o.n+=' + '+b}return}
 if(k<40&&co==='France'&&L.some(c=>c.paris&&c.d===d&&c.mine.includes(b)))return;
-L.push(eu[key]={d,n:b,v:ci+', '+v,c:co,k,paris:co==='France'&&k<40,fr:co==='France',eu:1,mine:[b],u,fu:u})});
+L.push(eu[key]={d,n:b,v:ci+', '+v,c:co,k,paris:co==='France'&&k<40,fr:co==='France',vi:ci,eu:1,mine:[b],u,fu:u})});
 L.forEach(c=>{c.t=hasT(c.d,c.n);c.nw=c.eu?c.mine.some(b=>hasN(c.d,b)):hasN(c.d,c.n);c.h=wnorm([c.n,c.v,c.mine.join(' '),styles(c)].join(' '))});
 return L.filter(c=>c.d>=T0).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.n.localeCompare(b.n))})();
+/* filtre par lieu (Seb 29/12) : Paris par salle, France par région, Europe par pays ; page.mjs finir signale une commune absente de REG */
+const REG={"Île-de-France":["Chelles", "Écouen", "Roissy-en-Brie", "Vauréal", "Les Lilas", "Noisiel", "Le Plan, Ris-Orangis", "Mennecy"],"Auvergne-Rhône-Alpes":["Clermont-Ferrand", "Mozac", "Grenoble", "Lyon", "Villeurbanne", "Saint-Étienne", "Romans-sur-Isère", "Bonneville", "Colombier-Saugnieu", "Décines-Charpieu (Lyon)", "Montagny (Rhône)", "Saint-Flour", "Saint-Maurice-de-Gourdans"],"Bourgogne-Franche-Comté":["Auxerre"],"Bretagne":["Brest", "Grand-Champ", "Penmarch", "Ploeren", "Rennes", "Carhaix", "Glomel", "Pleyben", "Plozévet"],"Centre-Val de Loire":["Luisant"],"Grand Est":["Bar-le-Duc", "Metz", "Mulhouse", "Sausheim", "Nancy", "Zénith de Nancy", "Reims", "Strasbourg", "Sélestat", "Insming"],"Hauts-de-France":["Beauvais", "Roubaix", "Saint-Omer", "Raismes"],"Normandie":["Alençon", "Briouze", "Notre-Dame-de-Gravenchon", "Rouen", "Gisors"],"Nouvelle-Aquitaine":["Agen", "Angoulins", "Bordeaux", "Mérignac", "Limoges", "Mont-de-Marsan", "Saujon", "Tulle", "Cercoux"],"Occitanie":["Auch", "Baraqueville", "Carcassonne", "Ibos", "Nîmes", "Perpignan", "Pradines", "Saint-Orens-de-Gameville", "Toulouse", "Chanac", "Le Garric (Carmaux)", "Millau", "Torreilles"],"Pays de la Loire":["Laval", "Nantes", "Saint-Nazaire", "Clisson", "Fontenay-le-Comte", "Mouzillon", "Vallet"],"Provence-Alpes-Côte d'Azur":["Aix-en-Provence", "La Seyne-sur-Mer", "Velaux"]};
+const RGV={};Object.entries(REG).forEach(([r,l])=>l.forEach(v=>RGV[v]=r));
+const cloc=(c,w)=>w==='paris'?c.v:w==='fr'?(c.paris||!c.vi?'Île-de-France':RGV[c.vi]||'Autre région'):c.c||'France';
+const NL={paris:['Les salles','Toutes les salles','Salle'],fr:['Les régions','Toutes les régions','Région'],all:['Les pays','Tous les pays','Pays']};
 const cwhere=(c,w)=>w==='paris'?!!c.paris&&!c.fe:w==='fr'?!!c.fr:true;
-const cfind=c=>(!cs||c.v===cs)&&(cband?c.mine.includes(cband):!cq||c.h.includes(cq));
+const cfind=c=>(!cs||cloc(c,cw)===cs)&&(cband?c.mine.includes(cband):!cq||c.h.includes(cq));
 const cok=(c,w,who)=>cwhere(c,w)&&(who==='mine'?c.mine.length>0:!c.bar)&&(cvn||!(window.isNon&&isNon(c.n)))&&(!cn||c.nw)&&cfind(c);
 /* mode Nouveautés : toute l'Europe, tous les concerts, nouveaux seulement ; la fonction rendue remet vos réglages */
 window.CNW=()=>{const o={cw,cwho,cn,cq,cband,cs,v:wqi.value};const set=x=>{({cw,cwho,cn,cq,cband,cs}=x);majs();wqi.value=x.v;document.querySelector('#wqbox .sclr').hidden=!x.v;yrender()};
 if(CL.some(c=>c.nw))set({cw:'all',cwho:'all',cn:true,cq:'',cband:'',cs:'',v:''});return()=>set(o)};
-const majs=()=>{const C=document.getElementById('cchoix');document.getElementById('csalle').setAttribute('aria-pressed',!!cs);C.hidden=!cs;C.textContent=cs?cs+'  ✕':'';C.setAttribute('aria-label',cs?'Salle '+cs+' : revoir toutes les salles':'')};
+const majs=()=>{const C=document.getElementById('cchoix');document.getElementById('csalle').setAttribute('aria-pressed',!!cs);C.hidden=!cs;C.textContent=cs?cs+'  ✕':'';C.setAttribute('aria-label',cs?(NL[cw]||NL.all)[2]+' '+cs+' : revoir tout':'')};
 const csal=v=>{cs=v;majs();yrender()};
-document.getElementById('csalle').addEventListener('click',()=>{const g=cs;cs='';const n={};CL.filter(c=>cok(c,cw,cwho)&&!c.fe).forEach(c=>n[c.v]=(n[c.v]||0)+1);cs=g;SALLES(n,cs,csal)});
+document.getElementById('csalle').addEventListener('click',()=>{const g=cs;cs='';const n={};CL.filter(c=>cok(c,cw,cwho)).forEach(c=>{const l=cloc(c,cw);n[l]=(n[l]||0)+1});cs=g;SALLES(n,cs,csal,NL[cw]||NL.all)});
 document.getElementById('cchoix').addEventListener('click',()=>csal(''));
 const crow=c=>{const x=dt(c.d),an=c.d.slice(0,4)>T0.slice(0,4)?' '+c.d.slice(2,4):'';const first=String(c.n).split(' + ')[0];
 const place=c.fe?flag(c.c)+esc(c.dl)+' · '+esc(c.v):c.eu?(c.paris?'':flag(c.c))+esc(c.v):esc(c.v)+(c.g?' · '+esc(c.g):'');
@@ -1306,7 +1311,7 @@ const nm=l.filter(c=>c.mine.length).length;document.getElementById('c12').innerH
 document.getElementById('cnote').hidden=!(cwho==='all'&&cw!=='paris');
 document.querySelectorAll('#ysort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==='nw'?cn:b.dataset.s===cw));
 document.getElementById('cmine').checked=cwho==='mine';};
-document.getElementById('ysort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s==='nw')cn=!cn;else cw=b.dataset.s;yrender()});
+document.getElementById('ysort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s==='nw')cn=!cn;else if(cw!==b.dataset.s){cw=b.dataset.s;cs='';majs()}yrender()});
 document.getElementById('cmine').addEventListener('change',e=>{cwho=e.target.checked?'mine':'all';yrender()});
 document.getElementById('cvnon').addEventListener('change',e=>{cvn=e.target.checked;document.getElementById('year').classList.toggle('voirnon',cvn);yrender()});
 const wqi=document.getElementById('wq');
@@ -1316,7 +1321,7 @@ wqi.addEventListener('keydown',e=>{if(e.key==='Enter')wqi.blur()});
 const sbtn=document.getElementById('sbtn'),sbox=document.getElementById('wqbox');
 window.SBOX=o=>{sbox.hidden=!o;sbtn.setAttribute('aria-expanded',o)};
 sbtn.addEventListener('click',()=>{if(sbox.hidden){SBOX(true);wqi.focus()}else{wqi.value='';wqi.dispatchEvent(new Event('input'));SBOX(false)}});
-document.getElementById('year').addEventListener('click',e=>{if(e.target.closest('#wall')){cw='all';cwho='all';yrender()}});
+document.getElementById('year').addEventListener('click',e=>{if(e.target.closest('#wall')){cw='all';cwho='all';cs='';majs();yrender()}});
 yrender();
 /* Recherche entre deux dates, bornes comprises : grandes salles, petits bars, tournées des groupes suivis et festivals */
 (()=>{
