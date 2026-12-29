@@ -1458,7 +1458,7 @@ const MN=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','
 const lg='';
 // 10 jours
 window.ST10=()=>{const W=window.SLW||[];const fr=W.filter(g=>/gratuit/i.test(g.p)).length;const pr=W.map(g=>parseFloat((g.p||'').replace(',','.'))).filter(n=>!isNaN(n));const fv=W.filter(g=>g.fb&&g.fb.length).length;const [tv,tn]=top(W.map(g=>g.v));
-set('c10',ch('',`<b>${W.length}</b> date${W.length>1?"s":""}`)+(pr.length?ch('',Math.min(...pr)===Math.max(...pr)?`<b>${Math.min(...pr).toLocaleString('fr-FR')} €</b>`:`de <b>${Math.min(...pr).toLocaleString('fr-FR')}</b> à <b>${Math.max(...pr).toLocaleString('fr-FR')} €</b>`):'')+(fr?ch('',`<b>${fr}</b> gratuit${fr>1?'s':''}`):'')+(fv?ch('',`<b>${fv}</b> de vos groupes`):'')+lg)};ST10();
+set('c10',ch('',`<b>${W.length}</b> date${W.length>1?"s":""}`)+(fv?ch('',`<b>${fv}</b> de vos groupes`):'')+lg)};ST10();
 // festivals
 window.STFE=()=>{const FE=window.SLF||[];const pays=new Set(FE.map(f=>f[4])).size;const fv=FE.filter(f=>f.fv).length;
 set('cfe',ch('',`<b>${FE.length}</b> festival${FE.length>1?'s':''}`)+ch('',`<b>${pays}</b> pays`)+ch('',`<b>${fv}</b> avec vos groupes`)+'<span class="ch pouces" hidden></span>');window.POUCES&&POUCES()};STFE();
