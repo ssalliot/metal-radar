@@ -1919,8 +1919,8 @@ body main section#recherche.band[data-mode=b] #rsort .sws{margin-left:auto}
 /* titres et filtres à la même hauteur sur Bars, Concerts et Festivals (Seb 29/12) */
 body main :is(#s10,#s12,#festivals) .bh .cbar{min-height:64px}
 body main :is(#s10,#s12,#festivals) .rows{margin-top:0!important}
-body main section#s10.band #filters.filters button[data-f=all]{flex:0 0 55px!important}
-body main section#s10.band #filters .sws{margin-right:48px}
+body main section#s10.band #filters.filters button[data-f=all]{flex:0 0 calc((100% - 151px)/3)!important}
+@media(max-width:374px){body main section#s10.band #filters.filters button[data-f=all]{flex-basis:calc((100% - 8px)/3)!important}}
 </style>
 <script id="pager">(()=>{
 /* navigation par onglets en bas (22/12, look Braise) : Accueil, Salles, Groupes, Festivals, Bibiches */
