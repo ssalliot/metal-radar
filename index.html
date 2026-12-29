@@ -654,8 +654,9 @@ section.band#sfav{--bb:#050404}
 </section>
 
 <section class="band alt" id="s12" style="--c:#4aa3df">
-<div class="bh"><span class="kick">Grandes salles et groupes suivis</span><h2>Les concerts</h2><div class="cbar"><span class="cnt" id="c12"></span><button type="button" class="cib" id="sbtn" aria-label="Rechercher un groupe, une salle ou un style" title="Rechercher" aria-expanded="false" aria-controls="wqbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="cib calb" data-mode="c" aria-label="Chercher des concerts par dates" title="Par dates" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5"/></svg></button></div></div>
+<div class="bh"><span class="kick">Grandes salles et groupes suivis</span><h2>Les concerts</h2><div class="cbar"><span class="cnt" id="c12"></span><button type="button" class="cib" id="sbtn" aria-label="Rechercher un groupe, une salle ou un style" title="Rechercher" aria-expanded="false" aria-controls="wqbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="cib calb" data-mode="c" aria-label="Chercher des concerts par dates" title="Par dates" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 2.5v5M16 2.5v5"/></svg></button><button type="button" class="cib" id="csalle" aria-label="Choisir une salle" title="Par salle" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></button></div></div>
 <div class="sbox" id="wqbox" hidden><input type="search" id="wq" placeholder="Groupe, salle ou style…" aria-label="Chercher un groupe ou une salle" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<button type="button" id="cchoix" hidden></button>
 <div class="filters" id="ysort">
 <button data-s="paris" aria-pressed="true" aria-label="Paris" title="Paris"><svg class="carte" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4l1 10c1 7 4 12 8 16h-6c-1-7-9-7-10 0H5c4-4 7-9 8-16zM16 1v3M12 15h8M10 22h12"/></g></svg></button>
 <button data-s="fr" aria-label="France" title="France"><svg class="carte" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="16" rx="14.500" ry="11"/><path stroke-width="2.600" d="M19 11.500h-6v9M13 16h5"/></g></svg></button>
@@ -1140,10 +1141,12 @@ render();
 const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 I.addEventListener('input',()=>{bq=wnorm(I.value);render()});I.addEventListener('keydown',e=>{if(e.key==='Enter')I.blur()});
 B.addEventListener('click',()=>{const o=X.hidden;X.hidden=!o;B.setAttribute('aria-expanded',o);if(o)I.focus();else{I.value='';I.dispatchEvent(new Event('input'))}});
+let suite=null;
+window.SALLES=(n,cur,cb)=>{suite=cb;L.innerHTML=[['',"Toutes les salles",''],...Object.keys(n).sort((a,b)=>a.localeCompare(b)).map(v=>[v,v,n[v]])].map(([v,l,k])=>`<button type="button" data-v="${esc2(v)}" aria-pressed="${v===cur}"><span>${esc2(l)}</span><i>${k}</i></button>`).join('');D.showModal();D.scrollTop=0;D.focus()};
 const choisir=v=>{bs=v;S.setAttribute('aria-pressed',!!v);C.hidden=!v;C.textContent=v?v+'  ✕':'';C.setAttribute('aria-label',v?'Salle '+v+' : revoir toutes les salles':'');render()};
 S.addEventListener('click',()=>{const n={};W.filter(g=>bvn||!(window.isNon&&isNon(g.a))).forEach(g=>n[g.v]=(n[g.v]||0)+1);
-L.innerHTML=[['',"Toutes les salles",''],...Object.keys(n).sort((a,b)=>a.localeCompare(b)).map(v=>[v,v,n[v]])].map(([v,l,k])=>`<button type="button" data-v="${esc2(v)}" aria-pressed="${v===bs}"><span>${esc2(l)}</span><i>${k}</i></button>`).join('');D.showModal();D.focus()});
-D.addEventListener('click',e=>{const x=e.target.closest('button');if(x){if(x.dataset.v!==undefined)choisir(x.dataset.v);D.close()}else if(e.target===D){const r=D.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)D.close()}});
+SALLES(n,bs,choisir)});
+D.addEventListener('click',e=>{const x=e.target.closest('button');if(x){if(x.dataset.v!==undefined&&suite)suite(x.dataset.v);D.close()}else if(e.target===D){const r=D.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)D.close()}});
 C.addEventListener('click',()=>choisir(''))}
 const hl=s=>names(s).map(n=>isF(n)?'<em class="fn">'+esc(n)+'</em>':esc(n)).join(' + ');
 const FE=[
@@ -1254,7 +1257,7 @@ const ANN={'Children of Bodom':'Concerts hommage à Alexi Laiho, par les membres
 const NOTE={};
 const seen=Object.keys(AP);seen.forEach(b=>AP[b].sort((x,y)=>x.d<y.d?-1:1));
 const first=b=>AP[b][0].d,near=b=>Math.min(...AP[b].map(a=>a.k));
-let cw='paris',cwho='all',cvn=false,cn=false,cq='',cband='';
+let cw='paris',cwho='all',cvn=false,cn=false,cq='',cband='',cs='';
 const wnorm=s=>String(s).normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
 /* styles des groupes, pour la recherche quand la ligne n'en donne pas (bars, tournées, festivals) */
 const STY={"Metallica":"metal, thrash metal","Pantera":"metal, groove metal","Korn":"metal, nu metal","Slipknot":"metal, nu metal","System of a Down":"metal, nu metal","Mastodon":"metal, métal progressif","Down":"metal","Evanescence":"metal","Apocalyptica":"metal, métal symphonique","Megadeth":"thrash metal, heavy metal","Anthrax":"thrash metal","Sepultura":"thrash metal, groove metal","Cavalera":"thrash metal","Machine Head":"groove metal","Limp Bizkit":"nu metal","Enhancer":"nu metal","Pleymo":"nu metal","Mass Hysteria":"nu metal","Iron Maiden":"heavy metal","Judas Priest":"heavy metal","Bruce Dickinson":"heavy metal","Battle Beast":"heavy metal, power metal","Volbeat":"heavy metal","Guns N' Roses":"hard rock","Airbourne":"hard rock","Slash":"hard rock","Alice Cooper":"hard rock","Scorpions":"hard rock","Europe":"hard rock","Mötley Crüe":"hard rock","The Pretty Reckless":"hard rock","The Warning":"hard rock","Sabaton":"power metal","Helloween":"power metal","Epica":"métal symphonique","Within Temptation":"métal symphonique","Children of Bodom":"métal symphonique, death mélodique","Amon Amarth":"death mélodique","Cannibal Corpse":"death metal","Deicide":"death metal","Gojira":"death metal, métal progressif","Cradle of Filth":"black métal","Meshuggah":"métal progressif","Ministry":"métal indus","Marilyn Manson":"métal indus","Igorrr":"métal indus","Bullet For My Valentine":"metalcore","Electric Callboy":"metalcore","Landmvrks":"metalcore","Body Count":"hardcore","Biohazard":"hardcore","Suicidal Tendencies":"hardcore","Turnstile":"hardcore","Rise of the Northstar":"hardcore","The Exploited":"hardcore, punk rock","Napalm Death":"grindcore","Clutch":"stoner","Fu Manchu":"stoner","Queens of the Stone Age":"stoner","Lost in Kiev":"post-rock","The Offspring":"punk rock","Blink-182":"punk rock, pop punk","Simple Plan":"punk rock, pop punk","Fall Out Boy":"punk rock, pop punk","Sex Pistols":"punk rock","Tagada Jones":"punk rock","Les Wampas":"punk rock","Ultra Vomit":"punk rock, métal parodique","Foo Fighters":"rock alternatif","Biffy Clyro":"rock alternatif","Twenty One Pilots":"rock alternatif","The Smashing Pumpkins":"rock alternatif, grunge","Weezer":"rock alternatif","Primus":"rock alternatif, rock fusion","The Killers":"rock alternatif, rock indé","Faith No More":"rock alternatif, rock fusion","Last Train":"rock alternatif","Eiffel":"rock alternatif, rock","No One Is Innocent":"rock alternatif","Lofofora":"rock alternatif","Mademoiselle K":"rock alternatif","Indochine":"rock alternatif, rock","Shaka Ponk":"rock alternatif, rock fusion","Royal Blood":"rock","The Molotovs":"rock","Lynyrd Skynyrd":"rock, southern rock","Yarol Poupaud":"rock","FFF":"rock, rock fusion","Magma":"rock progressif","Slift":"rock psychédélique","Babymetal":"métal japonais","Hanabie":"métal japonais, metalcore japonais"};
@@ -1277,11 +1280,15 @@ L.push(eu[key]={d,n:b,v:ci+', '+v,c:co,k,paris:co==='France'&&k<40,fr:co==='Fran
 L.forEach(c=>{c.t=hasT(c.d,c.n);c.nw=c.eu?c.mine.some(b=>hasN(c.d,b)):hasN(c.d,c.n);c.h=wnorm([c.n,c.v,c.mine.join(' '),styles(c)].join(' '))});
 return L.filter(c=>c.d>=T0).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.n.localeCompare(b.n))})();
 const cwhere=(c,w)=>w==='paris'?!!c.paris&&!c.fe:w==='fr'?!!c.fr:true;
-const cfind=c=>cband?c.mine.includes(cband):!cq||c.h.includes(cq);
+const cfind=c=>(!cs||c.v===cs)&&(cband?c.mine.includes(cband):!cq||c.h.includes(cq));
 const cok=(c,w,who)=>cwhere(c,w)&&(who==='mine'?c.mine.length>0:!c.bar)&&(cvn||!(window.isNon&&isNon(c.n)))&&(!cn||c.nw)&&cfind(c);
 /* mode Nouveautés : toute l'Europe, tous les concerts, nouveaux seulement ; la fonction rendue remet vos réglages */
-window.CNW=()=>{const o={cw,cwho,cn,cq,cband,v:wqi.value};const set=x=>{({cw,cwho,cn,cq,cband}=x);wqi.value=x.v;document.querySelector('#wqbox .sclr').hidden=!x.v;yrender()};
-if(CL.some(c=>c.nw))set({cw:'all',cwho:'all',cn:true,cq:'',cband:'',v:''});return()=>set(o)};
+window.CNW=()=>{const o={cw,cwho,cn,cq,cband,cs,v:wqi.value};const set=x=>{({cw,cwho,cn,cq,cband,cs}=x);majs();wqi.value=x.v;document.querySelector('#wqbox .sclr').hidden=!x.v;yrender()};
+if(CL.some(c=>c.nw))set({cw:'all',cwho:'all',cn:true,cq:'',cband:'',cs:'',v:''});return()=>set(o)};
+const majs=()=>{const C=document.getElementById('cchoix');document.getElementById('csalle').setAttribute('aria-pressed',!!cs);C.hidden=!cs;C.textContent=cs?cs+'  ✕':'';C.setAttribute('aria-label',cs?'Salle '+cs+' : revoir toutes les salles':'')};
+const csal=v=>{cs=v;majs();yrender()};
+document.getElementById('csalle').addEventListener('click',()=>{const g=cs;cs='';const n={};CL.filter(c=>cok(c,cw,cwho)&&!c.fe).forEach(c=>n[c.v]=(n[c.v]||0)+1);cs=g;SALLES(n,cs,csal)});
+document.getElementById('cchoix').addEventListener('click',()=>csal(''));
 const crow=c=>{const x=dt(c.d),an=c.d.slice(0,4)>T0.slice(0,4)?' '+c.d.slice(2,4):'';const first=String(c.n).split(' + ')[0];
 const place=c.fe?flag(c.c)+esc(c.dl)+' · '+esc(c.v):c.eu?(c.paris?'':flag(c.c))+esc(c.v):esc(c.v)+(c.g?' · '+esc(c.g):'');
 const dist=(c.eu||c.fe)&&!c.paris?' · '+(c.k?c.k.toLocaleString('fr-FR')+' km':'< 100 km'):'';
@@ -1860,7 +1867,7 @@ body .bh #cfe.cnt .ch:first-child::after{content:"·";margin:0 6px}
 <script id="rearr">
 /* Changement de filtre : les cartes se réarrangent en glissant, les nouvelles apparaissent en fondu (Seb 29/12) */
 (()=>{
-const CLIC='#ysort button,#fsort button,#rsort button,#salledlg button,#bchoix,#nontri button,#wall',COCHE='#cmine,#ftop10,#cvnon,#fvnon,#bvnon,#rvnon,#rmine,#rnew,#cnew,#fnew,#bnew',SAISIE='#bq,#wq,#fq,#gdq';
+const CLIC='#ysort button,#fsort button,#rsort button,#salledlg button,#bchoix,#cchoix,#nontri button,#wall',COCHE='#cmine,#ftop10,#cvnon,#fvnon,#bvnon,#rvnon,#rmine,#rnew,#cnew,#fnew,#bnew',SAISIE='#bq,#wq,#fq,#gdq';
 const CARTES='main .row,main .gig,main .fc,main article,main .nonrow,main .gdw';
 const doux=matchMedia('(prefers-reduced-motion:reduce)');
 const vues=()=>{const n={};return [...document.querySelectorAll(CARTES)].filter(c=>c.getClientRects().length).map(c=>{const t=c.textContent;n[t]=(n[t]||0)+1;return{c,id:t+'#'+n[t],r:c.getBoundingClientRect()}})};
@@ -1890,10 +1897,10 @@ body #caldlg #caljours button[aria-current="date"].de,body #caldlg #caljours but
 /* Bars : loupe, dates et salle (Seb 29/12) */
 .cbar #bsbtn{margin-left:auto}
 #bqbox{margin:0 0 12px}#bqbox input{margin:0;width:100%;box-sizing:border-box}
-#bqbox[hidden],#bchoix[hidden]{display:none}
-#bsalle[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
-#bsalle svg circle{fill:none}
-#bchoix{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:0 0 12px;padding:0 16px;border:1px solid var(--acc);border-radius:20px;background:none;color:var(--ink);font:700 15px var(--bf);cursor:pointer}
+#bqbox[hidden],#bchoix[hidden],#cchoix[hidden]{display:none}
+#bsalle[aria-pressed=true],#csalle[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+#bsalle svg circle,#csalle svg circle{fill:none}
+#bchoix,#cchoix{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:0 0 12px;padding:0 16px;border:1px solid var(--acc);border-radius:20px;background:none;color:var(--ink);font:700 15px var(--bf);cursor:pointer}
 body .bh #c10.cnt .ch{display:block!important}
 body .bh #c10 .ch::after{content:none!important}
 @media(max-width:600px){#s10 .cbar{gap:6px!important}#s10 .cbar .cib{width:48px!important;height:48px!important}}
