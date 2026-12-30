@@ -714,7 +714,7 @@ const FFIN=(d,l)=>{if(/confirmer/.test(l))return null;const M=['janvier','févri
 </div>
 </section>
 </main>
-<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> mercredi 30 décembre 2026 à 21 h 33, générée en 10 minutes environ.</p></div></footer>
+<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> mercredi 30 décembre 2026 à 22 h 22, générée en 10 minutes environ.</p></div></footer>
 
 
 <script id="favjs">
@@ -2219,9 +2219,11 @@ addEventListener('popstate',e=>{if(d.open){d.close();e.stopImmediatePropagation(
 [['cnew','#ysort .fnw'],['fnew','#fsort .fnw'],['bnew','#filters .fnw']].forEach(([i,q])=>{const c=document.getElementById(i),b=document.querySelector(q);if(!c||!b)return;const maj=()=>{c.checked=b.getAttribute('aria-pressed')==='true';c.closest('label').hidden=b.hidden};c.addEventListener('change',()=>{if(c.checked!==(b.getAttribute('aria-pressed')==='true'))b.click()});new MutationObserver(maj).observe(b,{attributes:true,attributeFilter:['aria-pressed','hidden']});maj()});</script>
 <style id="claircss">
 /* Mode clair « blanc et rouge » (Seb 30/12, proposition B). Le sombre reste le thème par défaut. */
-.themesw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:0 0 14px;padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:22px;background:var(--card);font-weight:800;font-size:15px}
-.themesw>div{display:flex;flex:1 1 220px;justify-content:flex-end;gap:3px}
-.themesw button{flex:1;max-width:120px;min-height:40px;padding:0 8px;border:0;border-radius:30px;background:none;color:var(--ink);font:800 13.5px var(--bf);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.themesw{display:block;margin:0 0 14px;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+.themesw>span{display:block;margin:0 4px 10px;text-align:left;font-weight:800;font-size:15px}
+.themesw>div{display:flex;padding:4px;border:1px solid var(--line);border-radius:22px}
+.themesw button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:9px 0;border:0;border-radius:18px;background:none;color:var(--ink);font:800 14px var(--bf);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.themesw button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .themesw button[aria-pressed=true]{background:var(--acc);color:var(--on)}
 html[data-theme="light"]{color-scheme:light;--bg:#f2f2f5;--panel:#fff;--line:#dcdce3;--ink:#15151a;--mute:#62626b;--red:#d5202b;--acc:#d5202b;--on:#fff;--card:#fff;--bone:#15151a;--fav:#9a6000}
 html[data-theme="light"],html[data-theme="light"] body{background:#f2f2f5!important;color:var(--ink)}
@@ -2279,7 +2281,7 @@ html[data-theme="light"] body .gdb.on.tk small{color:#178a43}
 html[data-theme="light"] body #salledlg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
 <script id="themejs">['sgroupes','smasques'].forEach(id=>{const s=document.getElementById(id);if(!s)return;const d=document.createElement('div');d.className='themesw';d.setAttribute('role','group');d.setAttribute('aria-label','Thème');
-d.innerHTML='<span>Thème</span><div>'+[['sombre','Sombre'],['clair','Clair'],['auto','Téléphone']].map(([v,n])=>'<button type="button" data-t="'+v+'">'+n+'</button>').join('')+'</div>';s.querySelector('.bh').after(d);
+d.innerHTML='<span>Thème</span><div>'+[['clair','Clair','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>'],['sombre','Sombre','<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'],['auto','Auto','<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>']].map(([v,n,x])=>'<button type="button" data-t="'+v+'"'+(v==='auto'?' aria-label="Automatique, comme le téléphone" title="Comme le téléphone"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+x+'</svg>'+n+'</button>').join('')+'</div>';s.querySelector('.bh').after(d);
 d.onclick=e=>{const b=e.target.closest('button');if(!b)return;window.MRTHEME=b.dataset.t;try{localStorage.setItem('mr-theme',b.dataset.t)}catch(x){}applyTheme()}});applyTheme();</script>
 </body>
 </html>
