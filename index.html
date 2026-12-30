@@ -1943,15 +1943,16 @@ body main section#recherche.band[data-mode=b] #rsort :is(button[data-s=fr],butto
 body main section#recherche.band[data-mode=b] #rsort button[data-s=paris]{flex:0 0 76px!important}
 body main section#recherche.band[data-mode=b] #rsort .sws{margin-left:auto}
 /* cartes de la même taille sur Bars, Concerts et Festivals (Seb 29/12) : bloc texte de hauteur fixe, deux lignes au plus par élément */
-body main :is(#week,#year,#ryear,#fest) .row>div{height:72px;overflow:hidden}
-body main :is(#perso,#favs) .row>div{height:58px;overflow:hidden}
+body main :is(#week,#year,#ryear) .row>div{overflow:hidden}
+body main #fest .row>div{overflow:hidden}
+body main :is(#perso,#favs) .row>div{overflow:hidden}
 body main :is(#week,#year,#ryear,#fest,#perso,#favs) .row>div>:is(b,small){display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;line-height:1.2!important}
 body main :is(#week,#year,#ryear) .row>div>b{-webkit-line-clamp:2}
 body main :is(#year,#ryear) .row>div:has(>.cwith)>b{-webkit-line-clamp:1}
 body main :is(#week,#year,#ryear,#perso,#favs) .row>div>small:not(.cwith){-webkit-line-clamp:2}
 body main #fest .row>div>small.tetes{-webkit-line-clamp:2;margin-top:2px}
 /* cartes plus basses (Seb 29/12) : boutons de 38px, marges réduites */
-body main :is(#week,#year,#ryear,#fest,#perso,#favs) .row{padding-top:10px!important;padding-bottom:10px!important;row-gap:8px!important}
+body main :is(#week,#year,#ryear,#fest,#perso,#favs) .row{padding-top:10px!important;padding-bottom:10px!important;row-gap:6px!important}
 body main :is(#week,#year,#ryear,#fest,#perso,#favs) .row .yb :is(a,.fvb):not(#_){height:38px!important;min-height:38px!important}
 #cfav{display:none!important}
 body main :is(#week,#year,#ryear,#fest,#perso,#favs) .row>div>small .tkb{padding-top:0!important;padding-bottom:0!important;line-height:14px}
