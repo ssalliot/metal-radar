@@ -592,8 +592,12 @@ section.band#sfav{--bb:#050404}
 const JVS=(a,b)=>{if(!b)return false;const x=new Date(a+'T12:00:00'),y=new Date(b+'T12:00:00');for(let n=0;x<=y;x.setDate(x.getDate()+1),n++)if(n>2||![4,5,6].includes(x.getDay()))return false;return true};
 /* dernier jour d'un festival, lu dans son libellé (null si dates à confirmer) */
 const FFIN=(d,l)=>{if(/confirmer/.test(l))return null;const M=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],x=[...l.matchAll(/(\d+)(?:er)?\s+([a-zéû]+)/g)].pop(),m=x?M.indexOf(x[2]):-1;if(m<0)return d;const y=+d.slice(0,4)+(m<+d.slice(5,7)-1?1:0);return y+'-'+String(m+1).padStart(2,'0')+'-'+String(x[1]).padStart(2,'0')};</script>
+<style id="topcss">/* appli installée sur iPhone : bande unie sous l'heure et la batterie (hauteur nulle dans Safari), Seb 30/12.
+   Ne pas mettre pointer-events:none : iOS 26 ne la verrait plus et remettrait son dégradé. */
+#topbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background-color:#ff8a1f;z-index:999}</style>
 </head>
 <body>
+<div id="topbar" aria-hidden="true"></div>
 <!-- zoom interdit (22/12) : on ne fait que défiler ; iOS ignore user-scalable, d'où le blocage du pincement et du double-tap -->
 <style id="nozoom">html,body{touch-action:pan-x pan-y}input,select,textarea{font-size:16px!important}</style>
 <script>(()=>{const stop=e=>e.preventDefault(),o={passive:false};['gesturestart','gesturechange','dblclick'].forEach(t=>document.addEventListener(t,stop,o));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},o);document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},o)})()</script>
@@ -710,7 +714,7 @@ const FFIN=(d,l)=>{if(/confirmer/.test(l))return null;const M=['janvier','févri
 </div>
 </section>
 </main>
-<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> mercredi 30 décembre 2026 à 21 h 06, générée en 10 minutes environ.</p></div></footer>
+<footer class="pied"><div class="wrap"><p class="gen" id="gentime"><b>Dernière mise à jour :</b> mercredi 30 décembre 2026 à 21 h 33, générée en 10 minutes environ.</p></div></footer>
 
 
 <script id="favjs">
@@ -2268,8 +2272,8 @@ html[data-theme="light"] body #caldlg #calaide,html[data-theme="light"] body #ca
 html[data-theme="light"] body #bilan h3{color:var(--acc)}
 html[data-theme="light"] body #bilan h4{color:var(--ink)}
 html[data-theme="light"] body .pied .gen::after{color:var(--acc)}
-/* appli installée sur iPhone : l'heure et la batterie restent blanches, on les pose sur une bande rouge (hauteur nulle dans Safari) */
-html[data-theme="light"] body::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#d5202b;z-index:999;pointer-events:none}
+/* bande du haut (heure, batterie) en rouge uni ; voir #topbar */
+html[data-theme="light"] #topbar{background-color:#d5202b}
 html[data-theme="light"] body .gdb.on.tk{border-left-color:#178a43}
 html[data-theme="light"] body .gdb.on.tk small{color:#178a43}
 html[data-theme="light"] body #salledlg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
