@@ -2206,8 +2206,8 @@ html[data-theme="light"] body :is(section.band,#sfav,#sperso,#sia){--c:#d5202b!i
 html[data-theme="light"] body #tabs{background:#fff!important;border-color:var(--line)!important}
 /* barres de filtres */
 html[data-theme="light"] body main section.band:is(#s10,#s12,#recherche,#festivals,#sperso,#sfav) :is(#filters,#ysort,#fsort,#rsort,.filters).filters{background:#fff!important;border-color:var(--line)!important;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-html[data-theme="light"] body .sws .vnon{background:#f0f0f3}
-html[data-theme="light"] body .sws .vnon:has(input:checked){background:#2fae52}
+/* filtres actifs : mêmes couleurs qu'en sombre (vert, rouge, dégradé NEW), posées par les règles communes */
+html[data-theme="light"] body .sws .vnon:not(:has(input:checked)){background:#f0f0f3}
 html[data-theme="light"] body .seg button[aria-pressed=true],html[data-theme="light"] body #sub button[aria-current]{background:var(--acc)!important;color:#fff!important}
 html[data-theme="light"] body :is(input[type=search],input[type=text]){background:#fff!important;border-color:var(--line)!important;color:var(--ink)!important}
 /* accueil */
@@ -2236,7 +2236,8 @@ html[data-theme="light"] body #recherche .row{background:#fff!important;border-c
 /* restes en couleurs claires sur fond sombre */
 html[data-theme="light"] body #sia p{color:var(--ink)}
 html[data-theme="light"] body .pied .gen{color:var(--mute)}
-html[data-theme="light"] body .fvb[aria-pressed=true]{color:#b77400}
+html[data-theme="light"] body .fvb:not(.nob,.oui)[aria-pressed=true]{color:#e29a00;border-color:#e29a00}
+html[data-theme="light"] body .fvb.nob[aria-pressed=true]{color:#d5202b;border-color:#d5202b}
 html[data-theme="light"] body .fvb.oui[aria-pressed=true]{color:#178a43;border-color:#178a43}
 html[data-theme="light"] body .gdg .gdl{color:var(--acc)}
 html[data-theme="light"] body .row .j{color:#9a6000}
@@ -2249,6 +2250,9 @@ html[data-theme="light"] body #bilan h4{color:var(--ink)}
 html[data-theme="light"] body .pied .gen::after{color:var(--acc)}
 /* appli installée sur iPhone : l'heure et la batterie restent blanches, on les pose sur une bande rouge (hauteur nulle dans Safari) */
 html[data-theme="light"] body::after{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#d5202b;z-index:999;pointer-events:none}
+html[data-theme="light"] body .gdb.on.tk{border-left-color:#178a43}
+html[data-theme="light"] body .gdb.on.tk small{color:#178a43}
+html[data-theme="light"] body #salledlg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
 <script id="themejs">(()=>{const h=document.documentElement,meta=()=>{const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=h.dataset.theme==='light'?'#f2f2f5':'#100b12'};
 ['sgroupes','smasques'].forEach(id=>{const s=document.getElementById(id);if(!s)return;const l=document.createElement('label');l.className='themesw';l.innerHTML='<span>Mode clair</span><input type="checkbox" role="switch">';s.querySelector('.bh').after(l);
