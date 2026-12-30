@@ -1326,7 +1326,7 @@ const crow=c=>{const x=dt(c.d),an=c.d.slice(0,4)>T0.slice(0,4)?' '+c.d.slice(2,4
 const place=c.fe?flag(c.c)+esc(c.dl)+' · '+esc(c.v):c.eu?(c.paris?'':flag(c.c))+esc(c.v):esc(c.v)+(c.g?' · '+esc(c.g):'');
 const dist=(c.eu||c.fe)&&!c.paris?' · '+(c.k?c.k.toLocaleString('fr-FR')+' km':'< 100 km'):'';
 const link=c.u||('https://www.google.com/search?q='+encodeURIComponent(first+' '+c.v+' billets '+c.d.slice(0,4)));
-return `<div class="row${c.t?' tk':''}"><span class="n">${x.getDate()}<i>${MO3[x.getMonth()]}</i></span><div><b>${hlx(c.n)}</b><small>${c.nw?NWB:''}${c.t?TKB:''}${c.fe?'Festival · ':''}${place}${dist}</small>${c.fe?`<small class="cwith">Avec ${c.mine.map(b=>'<em class="fn">'+esc(b)+'</em>').join(', ')}</small>`:''}</div><span class="yb">${c.fe?'':icb(yt(first+' live'),first,c.n)}${!c.eu&&!c.fe?CBT('salle','Salle',vurl(c.v)):''}${c.fe||c.eu||c.inf?CBT('infos','Infos',link):CBT('billet','Billets',link)}${fvb(c.d,c.n,c.v,c.fu)}</span></div>`};
+return `<div class="row${c.t?' tk':''}"><span class="n">${x.getDate()}<i>${MO3[x.getMonth()]}</i></span><div><b>${hlx(c.n)}</b><small>${c.nw?NWB:''}${c.t?TKB:''}${c.fe?'Festival · ':''}${place}${dist}</small>${c.tetes!==undefined?(c.tetes?`<small class="cwith tetes">${lu(c.tetes)}</small>`:''):c.fe?`<small class="cwith">Avec ${c.mine.map(b=>'<em class="fn">'+esc(b)+'</em>').join(', ')}</small>`:''}</div><span class="yb">${c.fe?'':icb(yt(first+' live'),first,c.n)}${!c.eu&&!c.fe?CBT('salle','Salle',vurl(c.v)):''}${c.fe||c.eu||c.inf?CBT('infos','Infos',link):CBT('billet','Billets',link)}${fvb(c.d,c.n,c.v,c.fu)}</span></div>`};
 const yrender=()=>{const l=CL.filter(c=>cok(c,cw,cwho));const el=document.getElementById('year');let h='';if(window.SBOX&&document.getElementById('wq').value)SBOX(true);
 h=l.map(crow).join('');
 el.innerHTML=l.length?`<div class="rows">${h}</div>`:'';
@@ -1363,7 +1363,7 @@ const tete=a=>wnorm(names(a)[0]);
 const tous=()=>{
 const L=CL.filter(c=>!c.fe);
 W.forEach(g=>{if(!names(g.a).some(cf)&&!L.some(c=>c.d===g.d&&tete(c.n)===tete(g.a)))L.push({d:g.d,n:g.a,v:g.v,paris:1,bar:1,mine:[],u:g.u,fu:g.u,t:hasT(g.d,g.a),nw:hasN(g.d,g.a)})});
-FE.forEach(f=>L.push({d:f[1],d0:debut(f),d1:fin(f),n:f[0],dl:f[2],v:f[3]+', '+f[4],c:f[4],k:f.k,kr:f.kr,fe:1,mine:names(f[7]).map(cf).filter(Boolean),u:f[8],fu:f[8],t:hasT(f[1],f[0]),nw:hasN(f[1],f[0])}));
+FE.forEach(f=>L.push({d:f[1],d0:debut(f),d1:fin(f),n:f[0],dl:f[2],v:f[3]+', '+f[4],c:f[4],k:f.k,kr:f.kr,fe:1,tetes:f[7],mine:names(f[7]).map(cf).filter(Boolean),u:f[8],fu:f[8],t:hasT(f[1],f[0]),nw:hasN(f[1],f[0])}));
 return L};
 let a='',b='',ou='paris',voir=false,seuls=false,neufs=false,genre='c',F=null;
 /* mêmes lieux que sur la page Concerts (Seb 28/12) ; un festival compte pour Paris à moins de 100 km */
@@ -1767,7 +1767,7 @@ main section#s12.band #ysort.filters,main section#festivals.band #fsort.filters{
 :is(#ysort,#fsort,#rsort,#filters) .sws{flex:none;gap:5px;margin:0 3px 0 auto}
 main section#s12.band #ysort.filters button[data-s]:not(.fnw),main section#festivals.band #fsort.filters button[data-s]:not(.fnw),main section#recherche.band #rsort.filters button[data-s]{flex:1 1 auto;padding:0 2px;font-size:14px!important}
 @media(max-width:374px){main section#s12.band #ysort.filters,main section#festivals.band #fsort.filters,main section#recherche.band #rsort.filters{flex-wrap:wrap}:is(#ysort,#fsort,#rsort) .sws{flex:1 0 100%;justify-content:space-around;margin:2px 0}}
-#fest .row small.tetes{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;color:var(--ink)}
+:is(#fest,#ryear) .row small.tetes{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;color:var(--ink)}
 /* noms des groupes et des festivals un peu plus gros (Seb 29/12) */
 :is(#week,#year,#ryear,#fest) .row>div>b{font-size:17.5px!important}
 #fest .gig .gh h3{font-size:19px!important}
