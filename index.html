@@ -703,8 +703,8 @@ const FFIN=(d,l)=>{if(/confirmer/.test(l))return null;const M=['janvier','févri
 <div class="fest clip open" id="fest"></div>
 <button class="more" data-t="fest">Voir tous les festivals</button>
 </section>
-<section class="band param" id="sgroupes" style="--c:#ff8a1f"><div class="bh"><span class="kick">Vos groupes suivis</span><h2>Les paramètres</h2></div><div class="ph2"><h3 id="gdt"></h3><p id="gds"></p></div><div class="sbox" id="gdqbox"><input type="search" id="gdq" placeholder="Chercher ou ajouter un groupe…" maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gdc"></div></section>
-<section class="band param" id="smasques" style="--c:#ff8a1f"><div class="bh"><span class="kick">Pouces vers le bas</span><h2>Les paramètres</h2></div><div class="ph2"><h3 id="nont"></h3><p>Absents des listes. La flèche les fait revenir.</p></div><div class="seg" id="nontri" role="group" aria-label="Trier les masqués"><button type="button" data-t="date" aria-pressed="true">Par date de masquage</button><button type="button" data-t="nom" aria-pressed="false">Par nom</button></div><div id="nonlist"></div></section>
+<section class="band param" id="sgroupes" style="--c:#ff8a1f"><div class="bh"><h2>Les paramètres</h2></div><div class="ph2"><h3 id="gdt"></h3><p id="gds"></p></div><div class="sbox" id="gdqbox"><input type="search" id="gdq" placeholder="Chercher ou ajouter un groupe…" maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gdc"></div></section>
+<section class="band param" id="smasques" style="--c:#ff8a1f"><div class="bh"><h2>Les paramètres</h2></div><div class="ph2"><h3 id="nont"></h3><p>Absents des listes. La flèche les fait revenir.</p></div><div class="seg" id="nontri" role="group" aria-label="Trier les masqués"><button type="button" data-t="date" aria-pressed="true">Par date de masquage</button><button type="button" data-t="nom" aria-pressed="false">Par nom</button></div><div id="nonlist"></div></section>
 <section class="band" id="sia" style="--c:#e8c547">
 <div class="bh"><span class="kick">Pour finir</span><h2>L’anecdote et l’objet du jour</h2></div>
 <div class="anec">
@@ -2060,7 +2060,7 @@ sub.hidden=S.length<2;
 const h=rubs(S,cur);
 if(sub.innerHTML!==h)sub.innerHTML=h;
 /* titre de la page au-dessus des filtres Programme / Wishlist, comme les autres pages (Seb 26/12) */
-const bh=!sub.hidden&&cur.els[0].querySelector('.bh');if(bh&&bh.nextElementSibling!==sub)bh.after(sub);
+const bh=!sub.hidden&&(cur.els[0].querySelector('.themesw')||cur.els[0].querySelector('.bh'));if(bh&&bh.nextElementSibling!==sub)bh.after(sub);
 nwbar.hidden=!nw()};
 const rubs=(S,sel)=>S.map(p=>{const n=p.n&&q('#'+p.n);return`<button type="button" data-p="${p.id}"${p===sel?' aria-current="page"':''}>${p.t}${n&&/\d/.test(n.textContent)?' · '+n.textContent.match(/\d+/)[0]:''}</button>`}).join('');
 const url=p=>p.id==='edito'?location.pathname+location.search:'#'+p.id;
@@ -2086,7 +2086,7 @@ const m=main.cloneNode(false);f.append(m);
 c.querySelectorAll('#sub,script').forEach(x=>x.remove());
 c.querySelectorAll('.rows,#fest,#week,#gdc,#nonlist,#favs,#perso,#ryear').forEach(l=>{while(l.children.length>8)l.lastElementChild.remove()});
 m.append(c)});
-const L=pages(),S=TABS[tabOf(p)][1].map(byId).filter(x=>x&&x.t&&L.includes(x)),bh=m.querySelector('.bh');
+const L=pages(),S=TABS[tabOf(p)][1].map(byId).filter(x=>x&&x.t&&L.includes(x)),bh=m.querySelector('.themesw')||m.querySelector('.bh');
 if(S.length>1&&bh){const s=document.createElement('div');s.id='sub';s.innerHTML=rubs(S,p);bh.after(s)}
 document.body.append(f);return f};
 const pose=x=>{bouge().forEach(e=>e.style.transform=`translate3d(${x}px,0,0)`);if(G)G.f.style.transform=`translate3d(${x+G.d*innerWidth}px,0,0)`};
@@ -2219,11 +2219,9 @@ addEventListener('popstate',e=>{if(d.open){d.close();e.stopImmediatePropagation(
 [['cnew','#ysort .fnw'],['fnew','#fsort .fnw'],['bnew','#filters .fnw']].forEach(([i,q])=>{const c=document.getElementById(i),b=document.querySelector(q);if(!c||!b)return;const maj=()=>{c.checked=b.getAttribute('aria-pressed')==='true';c.closest('label').hidden=b.hidden};c.addEventListener('change',()=>{if(c.checked!==(b.getAttribute('aria-pressed')==='true'))b.click()});new MutationObserver(maj).observe(b,{attributes:true,attributeFilter:['aria-pressed','hidden']});maj()});</script>
 <style id="claircss">
 /* Mode clair « blanc et rouge » (Seb 30/12, proposition B). Le sombre reste le thème par défaut. */
-.themesw{display:block;margin:0 0 14px;padding:12px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
-.themesw>span{display:block;margin:0 4px 10px;text-align:left;font-weight:800;font-size:15px}
-.themesw>div{display:flex;padding:4px;border:1px solid var(--line);border-radius:22px}
-.themesw button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:9px 0;border:0;border-radius:18px;background:none;color:var(--ink);font:800 14px var(--bf);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.themesw button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.themesw{display:flex;gap:2px;width:max-content;margin:0 auto 10px;padding:3px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+.themesw button{display:flex;align-items:center;justify-content:center;width:46px;height:34px;padding:0;border:0;border-radius:18px;background:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.themesw button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .themesw button[aria-pressed=true]{background:var(--acc);color:var(--on)}
 html[data-theme="light"]{color-scheme:light;--bg:#f2f2f5;--panel:#fff;--line:#dcdce3;--ink:#15151a;--mute:#62626b;--red:#d5202b;--acc:#d5202b;--on:#fff;--card:#fff;--bone:#15151a;--fav:#9a6000}
 html[data-theme="light"],html[data-theme="light"] body{background:#f2f2f5!important;color:var(--ink)}
@@ -2281,7 +2279,7 @@ html[data-theme="light"] body .gdb.on.tk small{color:#178a43}
 html[data-theme="light"] body #salledlg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 </style>
 <script id="themejs">['sgroupes','smasques'].forEach(id=>{const s=document.getElementById(id);if(!s)return;const d=document.createElement('div');d.className='themesw';d.setAttribute('role','group');d.setAttribute('aria-label','Thème');
-d.innerHTML='<span>Thème</span><div>'+[['clair','Clair','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>'],['sombre','Sombre','<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'],['auto','Auto','<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>']].map(([v,n,x])=>'<button type="button" data-t="'+v+'"'+(v==='auto'?' aria-label="Automatique, comme le téléphone" title="Comme le téléphone"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+x+'</svg>'+n+'</button>').join('')+'</div>';s.querySelector('.bh').after(d);
+d.innerHTML=[['clair','Clair','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>'],['sombre','Sombre','<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'],['auto','Automatique, comme le téléphone','<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>']].map(([v,n,x])=>'<button type="button" data-t="'+v+'"'+' aria-label="'+n+'" title="'+n+'"'+'><svg viewBox="0 0 24 24" aria-hidden="true">'+x+'</svg></button>').join('');s.querySelector('.bh').after(d);
 d.onclick=e=>{const b=e.target.closest('button');if(!b)return;window.MRTHEME=b.dataset.t;try{localStorage.setItem('mr-theme',b.dataset.t)}catch(x){}applyTheme()}});applyTheme();</script>
 </body>
 </html>
