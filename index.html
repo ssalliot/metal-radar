@@ -706,7 +706,7 @@ const FFIN=(d,l)=>{if(/confirmer/.test(l))return null;const M=['janvier','févri
 <section class="band param" id="sparam" style="--c:#ff8a1f"><div class="bh"><h2>Les paramètres</h2></div><h4 class="mt">Apparence</h4><div class="themeslot"></div><h4 class="mt">Vos listes</h4><div class="mcard"><button type="button" class="mr" id="mgroupes"><em class="mg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5.5 21v-1.5a6.5 6.5 0 0 1 13 0V21z"/><circle cx="4" cy="10" r="2.6"/><circle cx="20" cy="10" r="2.6"/><path d="M0 19.500v-.5a4 4 0 0 1 5.200-3.800 8.500 8.500 0 0 0-1.500 4.300zM24 19.500v-.5a4 4 0 0 0-5.200-3.800 8.500 8.500 0 0 1 1.500 4.300z"/></svg></em><span><b>Mes groupes</b><small id="mgds"></small></span><u id="mgn"></u><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="mr" id="maime"><em class="mvert"><svg viewBox="0 0 24 24" aria-hidden="true"><path transform="matrix(1 0 0 -1 0 24)" d="M17 14V3H7l-3 7v3h6l-1 5a2 2 0 002 2l3-6zM17 3h3v11h-3"/></svg></em><span><b>J’aime bien</b><small>Vos pouces vers le haut</small></span><u id="mon"></u><svg viewBox="0 0 24 24" aria-hidden="true" class="chev"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="mr" id="mmasques"><em class="mrouge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V3H7l-3 7v3h6l-1 5a2 2 0 002 2l3-6zM17 3h3v11h-3"/></svg></em><span><b>Masqués</b><small>Groupes et festivals</small></span><u id="mmn"></u><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="mr" id="meval"><em class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5a3.5 3.5 0 1 1 5.2 3.1c-1.1.6-1.7 1.3-1.7 2.6M12 18.5v.1"/></svg></em><span><b>À évaluer</b><small>Ni pouce, ni favori</small></span><u id="men"></u><svg viewBox="0 0 24 24" aria-hidden="true" class="chev"><path d="M9 5l7 7-7 7"/></svg></button></div><h4 class="mt">La page</h4><div class="mcard"><button type="button" class="mr" id="mmaj"><em class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-2.3-5.6M20 3v5h-5"/></svg></em><span><b>Dernière mise à jour</b><small>Ce qui a été vérifié ou non</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
 <section class="band param" id="sgroupes" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>Mes groupes</h2></div><div class="ph2"><h3 id="gdt"></h3><p id="gds"></p></div><div class="sbox" id="gdqbox"><input type="search" id="gdq" placeholder="Chercher ou ajouter un groupe…" maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gdc"></div></section>
 <section class="band param" id="smasques" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>Masqués</h2></div><div class="ph2"><h3 id="nont"></h3><p>Absents des listes. La flèche les fait revenir.</p></div><div class="seg" id="nontri" role="group" aria-label="Trier les masqués"><button type="button" data-t="date" aria-pressed="true">Par date de masquage</button><button type="button" data-t="nom" aria-pressed="false">Par nom</button></div><div id="nonlist"></div></section>
-<section class="band param" id="saime" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>J’aime bien</h2></div><div class="ph2"><p>Touchez le pouce pour le retirer.</p></div><div id="aimelist" class=""></div></section>
+<section class="band param" id="saime" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>J’aime bien</h2></div><div class="ph2"><p>Touchez le pouce pour le retirer.</p></div><div class="seg" id="aimtri" role="group" aria-label="Trier les J’aime bien" hidden><button type="button" data-t="date" aria-pressed="true">Par date de marquage</button><button type="button" data-t="nom" aria-pressed="false">Par nom</button></div><div id="aimelist" class=""></div></section>
 <section class="band param" id="seval" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>À évaluer</h2></div><div class="ph2"><p>La prochaine date de chaque groupe ou festival sans pouce ni favori.</p></div><div id="evalist" class="rows"></div></section>
 <section class="band" id="sia" style="--c:#e8c547">
 <div class="bh"><span class="kick">Pour finir</span><h2>L’anecdote et l’objet du jour</h2></div>
@@ -815,7 +815,7 @@ if(d.vu&&(Math.abs(dx)>1||Math.abs(dy)>1))x.animate([{transform:`translate(${dx}
 return {partie,libre,rendre,glisser}};
 document.addEventListener('click',async ev=>{const b=ev.target.closest('.fvb');if(!b)return;ev.preventDefault();ev.stopPropagation();
 const {k,d,n,v,u}=b.dataset,old=F[k];
-if(old)delete F[k];else F[k]={d,n:n.slice(0,160),v:k.startsWith('non_')?new Date().toISOString():v.slice(0,160),u:u.slice(0,500)};
+if(old)delete F[k];else F[k]={d,n:n.slice(0,160),v:/^(non|oui)_/.test(k)?new Date().toISOString():v.slice(0,160),u:u.slice(0,500)};
 const neuf=F[k];let fini;const sauve=new Promise(r=>fini=r);
 const autre=old?'':k.startsWith('non_')?'oui_'+k.slice(4):k.startsWith('oui_')?'non_'+k.slice(4):'',avant=F[autre];if(avant)delete F[autre];
 seq++;pending++;
@@ -1916,7 +1916,7 @@ body .bh #cfe.cnt .ch:first-child::after{content:"·";margin:0 6px}
 .param .ph2 h3{margin:0;font-size:22px;color:var(--acc)}
 .param .ph2 p{margin:4px 0 12px;font-size:14px;color:var(--mute)}
 .param #gds b{color:var(--acc)}
-.param .gsr,.param #gdqbox,.param #nontri{margin:0 0 8px}
+.param .gsr,.param #gdqbox,.param :is(#nontri,#aimtri){margin:0 0 8px}
 .param #gdc{padding:0}
 .param .nonrow{padding:12px 0}
 .param .nong{margin:18px 0 2px;font:800 17px var(--bf)}
@@ -1924,7 +1924,7 @@ body .bh #cfe.cnt .ch:first-child::after{content:"·";margin:0 6px}
 <script id="rearr">
 /* Changement de filtre : les cartes se réarrangent en glissant, les nouvelles apparaissent en fondu (Seb 29/12) */
 (()=>{
-const CLIC='#ysort button,#fsort button,#rsort button,#salledlg button,#bchoix,#cchoix,#fchoix,#fwall,.pchip,#nontri button,#wall',COCHE='#bjvs,#cjvs,#fjvs,#cmine,#ftop10,#cvnon,#fvnon,#bvnon,#rvnon,#rmine,#rnew,#cnew,#fnew,#bnew',SAISIE='#bq,#wq,#fq,#gdq';
+const CLIC='#ysort button,#fsort button,#rsort button,#salledlg button,#bchoix,#cchoix,#fchoix,#fwall,.pchip,#nontri button,#aimtri button,#wall',COCHE='#bjvs,#cjvs,#fjvs,#cmine,#ftop10,#cvnon,#fvnon,#bvnon,#rvnon,#rmine,#rnew,#cnew,#fnew,#bnew',SAISIE='#bq,#wq,#fq,#gdq';
 const CARTES='main .row,main .gig,main .fc,main article,main .nonrow,main .gdw';
 const doux=matchMedia('(prefers-reduced-motion:reduce)');
 const vues=()=>{const n={};return [...document.querySelectorAll(CARTES)].filter(c=>c.getClientRects().length).map(c=>{const t=c.textContent;n[t]=(n[t]||0)+1;return{c,id:t+'#'+n[t],r:c.getBoundingClientRect()}})};
@@ -2208,7 +2208,7 @@ body main :is(#sgroupes,#smasques,#saime,#seval) .bh>h2{flex:1 1 auto!important;
 :is(#week,#year,#ryear,#fest) .row .nwb,#fest .gig .gh .nwb{position:absolute;top:0;right:0;width:66px;height:66px;margin:0;padding:0;overflow:hidden;background:none;border-radius:0 21px 0 0;font-size:0;line-height:0;pointer-events:none}
 :is(#week,#year,#ryear,#fest) .row .nwb::after,#fest .gig .gh .nwb::after{content:"NEW";position:absolute;top:12px;right:-25px;width:96px;transform:rotate(45deg);background:linear-gradient(135deg,#8b5cf6,#db2777);color:#fff;font:800 11px/20px var(--bf);letter-spacing:.08em;text-align:center;box-shadow:0 2px 8px rgba(192,50,180,.45)}
 :is(#week,#year,#ryear,#fest) .row:has(.nwb) b,#fest .gig:has(.nwb) .gh h3{padding-right:34px}
-#nontri{margin:0 16px 10px;flex:none}#nontri[hidden]{display:none}
+:is(#nontri,#aimtri){margin:0 16px 10px;flex:none}:is(#nontri,#aimtri)[hidden]{display:none}
 #favtoast .annul{display:block;margin:10px auto 0;min-height:40px;padding:0 22px;border:0;border-radius:20px;background:#111;color:#ffd23f;font:800 15px var(--bf);cursor:pointer}
 .nonlink{display:block;margin:14px auto 0;background:none;border:0;color:var(--mut,var(--ink));text-decoration:underline;font:600 14px var(--bf);cursor:pointer}
 #fqbox{margin:0 0 12px}#fqbox input{margin:0;width:100%;box-sizing:border-box}
@@ -2322,11 +2322,15 @@ d.onclick=e=>{const b=e.target.closest('button');if(!b)return;window.MRTHEME=b.d
 <script id="avisjs">(()=>{const $=i=>document.getElementById(i),M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const play=n=>typeof icb==='function'?icb('https://www.youtube.com/results?search_query='+encodeURIComponent(n+' live'),n):'';
-const vide=t=>`<p class="nonew">${t}</p>`;let vuA,vuE;
+const vide=t=>`<p class="nonew">${t}</p>`;let vuA,vuE,aimtri='date';
+// Mêmes tris que les Masqués (31/12) : date du pouce (rangée dans « v », du plus récent au plus ancien) ou nom.
+const quand=x=>/^\d{4}-\d\d-\d\dT/.test(x.v)?x.v:'',jour=x=>quand(x)?'aimé le '+new Date(quand(x)).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'';
 window.AVIS=()=>{const F=window.FAVS&&FAVS(),D=window.BILAND;if(!F||!D||!$('aimelist'))return;
 /* J’aime bien : les pouces vers le haut */
 const A=Object.entries(F).filter(([k,x])=>k.startsWith('oui_')&&x&&typeof x.n==='string').sort((a,b)=>a[1].n.localeCompare(b[1].n,'fr'));
-const ha=A.map(([k,x])=>{const fe=/ 20\d\d$/.test(x.n),st=fe?'festival':window.STYLEDE?STYLEDE(x.n):'';return `<div class="nonrow"><div class="nonnom"><b>${e(x.n)}</b><small>${e(st)}</small></div>${fe?'':play(x.n)}<button type="button" class="fvb oui" data-k="${e(k)}" data-d="0000-00-00" data-n="${e(x.n)}" data-v="" data-u="" aria-pressed="true" aria-label="J’aime bien" title="J’aime bien">${window.PHAUT}</button></div>`}).join('')||vide('Aucun pouce vers le haut pour le moment.');
+if(aimtri==='date')A.sort((a,b)=>quand(b[1]).localeCompare(quand(a[1])));
+const tri=$('aimtri');tri.hidden=!A.length;tri.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===aimtri));
+const ha=A.map(([k,x])=>{const fe=/ 20\d\d$/.test(x.n),st=fe?'festival':window.STYLEDE?STYLEDE(x.n):'';return `<div class="nonrow"><div class="nonnom"><b>${e(x.n)}</b><small>${e([st,jour(x)].filter(Boolean).join(' · '))}</small></div>${fe?'':play(x.n)}<button type="button" class="fvb oui" data-k="${e(k)}" data-d="0000-00-00" data-n="${e(x.n)}" data-v="" data-u="" aria-pressed="true" aria-label="J’aime bien" title="J’aime bien">${window.PHAUT}</button></div>`}).join('')||vide('Aucun pouce vers le haut pour le moment.');
 if(ha!==vuA){vuA=ha;$('aimelist').innerHTML=ha}
 /* À évaluer : une carte par groupe ou festival, à sa prochaine date, sans pouce ni favori */
 const now=new Date(),auj=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10),slug=n=>NOMK(n).k.slice(4).replace(/-20\d\d$/,'');
@@ -2336,6 +2340,7 @@ const L=[],pris=new Set();C.forEach(c=>{const s=slug(c[1]);if(!s||pris.has(s))re
 const he=L.map(([d,a,v,u,fe])=>{const x=new Date(d+'T00:00:00');return `<div class="row"><span class="n">${WD(x)}${x.getDate()}<i>${M[x.getMonth()]}</i></span><div><b>${e(a)}</b><small>${fe?'Festival · ':''}${e(v)}</small></div><span class="yb">${fe?'':play(NOMK(a).n)}${fvb(d,a,v,u)}</span></div>`}).join('')||vide('Tout est évalué.');
 if(he!==vuE){vuE=he;$('evalist').innerHTML=he}
 $('mon').textContent=A.length;$('men').textContent=L.length};
+$('aimtri').onclick=ev=>{const b=ev.target.closest('button');if(b){aimtri=b.dataset.t;AVIS()}};
 $('maime').onclick=()=>window.pageParam('saime');$('meval').onclick=()=>window.pageParam('seval');
 AVIS();document.addEventListener('DOMContentLoaded',()=>AVIS())})();</script>
 <style id="grpbleu">
