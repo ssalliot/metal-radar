@@ -708,7 +708,7 @@ const FFIN=(d,l)=>{if(/confirmer/.test(l))return null;const M=['janvier','févri
 <section class="band param" id="smasques" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>Masqués</h2><em class="gros pr" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V3H7l-3 7v3h6l-1 5a2 2 0 002 2l3-6zM17 3h3v11h-3"/></svg></em></div><div class="ph2"><h3 id="nont"></h3><p>Absents des listes. La flèche les fait revenir.</p></div><div class="seg" id="nontri" role="group" aria-label="Trier les masqués"><button type="button" data-t="date" aria-pressed="true">Par date de masquage</button><button type="button" data-t="nom" aria-pressed="false">Par nom</button></div><div id="nonlist"></div></section>
 <section class="band param" id="sfavoris" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>Mes favoris</h2><em class="gros pf" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></em></div><div class="ph2"><p>Vos dates avec une étoile. Touchez l’étoile pour la retirer.</p></div><div id="favlist"></div></section>
 <section class="band param" id="saime" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>J’aime bien</h2><em class="gros pv" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path transform="matrix(1 0 0 -1 0 24)" d="M17 14V3H7l-3 7v3h6l-1 5a2 2 0 002 2l3-6zM17 3h3v11h-3"/></svg></em></div><div class="ph2"><p>Touchez le pouce pour le retirer.</p></div><div class="seg" id="aimtri" role="group" aria-label="Trier les J’aime bien" hidden><button type="button" data-t="date" aria-pressed="true">Par date de marquage</button><button type="button" data-t="nom" aria-pressed="false">Par nom</button></div><div id="aimelist" class=""></div></section>
-<section class="band param" id="seval" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>À évaluer</h2><em class="gros pq" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5a3.5 3.5 0 1 1 5.2 3.1c-1.1.6-1.7 1.3-1.7 2.6M12 18.5v.1"/></svg></em></div><div class="ph2"><p>La prochaine date de chaque groupe ou festival sans pouce ni favori.</p></div><div id="evalist" class="rows"></div></section>
+<section class="band param" id="seval" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>À évaluer</h2><em class="gros pq" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5a3.5 3.5 0 1 1 5.2 3.1c-1.1.6-1.7 1.3-1.7 2.6M12 18.5v.1"/></svg></em></div><div class="ph2"><p>La prochaine date de chaque groupe ou festival sans pouce ni favori.</p></div><label class="evsw"><span>Afficher les festivals</span><input type="checkbox" id="evfest" role="switch" autocomplete="off" checked></label><div id="evalist" class="rows"></div></section>
 <section class="band" id="sia" style="--c:#e8c547">
 <div class="bh"><span class="kick">Pour finir</span><h2>L’anecdote et l’objet du jour</h2></div>
 <div class="anec">
@@ -1955,7 +1955,7 @@ body .bh #cfe.cnt .ch:first-child::after{content:"·";margin:0 6px}
 <script id="rearr">
 /* Changement de filtre : les cartes se réarrangent en glissant, les nouvelles apparaissent en fondu (Seb 29/12) */
 (()=>{
-const CLIC='#ysort button,#fsort button,#rsort button,#salledlg button,#bchoix,#cchoix,#fchoix,#fwall,.pchip,#nontri button,#aimtri button,#wall',COCHE='#bjvs,#cjvs,#fjvs,#cmine,#ftop10,#cvnon,#fvnon,#bvnon,#rvnon,#rmine,#rnew,#cnew,#fnew,#bnew',SAISIE='#bq,#wq,#fq,#gdq';
+const CLIC='#ysort button,#fsort button,#rsort button,#salledlg button,#bchoix,#cchoix,#fchoix,#fwall,.pchip,#nontri button,#aimtri button,#wall',COCHE='#bjvs,#cjvs,#fjvs,#cmine,#ftop10,#cvnon,#fvnon,#bvnon,#rvnon,#rmine,#rnew,#cnew,#fnew,#bnew,#evfest',SAISIE='#bq,#wq,#fq,#gdq';
 const CARTES='main .row,main .gig,main .fc,main article,main .nonrow,main .gdw';
 const doux=matchMedia('(prefers-reduced-motion:reduce)');
 const vues=()=>{const n={};return [...document.querySelectorAll(CARTES)].filter(c=>c.getClientRects().length).map(c=>{const t=c.textContent;n[t]=(n[t]||0)+1;return{c,id:t+'#'+n[t],r:c.getBoundingClientRect()}})};
@@ -2236,6 +2236,11 @@ html body .bh>em.gros.pg{background:var(--grp);color:#fff}html body .bh>em.gros.
 #bilan .ch small{color:var(--mute)}
 .nonh{display:none!important}
 #nonlist{overflow-x:hidden}
+.evsw{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);font:800 15px var(--bf);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.evsw input{-webkit-appearance:none;appearance:none;position:relative;flex:none;width:51px;height:31px;margin:0;border:0;border-radius:31px;background:#6b6470;cursor:pointer;transition:background .2s}
+.evsw input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s}
+.evsw input:checked{background:#ff8a1f}.evsw input:checked::after{transform:translateX(20px)}
+html[data-theme="light"] body .evsw input:checked{background:#d5202b}
 :is(#sparam,#sgroupes,#sfavoris,#smasques,#saime,#seval),:is(#sparam,#sgroupes,#sfavoris,#smasques,#saime,#seval) *{touch-action:pan-y}
 .nonrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
 .nonrow .nonnom{flex:1;min-width:0}.nonrow .nonnom small{display:block;font-size:12.5px;opacity:.7}.nonrow a.ic svg{height:26px}.nonback{flex:none;padding:8px 14px;border:1px solid var(--acc);border-radius:20px;background:none;color:var(--acc);font:700 14px var(--bf);cursor:pointer}
@@ -2396,11 +2401,15 @@ const now=new Date(),auj=new Date(now-now.getTimezoneOffset()*6e4).toISOString()
 const vus=new Set();Object.keys(F).forEach(k=>{if(/^(oui|non)_/.test(k))vus.add(k.slice(4).replace(/-20\d\d$/,''));else if(/^\d{4}-/.test(k))vus.add(k.slice(11))});
 const C=[...D.W.map(g=>[g.d,g.a,g.v,g.u]),...D.Y.map(r=>[r[0],r[1],r[2],r[6]]),...D.EU.filter(r=>D.FAV.includes(r[0])).map(r=>[r[1],r[0],r[2]+', '+r[3],r[6]]),...D.FE.map(f=>[f[1],f[0],f[3],f[8],1])].filter(c=>c[0]>=auj).sort((a,b)=>a[0]<b[0]?-1:1);
 const L=[],pris=new Set();C.forEach(c=>{const s=slug(c[1]);if(!s||pris.has(s))return;pris.add(s);if(!vus.has(s)&&!(window.hasT&&hasT(c[0],c[1])))L.push(c)});
+/* interrupteur « Afficher les festivals » (31/12), retenu sur l’appareil */
+if(!$('evfest').checked)for(let i=L.length;i--;)if(L[i][4]||(window.FEL||[]).some(f=>f[0]===L[i][1]))L.splice(i,1);
 const he=L.map(([d,a,v,u,fe])=>{const x=new Date(d+'T00:00:00');return `<div class="row"><span class="n">${WD(x)}${x.getDate()}<i>${M[x.getMonth()]}</i></span><div><b>${e(a)}</b><small>${fe?'Festival · ':''}${e(v)}</small></div><span class="yb">${fe?'':play(NOMK(a).n)}${fvb(d,a,v,u)}</span></div>`}).join('')||vide('Tout est évalué.');
 if(he!==vuE){vuE=he;$('evalist').innerHTML=he}
 $('mon').textContent=A.length;$('men').textContent=L.length};
 $('aimtri').onclick=ev=>{const b=ev.target.closest('button');if(b){aimtri=b.dataset.t;AVIS()}};
 $('mfavoris').onclick=()=>window.pageParam('sfavoris');
+try{$('evfest').checked=localStorage.getItem('mr-eval-fest')!=='0'}catch(x){}
+$('evfest').onchange=ev=>{try{localStorage.setItem('mr-eval-fest',ev.target.checked?'1':'0')}catch(x){}AVIS()};
 $('maime').onclick=()=>window.pageParam('saime');$('meval').onclick=()=>window.pageParam('seval');
 AVIS();document.addEventListener('DOMContentLoaded',()=>AVIS())})();</script>
 <style id="grpbleu">
