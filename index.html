@@ -703,11 +703,12 @@ const FFIN=(d,l)=>{if(/confirmer/.test(l))return null;const M=['janvier','févri
 <div class="fest clip open" id="fest"></div>
 <button class="more" data-t="fest">Voir tous les festivals</button>
 </section>
-<section class="band param" id="sparam" style="--c:#ff8a1f"><div class="bh"><h2>Les paramètres</h2></div><h4 class="mt">Apparence</h4><div class="themeslot"></div><h4 class="mt">Vos listes</h4><div class="mcard"><button type="button" class="mr" id="mgroupes"><em class="mg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5.5 21v-1.5a6.5 6.5 0 0 1 13 0V21z"/><circle cx="4" cy="10" r="2.6"/><circle cx="20" cy="10" r="2.6"/><path d="M0 19.500v-.5a4 4 0 0 1 5.200-3.800 8.500 8.500 0 0 0-1.500 4.300zM24 19.500v-.5a4 4 0 0 0-5.200-3.800 8.500 8.500 0 0 1 1.500 4.300z"/></svg></em><span><b>Mes groupes</b><small id="mgds"></small></span><u id="mgn"></u><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="mr" id="maime"><em class="mvert"><svg viewBox="0 0 24 24" aria-hidden="true"><path transform="matrix(1 0 0 -1 0 24)" d="M17 14V3H7l-3 7v3h6l-1 5a2 2 0 002 2l3-6zM17 3h3v11h-3"/></svg></em><span><b>J’aime bien</b><small>Vos pouces vers le haut</small></span><u id="mon"></u><svg viewBox="0 0 24 24" aria-hidden="true" class="chev"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="mr" id="mmasques"><em class="mrouge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V3H7l-3 7v3h6l-1 5a2 2 0 002 2l3-6zM17 3h3v11h-3"/></svg></em><span><b>Masqués</b><small>Groupes et festivals</small></span><u id="mmn"></u><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="mr" id="meval"><em class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5a3.5 3.5 0 1 1 5.2 3.1c-1.1.6-1.7 1.3-1.7 2.6M12 18.5v.1"/></svg></em><span><b>À évaluer</b><small>Ni pouce, ni favori</small></span><u id="men"></u><svg viewBox="0 0 24 24" aria-hidden="true" class="chev"><path d="M9 5l7 7-7 7"/></svg></button></div><h4 class="mt">La page</h4><div class="mcard"><button type="button" class="mr" id="mmaj"><em class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-2.3-5.6M20 3v5h-5"/></svg></em><span><b>Dernière mise à jour</b><small>Ce qui a été vérifié ou non</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
-<section class="band param" id="sgroupes" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>Mes groupes</h2></div><div class="ph2"><h3 id="gdt"></h3><p id="gds"></p></div><div class="sbox" id="gdqbox"><input type="search" id="gdq" placeholder="Chercher ou ajouter un groupe…" maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gdc"></div></section>
-<section class="band param" id="smasques" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>Masqués</h2></div><div class="ph2"><h3 id="nont"></h3><p>Absents des listes. La flèche les fait revenir.</p></div><div class="seg" id="nontri" role="group" aria-label="Trier les masqués"><button type="button" data-t="date" aria-pressed="true">Par date de masquage</button><button type="button" data-t="nom" aria-pressed="false">Par nom</button></div><div id="nonlist"></div></section>
-<section class="band param" id="saime" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>J’aime bien</h2></div><div class="ph2"><p>Touchez le pouce pour le retirer.</p></div><div class="seg" id="aimtri" role="group" aria-label="Trier les J’aime bien" hidden><button type="button" data-t="date" aria-pressed="true">Par date de marquage</button><button type="button" data-t="nom" aria-pressed="false">Par nom</button></div><div id="aimelist" class=""></div></section>
-<section class="band param" id="seval" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>À évaluer</h2></div><div class="ph2"><p>La prochaine date de chaque groupe ou festival sans pouce ni favori.</p></div><div id="evalist" class="rows"></div></section>
+<section class="band param" id="sparam" style="--c:#ff8a1f"><div class="bh"><h2>Les paramètres</h2></div><h4 class="mt">Apparence</h4><div class="themeslot"></div><h4 class="mt">Vos listes</h4><div class="mcard"><button type="button" class="mr" id="mgroupes"><em class="mg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5.5 21v-1.5a6.5 6.5 0 0 1 13 0V21z"/><circle cx="4" cy="10" r="2.6"/><circle cx="20" cy="10" r="2.6"/><path d="M0 19.500v-.5a4 4 0 0 1 5.200-3.800 8.500 8.500 0 0 0-1.500 4.300zM24 19.500v-.5a4 4 0 0 0-5.200-3.800 8.500 8.500 0 0 1 1.500 4.300z"/></svg></em><span><b>Mes groupes</b><small id="mgds"></small></span><u id="mgn"></u><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="mr" id="mfavoris"><em class="mjaune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></em><span><b>Mes favoris</b><small>Vos étoiles</small></span><u id="mfn"></u><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="mr" id="maime"><em class="mvert"><svg viewBox="0 0 24 24" aria-hidden="true"><path transform="matrix(1 0 0 -1 0 24)" d="M17 14V3H7l-3 7v3h6l-1 5a2 2 0 002 2l3-6zM17 3h3v11h-3"/></svg></em><span><b>J’aime bien</b><small>Vos pouces vers le haut</small></span><u id="mon"></u><svg viewBox="0 0 24 24" aria-hidden="true" class="chev"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="mr" id="mmasques"><em class="mrouge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V3H7l-3 7v3h6l-1 5a2 2 0 002 2l3-6zM17 3h3v11h-3"/></svg></em><span><b>Masqués</b><small>Groupes et festivals</small></span><u id="mmn"></u><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="mr" id="meval"><em class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5a3.5 3.5 0 1 1 5.2 3.1c-1.1.6-1.7 1.3-1.7 2.6M12 18.5v.1"/></svg></em><span><b>À évaluer</b><small>Ni pouce, ni favori</small></span><u id="men"></u><svg viewBox="0 0 24 24" aria-hidden="true" class="chev"><path d="M9 5l7 7-7 7"/></svg></button></div><h4 class="mt">La page</h4><div class="mcard"><button type="button" class="mr" id="mmaj"><em class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-2.3-5.6M20 3v5h-5"/></svg></em><span><b>Dernière mise à jour</b><small>Ce qui a été vérifié ou non</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
+<section class="band param" id="sgroupes" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>Mes groupes</h2><em class="gros pg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5.5 21v-1.5a6.5 6.5 0 0 1 13 0V21z"/><circle cx="4" cy="10" r="2.6"/><circle cx="20" cy="10" r="2.6"/><path d="M0 19.500v-.5a4 4 0 0 1 5.200-3.800 8.500 8.500 0 0 0-1.500 4.300zM24 19.500v-.5a4 4 0 0 0-5.200-3.800 8.500 8.500 0 0 1 1.500 4.300z"/></svg></em></div><div class="ph2"><h3 id="gdt"></h3><p id="gds"></p></div><div class="sbox" id="gdqbox"><input type="search" id="gdq" placeholder="Chercher ou ajouter un groupe…" maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="sclr" aria-label="Effacer la recherche" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="gdc"></div></section>
+<section class="band param" id="smasques" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>Masqués</h2><em class="gros pr" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V3H7l-3 7v3h6l-1 5a2 2 0 002 2l3-6zM17 3h3v11h-3"/></svg></em></div><div class="ph2"><h3 id="nont"></h3><p>Absents des listes. La flèche les fait revenir.</p></div><div class="seg" id="nontri" role="group" aria-label="Trier les masqués"><button type="button" data-t="date" aria-pressed="true">Par date de masquage</button><button type="button" data-t="nom" aria-pressed="false">Par nom</button></div><div id="nonlist"></div></section>
+<section class="band param" id="sfavoris" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>Mes favoris</h2><em class="gros pf" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></em></div><div class="ph2"><p>Vos dates avec une étoile. Touchez l’étoile pour la retirer.</p></div><div id="favlist"></div></section>
+<section class="band param" id="saime" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>J’aime bien</h2><em class="gros pv" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path transform="matrix(1 0 0 -1 0 24)" d="M17 14V3H7l-3 7v3h6l-1 5a2 2 0 002 2l3-6zM17 3h3v11h-3"/></svg></em></div><div class="ph2"><p>Touchez le pouce pour le retirer.</p></div><div class="seg" id="aimtri" role="group" aria-label="Trier les J’aime bien" hidden><button type="button" data-t="date" aria-pressed="true">Par date de marquage</button><button type="button" data-t="nom" aria-pressed="false">Par nom</button></div><div id="aimelist" class=""></div></section>
+<section class="band param" id="seval" style="--c:#ff8a1f"><div class="bh"><button type="button" class="pret" aria-label="Retour aux paramètres" title="Retour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11.5 5.5L5 12l6.5 6.5"/></svg></button><h2>À évaluer</h2><em class="gros pq" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8.5a3.5 3.5 0 1 1 5.2 3.1c-1.1.6-1.7 1.3-1.7 2.6M12 18.5v.1"/></svg></em></div><div class="ph2"><p>La prochaine date de chaque groupe ou festival sans pouce ni favori.</p></div><div id="evalist" class="rows"></div></section>
 <section class="band" id="sia" style="--c:#e8c547">
 <div class="bh"><span class="kick">Pour finir</span><h2>L’anecdote et l’objet du jour</h2></div>
 <div class="anec">
@@ -759,7 +760,7 @@ const ok=x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&typeof x.n==='string';
 window.isNon=n=>!!F[nonk(n).k];
 const paint=()=>document.querySelectorAll('.fvb').forEach(b=>{b.setAttribute('aria-pressed',!!F[b.dataset.k]);if(b.classList.contains('nob')&&!b.closest('#favs')){const c=b.closest('article,.row');if(c&&!c.dataset.part)c.classList.toggle('nonh',!!F[b.dataset.k]&&!c.closest('.voirnon'))}});
 const nons=()=>Object.entries(F).filter(([k,x])=>k.startsWith('non_')&&x&&typeof x.n==='string'&&(!/ 20\d\d$/.test(x.n)||nonk(x.n).k===k)).sort((a,b)=>a[1].n.localeCompare(b[1].n,'fr'));
-let sig='';
+let sig='',vuN='';
 // Statistiques des Concerts (28/12) : nombre de pouces en haut et en bas, groupes et festivals.
 const pouces=window.POUCES=()=>{const fe=x=>/ 20\d\d$/.test(x[1].n),B=nons(),H=Object.entries(F).filter(([k,x])=>k.startsWith('oui_')&&x&&typeof x.n==='string'&&(!/ 20\d\d$/.test(x.n)||nonk(x.n).k.slice(4)===k.slice(4)));
 document.querySelectorAll('.pouces').forEach(m=>{const f=!!m.closest('#festivals'),haut=(f?H.filter(fe):H).length,bas=(f?B.filter(fe):B).length;m.innerHTML=`<span aria-label="${haut} pouce${haut>1?'s':''} vers le haut">${OUI}<b>${haut}</b></span><span aria-label="${bas} pouce${bas>1?'s':''} vers le bas">${NON}<b>${bas}</b></span>`;m.hidden=false})};
@@ -773,7 +774,8 @@ const nonsync=()=>{const T=nons(),s=T.map(x=>x[0]).join(),tries=fe=>T.filter(x=>
 const h=document.getElementById('nont');if(h)h.textContent=T.length+' masqué'+(T.length>1?'s':'');
 const tri=document.getElementById('nontri');if(tri){tri.hidden=!T.length;tri.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===nontri))}
 const ligne=([k,x])=>{const fe=/ 20\d\d$/.test(x.n),st=fe?'festival':window.STYLEDE?STYLEDE(x.n):'';return `<div class="nonrow"><div class="nonnom"><b>${e(x.n)}</b><small>${e([st,jour([k,x])].filter(Boolean).join(' · '))}</small></div>${fe||typeof icb!=='function'?'':icb('https://www.youtube.com/results?search_query='+encodeURIComponent(x.n+' live'),x.n)}<button type="button" class="nonback" data-k="${e(k)}" aria-label="Rétablir" title="Rétablir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L4.500 9.500 9 14"/><path d="M4.500 9.500H14a5.500 5.500 0 0 1 0 11h-3"/></svg></button></div>`};
-const box=document.getElementById('nonlist');if(box)box.innerHTML=T.length?[['Groupes',false],['Festivals',true]].map(([t,fe])=>{const L=tries(fe);return L.length?`<h4 class="nong">${t}</h4>`+L.map(ligne).join(''):''}).join(''):'<p class="nonew">Rien de masqué. Le pouce vers le bas, à côté de l’étoile, masque un groupe pour de bon, ou un festival jusqu’à la fin de son édition.</p>';
+const box=document.getElementById('nonlist');const vue=T.length?[['Groupes',false],['Festivals',true]].map(([t,fe])=>{const L=tries(fe);return L.length?`<h4 class="nong">${t}</h4>`+L.map(ligne).join(''):''}).join(''):'<p class="nonew">Rien de masqué. Le pouce vers le bas, à côté de l’étoile, masque un groupe pour de bon, ou un festival jusqu’à la fin de son édition.</p>';
+if(box&&(vue!==vuN||!box.firstChild)){vuN=vue;box.innerHTML=vue}
 if(s!==sig){sig=s;if(window.NONR)NONR()}};
 const list=()=>{const n0=new Date();n0.setHours(0,0,0,0);
 const L=Object.entries(F).filter(([k,x])=>ok(x)&&new Date(x.d+'T00:00:00')>=n0&&!(window.hasT&&hasT(x.d,x.n))).sort((a,b)=>a[1].d<b[1].d?-1:1);
@@ -781,7 +783,7 @@ document.getElementById('favs').innerHTML=L.map(([k,x])=>{const D=new Date(x.d+'
 document.getElementById('cfav').textContent=L.length?L.length+' date'+(L.length>1?'s':''):'';
 document.getElementById('sfav').hidden=false;
 const j=document.getElementById('jfav'),nf=document.getElementById('nfav');if(j.hidden||nf.textContent!==String(L.length)){nf.textContent=L.length;j.hidden=false;dispatchEvent(new Event('resize'))}};
-window.FAVS=()=>F;window.NOMK=nonk;window.PHAUT=OUI;
+window.FAVS=()=>F;window.ETOILE=STAR;window.NOMK=nonk;window.PHAUT=OUI;
 const show=()=>{list();nonsync();if(window.AVIS)AVIS();paint()};
 const msg=s=>document.querySelectorAll('#favmsg').forEach(m=>m.textContent=s);
 const keep=()=>{try{localStorage.setItem('mr-favoris',JSON.stringify(F))}catch(x){}};
@@ -819,7 +821,8 @@ if(old)delete F[k];else F[k]={d,n:n.slice(0,160),v:/^(non|oui)_/.test(k)?new Dat
 const neuf=F[k];let fini;const sauve=new Promise(r=>fini=r);
 const autre=old?'':k.startsWith('non_')?'oui_'+k.slice(4):k.startsWith('oui_')?'non_'+k.slice(4):'',avant=F[autre];if(avant)delete F[autre];
 seq++;pending++;
-const a=!old&&k.startsWith('non_')?sortie(k):null;if(a)a.partie.then(()=>a.glisser(()=>{a.libre();show();a.rendre()}));else show();
+const a=!old&&k.startsWith('non_')?sortie(k):null;const li=!a&&b.closest('#aimelist .nonrow,#favlist .nonrow,#evalist .row');
+if(a)a.partie.then(()=>a.glisser(()=>{a.libre();show();a.rendre()}));else if(li){b.setAttribute('aria-pressed',!old);retour(li,b.classList.contains('oui')?'rgba(46,204,113,.35)':'rgba(255,184,0,.35)')}else show();
 if(!old&&k.startsWith('non_'))toast('«\u00a0'+n+'\u00a0» masqué.',true,async()=>{
 if(!F[k])return;delete F[k];if(avant)F[autre]=avant;seq++;pending++;show();
 const url=c=>FAVDB+'/favoris/'+encodeURIComponent(c)+'.json';
@@ -829,14 +832,25 @@ finally{pending--}});
 try{const r=await fetch(FAVDB+'/favoris/'+encodeURIComponent(k)+'.json',old?{method:'DELETE'}:{method:'PUT',body:JSON.stringify(F[k])});if(!r.ok)throw 0;if(avant){const r2=await fetch(FAVDB+'/favoris/'+encodeURIComponent(autre)+'.json',{method:'DELETE'});if(!r2.ok)throw 0}keep()}
 catch(x){if(old)F[k]=old;else delete F[k];if(avant)F[autre]=avant;show();toast('Non enregistré, réessayez dans un instant.')}
 finally{pending--;fini()}},true);
-// Rétablir (26/12) : la ligne s’allume, file vers la droite puis se replie. La liste n’est redessinée qu’après la dernière ligne partie.
-let partants=0;
-const retour=async c=>{if(!c||!c.animate)return show();partants++;c.style.pointerEvents='none';c.style.overflow='hidden';
+// Sur les grilles (31/12) : après un changement, chaque fiche glisse de son ancienne place à la nouvelle.
+const replace=window.GLISSE=(box,sel,change)=>{const cle=x=>x.querySelector('b').textContent,av=new Map([...box.querySelectorAll(sel)].map(x=>[cle(x),x.getBoundingClientRect()]));change();
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+box.querySelectorAll(sel).forEach(x=>{const a=av.get(cle(x));if(!a||!x.animate)return;const r=x.getBoundingClientRect(),dx=a.left-r.left,dy=a.top-r.top;if((dx||dy)&&r.top<innerHeight+200)x.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:320,easing:'cubic-bezier(.3,.7,.3,1)'})})};
+// La fiche s’allume et file vers la droite ; pli : elle se replie ensuite en hauteur (listes en lignes).
+const partir=window.PARTIR=async(c,teinte,pli)=>{c.style.pointerEvents='none';c.style.overflow='hidden';
 const fin=a=>a.finished.catch(()=>{}),f={fill:'forwards'};
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)await fin(c.animate([{opacity:1},{opacity:0}],{...f,duration:200}));
-else{await fin(c.animate([{transform:'none',opacity:1,background:'transparent'},{transform:'scale(1.03)',opacity:1,background:'rgba(255,138,31,.35)',offset:.3},{transform:'translateX(110%) rotate(5deg)',opacity:0,background:'rgba(255,138,31,.35)'}],{...f,duration:560,easing:'cubic-bezier(.4,0,.7,.4)'}));
-const y=getComputedStyle(c);await fin(c.animate([{height:c.offsetHeight+'px',minHeight:0,boxSizing:'border-box',paddingTop:y.paddingTop,paddingBottom:y.paddingBottom,borderTopWidth:y.borderTopWidth},{height:0,minHeight:0,boxSizing:'border-box',paddingTop:0,paddingBottom:0,borderTopWidth:0}],{...f,duration:240,easing:'ease-in-out'}))}
-if(!--partants){show();const v=document.querySelector('#nonlist .nonew');if(v&&v.animate)v.animate([{opacity:0},{opacity:1}],{duration:300})}};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return fin(c.animate([{opacity:1},{opacity:0}],{...f,duration:200}));
+await fin(c.animate([{transform:'none',opacity:1},{transform:'scale(1.03)',opacity:1,boxShadow:`inset 0 0 0 100px ${teinte}`,offset:.3},{transform:'translateX(110%) rotate(5deg)',opacity:0,boxShadow:`inset 0 0 0 100px ${teinte}`}],{...f,duration:560,easing:'cubic-bezier(.4,0,.7,.4)'}));
+if(!pli)return;const y=getComputedStyle(c);await fin(c.animate([{height:c.offsetHeight+'px',minHeight:0,boxSizing:'border-box',paddingTop:y.paddingTop,paddingBottom:y.paddingBottom,borderTopWidth:y.borderTopWidth},{height:0,minHeight:0,boxSizing:'border-box',paddingTop:0,paddingBottom:0,borderTopWidth:0}],{...f,duration:240,easing:'ease-in-out'}))};
+// Rétablir (26/12) : la ligne s’allume, file vers la droite puis se replie. La liste n’est redessinée qu’après la dernière ligne partie.
+let partants=0;const parties=new Set();
+const retour=async(c,teinte='rgba(255,138,31,.35)')=>{if(!c||!c.animate)return show();const grille=c.closest('#evalist');partants++;parties.add(c);
+await partir(c,teinte,!grille);
+if(--partants)return;
+const fini=()=>{parties.forEach(x=>{if(!x.isConnected)return;x.getAnimations().forEach(a=>a.cancel());x.style.pointerEvents=x.style.overflow=''});parties.clear()};
+const box=c.closest('#evalist,#aimelist,#favlist,#nonlist')||document.getElementById('nonlist');
+if(grille)replace(box,'.row',()=>{show();fini()});else{show();fini()}
+const v=box&&box.querySelector('.nonew');if(v&&v.animate)v.animate([{opacity:0},{opacity:1}],{duration:300})};
 document.addEventListener('click',async ev=>{
 if(ev.target.closest('.nonopen')){document.getElementById('smasques').scrollIntoView();return}
 const tb=ev.target.closest('#nontri button');if(tb){nontri=tb.dataset.t;nonsync();return}
@@ -873,9 +887,14 @@ const reload=()=>{try{sessionStorage.setItem('mr-nosplash','1');}catch(x){}locat
 const save=o=>{try{localStorage.setItem(KEY,JSON.stringify(o));return localStorage.getItem(KEY)!==null}catch(x){return false}};
 const fetchAll=async()=>{const r=await fetch(DB+'/groupes.json',{cache:'no-store'});if(!r.ok)throw 0;return await r.json()||{}};
 const toast=s=>window.bulle&&window.bulle(s);
+const sortir=async name=>{const c=[...document.querySelectorAll('#gdc .gdw')].find(d=>d.querySelector('.gdb b').textContent===name);if(!c||!c.animate||!window.PARTIR)return;
+await PARTIR(c,'rgba(77,163,255,.4)');const g=c.closest('.gdg');
+GLISSE(document.getElementById('gdc'),'.gdw',()=>{c.remove();if(!g.querySelector('.gdw'))g.remove()});
+try{sessionStorage.setItem('mr-y',scrollY)}catch(x){}await new Promise(r=>setTimeout(r,340))};
+addEventListener('load',()=>{try{const y=sessionStorage.getItem('mr-y');if(y===null)return;sessionStorage.removeItem('mr-y');scrollTo(0,+y)}catch(x){}});
 let busy=false;
 const put=async(name,s)=>{if(busy)return;busy=true;const k=slug(name);
-try{const r=await fetch(DB+'/groupes/'+k+'.json',{method:'PUT',body:JSON.stringify({n:name,s})});if(!r.ok)throw 0;G=await fetchAll();if(save(G))reload();else toast('Enregistré. Rechargez la page.')}
+try{const r=await fetch(DB+'/groupes/'+k+'.json',{method:'PUT',body:JSON.stringify({n:name,s})});if(!r.ok)throw 0;G=await fetchAll();if(save(G)){if(!s)await sortir(name);reload()}else toast('Enregistré. Rechargez la page.')}
 catch(x){toast('Non enregistré, réessayez dans un instant.')}finally{busy=false}};
 const rm=name=>{if(confirm('Retirer « '+name+' » de vos groupes suivis ?'))put(name,0)};
 const button=(name,label)=>{const b=document.createElement('button');b.type='button';b.className='grm';b.textContent=label;b.setAttribute('aria-label','Retirer '+name);b.onclick=e=>{e.preventDefault();e.stopPropagation();rm(name)};return b};
@@ -1992,29 +2011,29 @@ body main :is(#s10,#s12,#festivals) .rows{margin-top:0!important}
 body main section#s10.band #filters.filters button[data-f=all]{flex:0 0 calc((100% - 193px)/3)!important}
 @media(max-width:374px){body main section#s10.band #filters.filters button[data-f=all]{flex-basis:calc((100% - 8px)/3)!important}}
 /* en-tête (Seb 29/12) : plus de statistiques, loupe / dates / lieu à côté du titre ; nombre de résultats près des zones */
-body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:2px;align-items:center;margin-bottom:12px}
-body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh>.kick{grid-column:1/-1}
-body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh>h2{grid-column:1;margin:0;min-width:0}
-body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh>.cbar{grid-column:2;width:auto!important;min-height:48px!important;margin:0!important;gap:6px!important}
-body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh .cnt{display:none!important}
-body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh .cbar .cib{width:48px!important;height:48px!important;margin:0}
-@media(min-width:360px) and (max-width:430px){body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh>h2:not(#_){font-size:27px!important}body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh .cbar:not(#_){gap:5px!important}body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh .cbar .cib:not(#_){width:44px!important;height:48px!important}}
-@media(max-width:359px){body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh .cbar .cib{width:42px!important;height:42px!important}body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh>h2{font-size:24px!important}body main :is(#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh>h2:not(#_){font-size:21px!important}body main :is(#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh .cbar:not(#_){gap:3px!important}body main :is(#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh .cbar .cib:not(#_){width:38px!important;height:42px!important}}
-body main :is(#s10,#s12,#recherche,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .filters button:is([data-s],[data-f]):not(.fnw):not([hidden]){display:flex!important;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
-body main :is(#s10,#s12,#recherche,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .filters button .carte{margin:0;flex:none}
-body main :is(#s10,#s12,#recherche,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .filters button .nb{font:800 15px var(--bf);font-style:normal;opacity:.9}
-@media(max-width:359px){body main :is(#s10,#s12,#recherche,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .filters button .carte{width:22px;height:22px}body main :is(#s10,#s12,#recherche,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .filters button .nb{font-size:13px}}
-body main :is(#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh+#sub{margin:0 0 12px}
-body main :is(#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .row.pfiltre{display:none!important}
+body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:2px;align-items:center;margin-bottom:12px}
+body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh>.kick{grid-column:1/-1}
+body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh>h2{grid-column:1;margin:0;min-width:0}
+body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh>.cbar{grid-column:2;width:auto!important;min-height:48px!important;margin:0!important;gap:6px!important}
+body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh .cnt{display:none!important}
+body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh .cbar .cib{width:48px!important;height:48px!important;margin:0}
+@media(min-width:360px) and (max-width:430px){body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh>h2:not(#_){font-size:27px!important}body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh .cbar:not(#_){gap:5px!important}body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh .cbar .cib:not(#_){width:44px!important;height:48px!important}}
+@media(max-width:359px){body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh .cbar .cib{width:42px!important;height:42px!important}body main :is(#s10,#s12,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh>h2{font-size:24px!important}body main :is(#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh>h2:not(#_){font-size:21px!important}body main :is(#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh .cbar:not(#_){gap:3px!important}body main :is(#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh .cbar .cib:not(#_){width:38px!important;height:42px!important}}
+body main :is(#s10,#s12,#recherche,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .filters button:is([data-s],[data-f]):not(.fnw):not([hidden]){display:flex!important;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
+body main :is(#s10,#s12,#recherche,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .filters button .carte{margin:0;flex:none}
+body main :is(#s10,#s12,#recherche,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .filters button .nb{font:800 15px var(--bf);font-style:normal;opacity:.9}
+@media(max-width:359px){body main :is(#s10,#s12,#recherche,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .filters button .carte{width:22px;height:22px}body main :is(#s10,#s12,#recherche,#festivals,#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .filters button .nb{font-size:13px}}
+body main :is(#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh+#sub{margin:0 0 12px}
+body main :is(#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .row.pfiltre{display:none!important}
 .ptools .sbox{margin:0 0 12px}.ptools .sbox input{margin:0;width:100%;box-sizing:border-box}.ptools .sbox[hidden],.pchip[hidden],.pvide[hidden]{display:none}
 .pchip{display:inline-flex;align-items:center;min-height:40px;margin:0 8px 12px 0;padding:0 16px;border:1px solid var(--acc);border-radius:20px;background:none;color:var(--ink);font:700 15px var(--bf);cursor:pointer}
 .pbl svg circle{fill:none}
-:is(#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .cib[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+:is(#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .cib[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
 /* Bibiches et Paramètres : titre et sélecteur alignés sur les filtres des autres pages (Seb 29/12) */
-body main :is(#sparam,#sgroupes,#smasques,#saime,#seval) .bh>h2{grid-column:1/-1!important;min-height:48px;display:flex;align-items:center}
+body main :is(#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh>h2{grid-column:1/-1!important;min-height:48px;display:flex;align-items:center}
 body main #sub{box-sizing:border-box;height:60px;margin:0 0 10px!important;padding:5px}
 body main #sub button{min-height:48px}
-body main :is(#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval) .bh+#sub{margin:0 0 10px!important}
+body main :is(#sperso,#sfav,#sparam,#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh+#sub{margin:0 0 10px!important}
 </style>
 <script>/* Bibiches : loupe, dates et lieu, sur le Programme et la Wishlist (Seb 29/12) */
 (()=>{const S=['sperso','sfav'].map(i=>document.getElementById(i)),norm=t=>String(t).normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -2036,9 +2055,9 @@ maj()})();</script>
 <script id="pager">(()=>{
 /* navigation par onglets en bas (22/12, look Braise) : Accueil, Salles, Groupes, Festivals, Bibiches */
 const main=document.querySelector('main'),q=s=>document.querySelector(s);
-const ALL=[['edito',['#cd','#edito','.top','#jnew','.jump','#sia']],['recherche',['#recherche']],['s10',['#s10'],'Les bars','n10'],['s12',['#s12']],['festivals',['#festivals']],['sperso',['#sperso'],'Programme'],['sfav',['#sfav'],'Wishlist','nfav'],['sparam',['#sparam']],['sgroupes',['#sgroupes']],['smasques',['#smasques']],['saime',['#saime']],['seval',['#seval']]]
+const ALL=[['edito',['#cd','#edito','.top','#jnew','.jump','#sia']],['recherche',['#recherche']],['s10',['#s10'],'Les bars','n10'],['s12',['#s12']],['festivals',['#festivals']],['sperso',['#sperso'],'Programme'],['sfav',['#sfav'],'Wishlist','nfav'],['sparam',['#sparam']],['sgroupes',['#sgroupes']],['smasques',['#smasques']],['saime',['#saime']],['seval',['#seval']],['sfavoris',['#sfavoris']]]
 .map(([id,s,t,n])=>{const els=s.map(q).filter(Boolean);return{id,t,n,els}}).filter(p=>p.els.length);
-const TABS=[['Accueil',['edito'],'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['Bars',['s10'],'<path d="M5 9h10v11H5zM15 11h2a2 2 0 012 2v2a2 2 0 01-2 2h-2M8.5 12v5M11.5 12v5M5 9a3 3 0 012-4.6 3.3 3.3 0 015.4 0A3 3 0 0115 9"/>'],['Salles',['s12'],'<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['Festivals',['festivals'],'<path d="M5 21V4M5 4h14l-3.5 4.5L19 13H5"/>'],['Bibiches',['sperso','sfav'],'<path d="M4 8h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4zM14 8v10"/>'],['Paramètres',['sparam','sgroupes','smasques','saime','seval'],'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/>']];
+const TABS=[['Accueil',['edito'],'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['Bars',['s10'],'<path d="M5 9h10v11H5zM15 11h2a2 2 0 012 2v2a2 2 0 01-2 2h-2M8.5 12v5M11.5 12v5M5 9a3 3 0 012-4.6 3.3 3.3 0 015.4 0A3 3 0 0115 9"/>'],['Salles',['s12'],'<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'],['Festivals',['festivals'],'<path d="M5 21V4M5 4h14l-3.5 4.5L19 13H5"/>'],['Bibiches',['sperso','sfav'],'<path d="M4 8h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4zM14 8v10"/>'],['Paramètres',['sparam','sgroupes','smasques','saime','seval','sfavoris'],'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/>']];
 /* accueil : compteurs, édito, coup de cœur, tuiles, anecdote et objet */
 const ed=q('#edito'),top=q('.top'),cd=q('#cd');if(cd&&top){main.prepend(cd,ed,top)}
 /* Nouveautés : grand bouton jaune juste au-dessus des cartes (Seb 25/12) */
@@ -2054,7 +2073,7 @@ const nw=()=>document.body.classList.contains('nwmode');
 const pages=()=>ALL.filter(p=>!p.els[0].hidden&&!(p.id==='sperso'&&nw()));
 const byId=id=>ALL.find(p=>p.id===id);
 const origine=()=>({f:'festivals',b:'s10'})[q('#recherche').dataset.mode]||'s12';
-const SOUS=['sgroupes','smasques','saime','seval'];
+const SOUS=['sgroupes','smasques','saime','seval','sfavoris'];
 const tabOf=p=>{const id=p.id==='recherche'?origine():p.id;return TABS.findIndex(t=>t[1].includes(id))};
 const paint=()=>{const L=pages(),ti=tabOf(cur);if(cur.id!=='recherche'&&!SOUS.includes(cur.id))last[ti]=cur.id;
 ALL.forEach(p=>p.els.forEach(e=>e.classList.toggle('pg-off',p!==cur)));
@@ -2089,7 +2108,7 @@ if(p.id==='edito'){const h=q('body>header');if(h)f.append(h.cloneNode(true))}
 const m=main.cloneNode(false);f.append(m);
 [...p.els].sort((a,c)=>a.compareDocumentPosition(c)&4?-1:1).forEach(e=>{const c=e.cloneNode(true);c.classList.remove('pg-off');c.style.transform='';
 c.querySelectorAll('#sub,script').forEach(x=>x.remove());
-c.querySelectorAll('.rows,#fest,#week,#gdc,#aimelist,#nonlist,#favs,#perso,#ryear').forEach(l=>{while(l.children.length>8)l.lastElementChild.remove()});
+c.querySelectorAll('.rows,#fest,#week,#gdc,#aimelist,#favlist,#nonlist,#favs,#perso,#ryear').forEach(l=>{while(l.children.length>8)l.lastElementChild.remove()});
 m.append(c)});
 const L=pages(),S=TABS[tabOf(p)][1].map(byId).filter(x=>x&&x.t&&L.includes(x)),bh=m.querySelector('.bh');
 if(S.length>1&&bh){const s=document.createElement('div');s.id='sub';s.innerHTML=rubs(S,p);bh.after(s)}
@@ -2114,19 +2133,24 @@ const fromHash=()=>{const h=location.hash.slice(1).replace(/^sgr$/,'s12');if(/^n
 addEventListener('popstate',fromHash);addEventListener('hashchange',fromHash);
 document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft')slide(-1);if(e.key==='ArrowRight')slide(1)});
 /* swipe */
+/* Si l’élément touché est redessiné pendant le geste, ses événements ne remontent plus jusqu’au document : on les écoute aussi sur lui (31/12). */
+const orphelin=f=>{const h=e=>{if(!e.target.isConnected)f(e)};return h};
 const reset=()=>{if(T&&T.h){const x=T.x2;T=null;if(still.matches||!document.body.animate)fin();else termine(x,false)}else T=null};
 document.addEventListener('touchstart',e=>{if(busy)return;reset();if(busy||e.touches.length!==1||e.target.closest('dialog,.bmenu,input,textarea,select,#tabs,#sub')||(window.visualViewport&&visualViewport.scale>1.05))return;
 for(let n=e.target;n&&n!==document.body;n=n.parentElement)if(n.scrollWidth>n.clientWidth+1&&/auto|scroll/.test(getComputedStyle(n).overflowX))return;
-const t=e.touches[0];T={x:t.clientX,y:t.clientY,dx:0,x2:0,h:false,v:0,px:t.clientX,pt:e.timeStamp}},{passive:true});
-document.addEventListener('touchmove',e=>{if(!T)return;if(e.touches.length!==1){reset();return}const t=e.touches[0];let dx=t.clientX-T.x;const dy=t.clientY-T.y;
+const t=e.touches[0];const el=e.target;el.addEventListener('touchmove',oMove,{passive:false});el.addEventListener('touchend',oEnd);el.addEventListener('touchcancel',oCancel);
+T={x:t.clientX,y:t.clientY,dx:0,x2:0,h:false,v:0,px:t.clientX,pt:e.timeStamp}},{passive:true});
+const bougeDoigt=e=>{if(!T)return;if(e.touches.length!==1){reset();return}const t=e.touches[0];let dx=t.clientX-T.x;const dy=t.clientY-T.y;
 if(!T.h){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dx)<Math.abs(dy)*1.4){T=null;return}T.h=true;T.x=t.clientX-Math.sign(dx)*1;dx=Math.sign(dx);document.documentElement.classList.add('glisse')}
 if(e.cancelable)e.preventDefault();
 if(e.timeStamp>T.pt){T.v=(t.clientX-T.px)/(e.timeStamp-T.pt);T.px=t.clientX;T.pt=e.timeStamp}
-T.dx=dx;if(dx)prepare(dx<0?1:-1);T.x2=G&&(dx<0?1:-1)===G.d&&step(G.d)?dx:dx/4;pose(T.x2)},{passive:false});
-document.addEventListener('touchend',e=>{if(!T||!T.h){T=null;return}const{dx,x2,v}=T;T=null;const d=dx<0?1:-1,vite=e.timeStamp&&-d*v>.3&&Math.abs(dx)>25,
+T.dx=dx;if(dx)prepare(dx<0?1:-1);T.x2=G&&(dx<0?1:-1)===G.d&&step(G.d)?dx:dx/4;pose(T.x2)};
+document.addEventListener('touchmove',bougeDoigt,{passive:false});
+const leve=e=>{if(!T||!T.h){T=null;return}const{dx,x2,v}=T;T=null;const d=dx<0?1:-1,vite=e.timeStamp&&-d*v>.3&&Math.abs(dx)>25,
 go=!!G&&G.d===d&&(vite||(Math.abs(dx)>innerWidth*.35&&-d*v>-.1));
-if(still.matches||!document.body.animate){const p=go&&G.p;fin();if(p)show(p)}else termine(x2,go)});
-document.addEventListener('touchcancel',reset);
+if(still.matches||!document.body.animate){const p=go&&G.p;fin();if(p)show(p)}else termine(x2,go)};
+document.addEventListener('touchend',leve);document.addEventListener('touchcancel',reset);
+const oMove=orphelin(bougeDoigt),oEnd=orphelin(leve),oCancel=orphelin(reset);
 /* pages qui apparaissent ou disparaissent (favoris, agenda, Nouveautés) et compteurs des sous-onglets */
 const mo=new MutationObserver(()=>{if(!pages().includes(cur))cur=ALL[0];paint()});
 ALL.forEach(p=>mo.observe(p.els[0],{attributes:true,attributeFilter:['hidden']}));
@@ -2149,15 +2173,26 @@ window.pageParam=id=>show(byId(id),true);
 .mr svg .plein{fill:currentColor;stroke:none}
 .mr span{flex:1;min-width:0}.mr b{display:block;font-weight:800;font-size:16px}.mr small{display:block;font-size:13px;color:var(--mute)}
 .mr em.mvert{background:#178a43;color:#fff}
+.mr em.mjaune{background:#ffc21f;color:#201400}.mr em.mjaune svg{fill:currentColor}
+html body .bh>em.gros.pf{background:#ffc21f;color:#201400}html body .bh>em.gros.pf svg{fill:currentColor}
+html body .mr u#mfn{color:#ffc21f!important}html[data-theme="light"] body .mr u#mfn{color:#9a6000!important}
+html body #saime{--acc:#178a43!important;--on:#fff!important}
+#favlist .fvb{display:inline-flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;padding:0;border:1px solid currentColor;border-radius:12px;background:none;color:#ffc21f;cursor:pointer}
+#favlist .fvb svg{width:24px;height:24px;fill:currentColor;stroke:currentColor}
+html[data-theme="light"] body #favlist .fvb{color:#e29a00!important;border-color:#e29a00!important}
 #aimelist .fvb.oui{display:inline-flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;border:1px solid currentColor;border-radius:12px;background:none;cursor:pointer}
 #aimelist .fvb.oui svg{width:24px;height:24px}
-#aimelist a.ic.pl{display:inline-flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;border:1px solid var(--line)!important;border-radius:12px;color:var(--ink)!important}
-#aimelist a.ic.pl svg{width:28px;height:28px}
+:is(#aimelist,#favlist) a.ic.pl{display:inline-flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;border:1px solid var(--line)!important;border-radius:12px;color:var(--ink)!important}
+:is(#aimelist,#favlist) a.ic.pl svg{width:28px;height:28px}
 .mr u{text-decoration:none;font-weight:800;font-size:18px;color:var(--acc)}
-body main :is(#sgroupes,#smasques,#saime,#seval) .bh{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:12px}
-body main :is(#sgroupes,#smasques,#saime,#seval) .bh>h2{flex:1 1 auto!important;min-width:0}
+body main :is(#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:12px}
+body main :is(#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh>h2{flex:1 1 auto!important;min-width:0}
 .pret{display:flex;align-items:center;justify-content:center;flex:none;width:48px;height:48px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pret svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+html body .bh>em.gros{display:flex;align-items:center;justify-content:center;flex:none;width:60px;height:60px;margin:0;border-radius:19px;background:var(--line);color:var(--ink);font-style:normal}
+.bh>em.gros svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body .bh>em.gros.pg{background:var(--grp);color:#fff}html body .bh>em.gros.pv{background:#178a43;color:#fff}html body .bh>em.gros.pr{background:#d5202b;color:#fff}
+.bh>em.gros.pq svg{width:40px;height:40px;stroke-width:2.6}
 </style>
 <style id="bilancss">
 .pied .gen{cursor:pointer}.pied .gen::after{content:"Voir le compte-rendu \203A";display:block;margin-top:2px;color:#ff8a1f;font-weight:800}
@@ -2322,7 +2357,7 @@ d.onclick=e=>{const b=e.target.closest('button');if(!b)return;window.MRTHEME=b.d
 <script id="avisjs">(()=>{const $=i=>document.getElementById(i),M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const play=n=>typeof icb==='function'?icb('https://www.youtube.com/results?search_query='+encodeURIComponent(n+' live'),n):'';
-const vide=t=>`<p class="nonew">${t}</p>`;let vuA,vuE,aimtri='date';
+const vide=t=>`<p class="nonew">${t}</p>`;let vuA,vuE,vuF,aimtri='date';
 // Mêmes tris que les Masqués (31/12) : date du pouce (rangée dans « v », du plus récent au plus ancien) ou nom.
 const quand=x=>/^\d{4}-\d\d-\d\dT/.test(x.v)?x.v:'',jour=x=>quand(x)?'aimé le '+new Date(quand(x)).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'';
 window.AVIS=()=>{const F=window.FAVS&&FAVS(),D=window.BILAND;if(!F||!D||!$('aimelist'))return;
@@ -2332,6 +2367,11 @@ if(aimtri==='date')A.sort((a,b)=>quand(b[1]).localeCompare(quand(a[1])));
 const tri=$('aimtri');tri.hidden=!A.length;tri.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===aimtri));
 const ha=A.map(([k,x])=>{const fe=/ 20\d\d$/.test(x.n),st=fe?'festival':window.STYLEDE?STYLEDE(x.n):'';return `<div class="nonrow"><div class="nonnom"><b>${e(x.n)}</b><small>${e([st,jour(x)].filter(Boolean).join(' · '))}</small></div>${fe?'':play(x.n)}<button type="button" class="fvb oui" data-k="${e(k)}" data-d="0000-00-00" data-n="${e(x.n)}" data-v="" data-u="" aria-pressed="true" aria-label="J’aime bien" title="J’aime bien">${window.PHAUT}</button></div>`}).join('')||vide('Aucun pouce vers le haut pour le moment.');
 if(ha!==vuA){vuA=ha;$('aimelist').innerHTML=ha}
+/* Mes favoris : les étoiles à venir, par date */
+const jr=new Date(),jj=new Date(jr-jr.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const S=Object.entries(F).filter(([k,x])=>/^\d{4}-/.test(k)&&x&&typeof x.n==='string'&&x.d>=jj).sort((a,b)=>a[1].d<b[1].d?-1:1);
+const hf=S.map(([k,x])=>{const fe=(window.FEL||[]).some(f=>f[0]===x.n),q=String(x.n).split(' + ')[0],quand=new Date(x.d+'T00:00:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'long'});return `<div class="nonrow"><div class="nonnom"><b>${e(x.n)}</b><small>${e([quand,x.v].filter(Boolean).join(' · '))}</small></div>${fe?'':play(q)}<button type="button" class="fvb" data-k="${e(k)}" data-d="${e(x.d)}" data-n="${e(x.n)}" data-v="${e(x.v||'')}" data-u="${e(x.u||'')}" aria-pressed="true" aria-label="Favori" title="Favori">${window.ETOILE}</button></div>`}).join('')||vide('Aucune étoile pour le moment.');
+if(hf!==vuF){vuF=hf;$('favlist').innerHTML=hf}$('mfn').textContent=S.length;
 /* À évaluer : une carte par groupe ou festival, à sa prochaine date, sans pouce ni favori */
 const now=new Date(),auj=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10),slug=n=>NOMK(n).k.slice(4).replace(/-20\d\d$/,'');
 const vus=new Set();Object.keys(F).forEach(k=>{if(/^(oui|non)_/.test(k))vus.add(k.slice(4).replace(/-20\d\d$/,''));else if(/^\d{4}-/.test(k))vus.add(k.slice(11))});
@@ -2341,6 +2381,7 @@ const he=L.map(([d,a,v,u,fe])=>{const x=new Date(d+'T00:00:00');return `<div cla
 if(he!==vuE){vuE=he;$('evalist').innerHTML=he}
 $('mon').textContent=A.length;$('men').textContent=L.length};
 $('aimtri').onclick=ev=>{const b=ev.target.closest('button');if(b){aimtri=b.dataset.t;AVIS()}};
+$('mfavoris').onclick=()=>window.pageParam('sfavoris');
 $('maime').onclick=()=>window.pageParam('saime');$('meval').onclick=()=>window.pageParam('seval');
 AVIS();document.addEventListener('DOMContentLoaded',()=>AVIS())})();</script>
 <style id="grpbleu">
