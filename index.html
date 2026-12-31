@@ -2120,8 +2120,8 @@ const fin=()=>{bouge().forEach(e=>e.style.transform='');if(G){G.f.remove();G=nul
 const termine=async(x,go)=>{const w=innerWidth,but=go?-G.d*w:0,ms=Math.round(140+160*Math.min(1,Math.abs(but-x)/w));busy=true;
 const o={duration:ms,easing:'cubic-bezier(.22,.7,.25,1)',fill:'forwards'},tr=v=>({transform:`translate3d(${v}px,0,0)`});
 const A=bouge().map(e=>e.animate([tr(x),tr(but)],o));if(G)A.push(G.f.animate([tr(x+G.d*w),tr(but+G.d*w)],o));
-await Promise.all(A.map(a=>a.finished.catch(()=>{})));
-const p=go&&G.p;A.forEach(a=>a.cancel());bouge().forEach(e=>e.style.transform='');if(p)show(p);fin();busy=false};
+await Promise.race([Promise.all(A.map(a=>a.finished.catch(()=>{}))),new Promise(r=>setTimeout(r,ms+200))]);
+const p=go&&G&&G.p;A.forEach(a=>a.cancel());bouge().forEach(e=>e.style.transform='');if(p)show(p);fin();busy=false};
 const slide=async d=>{const p=step(d);if(!p||busy)return;if(still.matches||!document.body.animate){show(p);return}
 document.documentElement.classList.add('glisse');prepare(d);pose(0);await termine(0,true)};
 const pageOf=el=>el&&ALL.find(p=>p.els.some(e=>e===el||e.contains(el)));
@@ -2135,8 +2135,13 @@ document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||docum
 /* swipe */
 /* Si l’élément touché est redessiné pendant le geste, ses événements ne remontent plus jusqu’au document : on les écoute aussi sur lui (31/12). */
 const orphelin=f=>{const h=e=>{if(!e.target.isConnected)f(e)};return h};
-const reset=()=>{if(T&&T.h){const x=T.x2;T=null;if(still.matches||!document.body.animate)fin();else termine(x,false)}else T=null};
-document.addEventListener('touchstart',e=>{if(busy)return;reset();if(busy||e.touches.length!==1||e.target.closest('dialog,.bmenu,input,textarea,select,#tabs,#sub')||(window.visualViewport&&visualViewport.scale>1.05))return;
+/* Filet (31/12) : sur iPhone la page restait parfois à mi-chemin, sans « lever du doigt ». Sans nouveau mouvement pendant une seconde, on termine : page voisine au-delà du tiers, sinon retour. */
+let veille=0;
+const fige=()=>{if(!T||!T.h)return;const{dx,x2}=T;T=null;const go=!!G&&G.d===(dx<0?1:-1)&&Math.abs(dx)>innerWidth*.35;
+if(still.matches||!document.body.animate){const p=go&&G.p;fin();if(p)show(p)}else termine(x2,go)};
+const reset=()=>{clearTimeout(veille);if(T&&T.h){const x=T.x2;T=null;if(still.matches||!document.body.animate)fin();else termine(x,false)}else T=null};
+document.addEventListener('touchstart',e=>{if(busy)return;reset();if(!busy&&!T)fin();
+if(busy||e.touches.length!==1||e.target.closest('dialog,.bmenu,textarea,select,#tabs,#sub')||(e.target.closest('input')&&(e.target===document.activeElement||e.target.type!=='search'))||(window.visualViewport&&visualViewport.scale>1.05))return;
 for(let n=e.target;n&&n!==document.body;n=n.parentElement)if(n.scrollWidth>n.clientWidth+1&&/auto|scroll/.test(getComputedStyle(n).overflowX))return;
 const t=e.touches[0];const el=e.target;el.addEventListener('touchmove',oMove,{passive:false});el.addEventListener('touchend',oEnd);el.addEventListener('touchcancel',oCancel);
 T={x:t.clientX,y:t.clientY,dx:0,x2:0,h:false,v:0,px:t.clientX,pt:e.timeStamp}},{passive:true});
@@ -2144,9 +2149,10 @@ const bougeDoigt=e=>{if(!T)return;if(e.touches.length!==1){reset();return}const 
 if(!T.h){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;if(Math.abs(dx)<Math.abs(dy)*1.4){T=null;return}T.h=true;T.x=t.clientX-Math.sign(dx)*1;dx=Math.sign(dx);document.documentElement.classList.add('glisse')}
 if(e.cancelable)e.preventDefault();
 if(e.timeStamp>T.pt){T.v=(t.clientX-T.px)/(e.timeStamp-T.pt);T.px=t.clientX;T.pt=e.timeStamp}
+clearTimeout(veille);veille=setTimeout(fige,1000);
 T.dx=dx;if(dx)prepare(dx<0?1:-1);T.x2=G&&(dx<0?1:-1)===G.d&&step(G.d)?dx:dx/4;pose(T.x2)};
 document.addEventListener('touchmove',bougeDoigt,{passive:false});
-const leve=e=>{if(!T||!T.h){T=null;return}const{dx,x2,v}=T;T=null;const d=dx<0?1:-1,vite=e.timeStamp&&-d*v>.3&&Math.abs(dx)>25,
+const leve=e=>{clearTimeout(veille);if(!T||!T.h){T=null;return}const{dx,x2,v}=T;T=null;const d=dx<0?1:-1,vite=e.timeStamp&&-d*v>.3&&Math.abs(dx)>25,
 go=!!G&&G.d===d&&(vite||(Math.abs(dx)>innerWidth*.35&&-d*v>-.1));
 if(still.matches||!document.body.animate){const p=go&&G.p;fin();if(p)show(p)}else termine(x2,go)};
 document.addEventListener('touchend',leve);document.addEventListener('touchcancel',reset);
@@ -2218,6 +2224,7 @@ html body .bh>em.gros.pg{background:var(--grp);color:#fff}html body .bh>em.gros.
 #bilan .ch small{color:var(--mute)}
 .nonh{display:none!important}
 #nonlist{overflow-x:hidden}
+:is(#sparam,#sgroupes,#sfavoris,#smasques,#saime,#seval),:is(#sparam,#sgroupes,#sfavoris,#smasques,#saime,#seval) *{touch-action:pan-y}
 .nonrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
 .nonrow .nonnom{flex:1;min-width:0}.nonrow .nonnom small{display:block;font-size:12.5px;opacity:.7}.nonrow a.ic svg{height:26px}.nonback{flex:none;padding:8px 14px;border:1px solid var(--acc);border-radius:20px;background:none;color:var(--acc);font:700 14px var(--bf);cursor:pointer}
 #nonbtn svg,#fnonbtn svg{fill:currentColor;stroke:none}
