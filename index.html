@@ -2206,7 +2206,7 @@ html[data-theme="light"] body #favlist .fvb{color:#e29a00!important;border-color
 #aimelist .fvb.oui svg{width:24px;height:24px}
 :is(#aimelist,#favlist) a.ic.pl{display:inline-flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;border:1px solid var(--line)!important;border-radius:12px;color:var(--ink)!important}
 :is(#aimelist,#favlist) a.ic.pl svg{width:28px;height:28px}
-.mr u{text-decoration:none;font-weight:800;font-size:18px;color:var(--acc)}
+.mr u{text-decoration:none;font-weight:800;font-size:18px;color:var(--acc)}.mr u#men{font-size:14px;line-height:1.35;text-align:right;white-space:nowrap}.mr u#men span{display:block}
 body main :is(#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:12px}
 body main :is(#sgroupes,#smasques,#saime,#seval,#sfavoris) .bh>h2{flex:1 1 auto!important;min-width:0}
 .pret{display:flex;align-items:center;justify-content:center;flex:none;width:48px;height:48px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -2405,11 +2405,12 @@ const now=new Date(),auj=new Date(now-now.getTimezoneOffset()*6e4).toISOString()
 const vus=new Set();Object.keys(F).forEach(k=>{if(/^(oui|non)_/.test(k))vus.add(k.slice(4).replace(/-20\d\d$/,''));else if(/^\d{4}-/.test(k))vus.add(k.slice(11))});
 const C=[...D.W.map(g=>[g.d,g.a,g.v,g.u]),...D.Y.map(r=>[r[0],r[1],r[2],r[6]]),...D.EU.filter(r=>D.FAV.includes(r[0])).map(r=>[r[1],r[0],r[2]+', '+r[3],r[6]]),...D.FE.map(f=>[f[1],f[0],f[3],f[8],1])].filter(c=>c[0]>=auj).sort((a,b)=>a[0]<b[0]?-1:1);
 const L=[],pris=new Set();C.forEach(c=>{const s=slug(c[1]);if(!s||pris.has(s))return;pris.add(s);if(!vus.has(s)&&!(window.hasT&&hasT(c[0],c[1])))L.push(c)});
-/* interrupteur « Afficher les festivals » (31/12), retenu sur l’appareil */
-if(!$('evfest').checked)for(let i=L.length;i--;)if(L[i][4]||(window.FEL||[]).some(f=>f[0]===L[i][1]))L.splice(i,1);
+/* interrupteur « Afficher les festivals » (31/12), retenu sur l’appareil ; le menu compte toujours concerts et festivals séparément (02/01) */
+const estF=c=>c[4]||(window.FEL||[]).some(f=>f[0]===c[1]),nf=L.filter(estF).length,nc=L.length-nf,nb=(n,m)=>`<span>${n} ${m}${n>1?'s':''}</span>`;
+if(!$('evfest').checked)for(let i=L.length;i--;)if(estF(L[i]))L.splice(i,1);
 const he=L.map(([d,a,v,u,fe])=>{const x=new Date(d+'T00:00:00');return `<div class="row"><span class="n">${WD(x)}${x.getDate()}<i>${M[x.getMonth()]}</i></span><div><b>${e(a)}</b><small>${fe?'Festival · ':''}${e(v)}</small></div><span class="yb">${fe?'':play(NOMK(a).n)}${fvb(d,a,v,u)}</span></div>`}).join('')||vide('Tout est évalué.');
 if(he!==vuE){vuE=he;$('evalist').innerHTML=he}
-$('mon').textContent=A.length;$('men').textContent=L.length};
+$('mon').textContent=A.length;$('men').innerHTML=nb(nc,'concert')+nb(nf,'festival')};
 $('aimtri').onclick=ev=>{const b=ev.target.closest('button');if(b){aimtri=b.dataset.t;AVIS()}};
 $('mfavoris').onclick=()=>window.pageParam('sfavoris');
 try{$('evfest').checked=localStorage.getItem('mr-eval-fest')!=='0'}catch(x){}
